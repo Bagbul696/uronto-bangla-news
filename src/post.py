@@ -37,7 +37,7 @@ def telegram(meta, video_path):
 
 
 def facebook(meta, video_path):
-    tok = os.environ.get("FACEBOOK_PAGE_TOKEN")
+    tok = (os.environ.get("FACEBOOK_PAGE_TOKEN") or "").strip().strip(chr(34)).strip(chr(39))
     if not tok:
         print("[post] Facebook skipped: secret not set"); return "skipped"
     out = _curl(["-F", f"source=@{video_path}", "-F", f"title={meta['title']}",
@@ -115,7 +115,7 @@ def telegram_card(meta, photo_path):
 
 
 def facebook_card(meta, photo_path):
-    tok = os.environ.get("FACEBOOK_PAGE_TOKEN")
+    tok = (os.environ.get("FACEBOOK_PAGE_TOKEN") or "").strip().strip(chr(34)).strip(chr(39))
     if not tok:
         print("[post] Facebook card skipped: secret not set"); return "skipped"
     out = _curl(["-F", f"source=@{photo_path}",

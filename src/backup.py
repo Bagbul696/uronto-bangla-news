@@ -161,7 +161,7 @@ def check_tokens():
             out["telegram"] = "ok" if d.get("ok") else "expired"
         except Exception as e:
             out["telegram"] = "expired" if "401" in str(e) or "404" in str(e) else f"error: {e}"
-    ftok = os.environ.get("FACEBOOK_PAGE_TOKEN")
+    ftok = (os.environ.get("FACEBOOK_PAGE_TOKEN") or "").strip().strip(chr(34)).strip(chr(39))
     if not ftok:
         out["facebook"] = "missing"
     else:
