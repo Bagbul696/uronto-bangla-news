@@ -56,7 +56,7 @@ def news_card(item, datebar, size=(1080, 1080), label="BREAKING NEWS"):
     y = render.draw_lines(d, W, lines, f, y + 42, lh,
                           highlight=highlight_words(item["title"])) + 30
     # summary box (white, dark text) if room above ticker
-    summary = (item.get("summary") or "")[:260].strip()
+    summary = __import__("rewrite").strip_source_mentions((item.get("summary") or "")[:400])[:260].strip()
     ticker_h = 92
     if summary:
         f2 = render.F(render.BN_BOLD, 44)
@@ -92,7 +92,7 @@ def card_caption(item, mode, now):
              f"📰 {item['title']}",
              f"📅 {seo.bangla_date(now)} | Uronto Bangla News"]
     if item.get("summary"):
-        parts += ["", item["summary"][:400].strip()]
+        parts += ["", __import__("rewrite").strip_source_mentions(item["summary"])[:400].strip()]
     parts += ["",
               "👉 পুরো খবর ভিডিওতে দেখুন, পেজটি Follow করুন প্রতিদিনের আপডেটের জন্য।",
               "📲 Telegram: https://t.me/urontobangla",

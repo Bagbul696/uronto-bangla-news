@@ -31,7 +31,7 @@ def article_html(items, mode, now, video_title=""):
              "━━━━━━━━━━━━━━━"]
     for i, it in enumerate(items, 1):
         parts.append(f"\n📰 <b>{i}. {esc(it['title'])}</b>")
-        summary = rewrite.rewrite((it.get("summary") or "")[:600])
+        summary = rewrite.strip_source_mentions(rewrite.rewrite((it.get("summary") or "")[:600]))
         if summary:
             parts.append(esc(summary))
     parts += ["\n━━━━━━━━━━━━━━━",
@@ -109,7 +109,7 @@ def telegraph_page(items, mode, now):
         nodes = [{"tag": "p", "children": [f"{seo.bangla_date(now)} | Uronto Bangla News"]}]
         for i, it in enumerate(items, 1):
             nodes.append({"tag": "h3", "children": [f"{i}. {it['title']}"]})
-            summary = rewrite.rewrite((it.get("summary") or "")[:600])
+            summary = rewrite.strip_source_mentions(rewrite.rewrite((it.get("summary") or "")[:600]))
             if summary:
                 nodes.append({"tag": "p", "children": [summary]})
         nodes.append({"tag": "p", "children": [

@@ -42,3 +42,17 @@ def rewrite(summary):
         except Exception as e:
             print("[rewrite] AI failed -> template fallback:", e)
     return _strip_salam(summary)
+
+SOURCE_NAMES = ["বিবিসি বাংলা", "বিবিসি", "BBC Bangla", "BBC", "প্রথম আলো",
+                "Prothom Alo", "জাগো নিউজ", "JagoNews24", "আল জাজিরা",
+                "Al Jazeera", "ডেইলি স্টার", "Daily Star"]
+
+def strip_source_mentions(text):
+    """Bagbul rule: source attribution nowhere. Drop sentences naming
+    a source outlet from summary text."""
+    if not text:
+        return text
+    parts = re.split(r"(?<=[।.!?])\s+", text)
+    kept = [p for p in parts if not any(n in p for n in SOURCE_NAMES)]
+    out = " ".join(kept).strip()
+    return out if out else ""

@@ -18,7 +18,7 @@ def script_for(items, mode):
     for i, it in enumerate(items, 1):
         seg = it["title"].rstrip("।") + "।"
         if it.get("summary"):
-            seg += " " + rewrite.rewrite(it["summary"][:300])
+            seg += " " + rewrite.strip_source_mentions(rewrite.rewrite(it["summary"][:300]))
         parts.append(seg)
     parts.append("আরও খবর পেতে উড়ন্ত বাংলা নিউজের সঙ্গেই থাকুন। ধন্যবাদ।")
     return parts
