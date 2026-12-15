@@ -14,6 +14,10 @@ def export(max_items=40):
     items = feeds.verify(feeds.fetch_all())
     bn = [i for i in items if i["lang"] == "bn" and i["verified"]]
     bn.sort(key=lambda i: (0 if feeds.is_india(i) else 1, -len(i["sources"])))  # Desher (India/WB) age
+    # balance: Desher (India/WB) lead, but keep World section filled
+    desher = [i for i in bn if feeds.is_india(i)][:24]
+    world = [i for i in bn if not feeds.is_india(i)][:16]
+    bn = desher + world
     seen, out = [], []
     for it in bn:
         if any(feeds.match_score(it, s)[0] >= 6 for s in seen):

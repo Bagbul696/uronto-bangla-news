@@ -3,7 +3,7 @@ import hashlib, html, json, os, re, time, urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
-INDIA_SOURCES = {"Ei Samay", "Sangbad Pratidin", "ABP Ananda", "HT Bangla", "Kolkata24x7"}
+INDIA_SOURCES = {"Bartaman", "Ei Samay", "Sangbad Pratidin", "ABP Ananda", "HT Bangla", "Kolkata24x7"}
 FEEDS = [  # (name, [primary, backup...], lang) — Desher = India/West Bengal focus
     ("Ei Samay", ["https://eisamay.com/feed"], "bn"),
     ("Sangbad Pratidin", ["https://www.sangbadpratidin.in/feed"], "bn"),
@@ -62,8 +62,50 @@ def _fetch_one(name, urls, lang, timeout):
     print(f"[feed] {name} ALL urls failed: {last} (baki source diye cholbe)")
     return []
 
+def _fetch_bartaman(limit=15):
+    """Bartaman has no RSS; public Google News sitemap gives headline+date+URL.
+    Summary = article og:description only (rewritten downstream, no full copy,
+    source name never shown)."""
+    try:
+        req = urllib.request.Request("https://bartamanpatrika.com/news-sitemap.xml",
+                                     headers={"User-Agent": "Mozilla/5.0 UrontoBanglaNews/1.0"})
+        raw = urllib.request.urlopen(req, timeout=20).read()
+        root = ET.fromstring(raw)
+        ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9",
+              "n": "http://www.google.com/schemas/sitemap-news/0.9"}
+        items = []
+        for url in root.findall("s:url", ns)[:limit]:
+            link = clean(url.findtext("s:loc", "", ns))
+            title = clean(url.findtext("n:news/n:title", "", ns))
+            if not title or not link:
+                continue
+            summary = ""
+            try:
+                r2 = urllib.request.Request(link, headers={"User-Agent": "Mozilla/5.0"})
+                page = urllib.request.urlopen(r2, timeout=10).read(120000).decode("utf-8", "ignore")
+                m = re.search(r'property="og:description" content="([^"]+)"', page) or \
+                    re.search(r'name="description" content="([^"]+)"', page)
+                if m:
+                    summary = clean(m.group(1))[:500]
+            except Exception:
+                pass
+            items.append({"title": title, "link": link, "summary": summary,
+                          "source": "Bartaman", "lang": "bn",
+                          "id": hashlib.sha1(link.encode()).hexdigest()[:16],
+                          "fetched": datetime.now(timezone.utc).isoformat()})
+        print(f"[feed] Bartaman (news sitemap) {len(items)} items")
+        return items
+    except Exception as e:
+        print("[feed] Bartaman sitemap failed:", e)
+        return []
+
+
 def fetch_all(timeout=25):
     items, ok_sources = [], 0
+    bart = _fetch_bartaman()
+    if bart:
+        ok_sources += 1
+        items += bart
     for name, urls, lang in FEEDS:
         got = _fetch_one(name, urls, lang, timeout)
         if got:
