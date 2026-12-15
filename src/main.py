@@ -5,7 +5,7 @@ Posting is separate (post.py) and skipped without secrets."""
 import argparse, json, os, subprocess, sys
 from datetime import datetime, timezone, timedelta
 sys.path.insert(0, os.path.dirname(__file__))
-import feeds, render, tts, audio, broll, seo, selfimprove, backup, rewrite, card
+import feeds, render, tts, audio, broll, seo, selfimprove, backup, rewrite, card, export_web
 
 IST = timezone(timedelta(hours=5, minutes=30))
 ROOT = os.path.join(os.path.dirname(__file__), "..")
@@ -26,6 +26,10 @@ def script_for(items, mode):
 def build(mode, max_items, outdir, state_path, dry_items=None):
     os.makedirs(outdir, exist_ok=True)
     work = os.path.join(outdir, "work"); os.makedirs(work, exist_ok=True)
+    try:
+        export_web.export()
+    except Exception as e:
+        print("[web] export failed (video cholbe):", e)
     state = feeds.load_state(state_path)
     items = dry_items or feeds.select(mode, max_items, state)
     if not items:
