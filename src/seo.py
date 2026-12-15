@@ -1,45 +1,146 @@
 """Viral SEO metadata generator: title/description/tags/thumbnail text.
-Bangla+English mix, curiosity hook, date, hashtags, chapters, affiliate block.
-Viewer copy never says the affiliate network name; section is "Shopping Deals".
-Only verified link patterns are constructed; product pool lives in
-data/affiliate_pool.json (no invented links)."""
+
+Title/description pattern adapted (safe version) from high-ranking Bangla
+international-news bulletins: Bangla headline + Bangla date, then
+"International News | ajker khobor" keyword tail; description carries a
+keyword paragraph (Bangla + Roman variants), hashtag set and tags.
+Only the metadata pattern is adopted -- all video content is our own
+(script, voice, cards, stock B-roll); no third-party clips are reused.
+Viewer copy never says the affiliate network name; section is
+"Shopping Deals". Only verified link patterns are constructed; product
+pool lives in data/affiliate_pool.json (no invented links)."""
 import json, os, re
-from urllib.parse import quote
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
+
+BN_DIGITS = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
+BN_MONTHS = ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন",
+             "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"]
+
+def bangla_date(now):
+    """15 December 2026 -> ১৫ ডিসেম্বর ২০২৬"""
+    return (f"{now.day} {BN_MONTHS[now.month - 1]} {now.year}"
+            .translate(BN_DIGITS))
+
 HOOKS = {
     "world": ["বিশ্বজুড়ে তোলপাড়!", "সারা বিশ্বে যা ঘটছে", "আজকের সবচেয়ে বড় খবর"],
     "desher": ["দেশজুড়ে আলোচনা!", "আজকের বড় খবর", "সবাই যা জানতে চাইছে"],
     "shorts": ["এইমাত্র পাওয়া খবর!", "Breaking!", "সর্বশেষ আপডেট"],
 }
+# topic -> (tags, detect keywords, description keywords)
 TOPIC_TAGS = {
-    "war": (["যুদ্ধ", "World War News", "Breaking News"], ["war", "army", "missile", "attack", "যুদ্ধ", "হামলা", "সেনা"]),
-    "cricket": (["ক্রিকেট", "Cricket News", "খেলার খবর"], ["cricket", "ক্রিকেট", "wicket", "match", "রান"]),
-    "weather": (["আবহাওয়ার খবর", "Weather Update", "ঝড় বৃষ্টি"], ["weather", "rain", "storm", "বৃষ্টি", "ঝড়", "আবহাওয়া"]),
-    "economy": (["অর্থনীতি", "Business News", "টাকা পয়সা"], ["dollar", "market", "ডলার", "বাজার", "টাকা", "অর্থ"]),
-    "politics": (["রাজনীতি", "Politics News", "সরকার"], ["election", "minister", "নির্বাচন", "মন্ত্রী", "সরকার"]),
+    "war": (["যুদ্ধ", "World War News", "Breaking News", "juddher khobor"],
+            ["war", "army", "missile", "attack", "যুদ্ধ", "হামলা", "সেনা"],
+            ["juddher khobor", "যুদ্ধের খবর", "world war news", "hamlar khobor",
+             "হামলার খবর", "military news", "sena bahini news"]),
+    "cricket": (["ক্রিকেট", "Cricket News", "খেলার খবর", "khelar khobor"],
+                ["cricket", "ক্রিকেট", "wicket", "match", "রান"],
+                ["cricket news", "ক্রিকেট খবর", "khelar khobor", "খেলার খবর",
+                 "live cricket update", "match result"]),
+    "weather": (["আবহাওয়ার খবর", "Weather Update", "ঝড় বৃষ্টি", "abohawar khobor"],
+                ["weather", "rain", "storm", "বৃষ্টি", "ঝড়", "আবহাওয়া"],
+                ["abohawar khobor", "আবহাওয়ার খবর", "weather update bangla",
+                 "jhor brishti", "ঝড় বৃষ্টির খবর"]),
+    "economy": (["অর্থনীতি", "Business News", "টাকা পয়সা", "dollar er dam"],
+                ["dollar", "market", "ডলার", "বাজার", "টাকা", "অর্থ"],
+                ["dollar er dam", "ডলারের দাম", "bajarer khobor", "বাজারের খবর",
+                 "business news bangla", "orthoniti news"]),
+    "politics": (["রাজনীতি", "Politics News", "সরকার", "rajnitir khobor"],
+                 ["election", "minister", "নির্বাচন", "মন্ত্রী", "সরকার"],
+                 ["rajnitir khobor", "রাজনীতির খবর", "election news bangla",
+                  "নির্বাচনের খবর", "world politics", "antorjatik rajniti"]),
+}
+
+BASE_KEYWORDS = [
+    "bangla news", "ajker khobor", "antorjatik khobor", "world news bangla",
+    "breaking news", "bangla news today", "ajker bangla khobor",
+    "international news", "antorjatik news", "world news today",
+    "bangla khobor", "ajker news", "latest bangla news", "bissher khobor",
+    "বাংলা খবর", "আজকের খবর", "আন্তর্জাতিক খবর", "বিশ্ব সংবাদ",
+    "আজকের আন্তর্জাতিক খবর", "সর্বশেষ খবর", "bangla news live",
+    "news bulletin bangla", "top news bangla", "global news bangla",
+    "international updates", "taza khobor", "sorbeshesh khobor",
+    "ajker boro khobor", "world politics bangla", "bangla songbad",
+]
+DESHER_KEYWORDS = ["desher khobor", "দেশের খবর", "ajker desher khobor",
+                   "india news bangla", "rajyer khobor", "রাজ্যের খবর"]
+
+HASHTAGS = ["#UrontoBangla", "#ajkerkhobor", "#antorjatikkhobor", "#banglanews",
+            "#worldnewsbangla", "#internationalnews", "#breakingnews",
+            "#banglakhobor", "#আজকেরখবর", "#আন্তর্জাতিকখবর", "#বাংলাখবর",
+            "#worldnewstoday", "#latestnews", "#globalnews", "#newstoday"]
+TOPIC_HASHTAGS = {
+    "war": ["#warnews", "#worldwar"],
+    "cricket": ["#cricketnews", "#khelarKhobor"],
+    "weather": ["#weatherupdate", "#abohawa"],
+    "economy": ["#businessnews", "#dollar"],
+    "politics": ["#worldpolitics", "#electionnews"],
 }
 
 def topics_of(items):
     text = " ".join(it["title"] + " " + it.get("summary", "") for it in items).lower()
-    return [t for t, (_, keys) in TOPIC_TAGS.items() if any(k in text for k in keys)]
+    return [t for t, (_, keys, _) in TOPIC_TAGS.items() if any(k in text for k in keys)]
 
 def viral_title(items, mode, now, variant=0):
-    label = {"world": "আজকের বিশ্ব সংবাদ", "desher": "আজকের দেশের সংবাদ",
-             "shorts": "সর্বশেষ খবর"}[mode]
-    hook = HOOKS[mode][variant % len(HOOKS[mode])]
+    """Jamuna-style pattern, safe version:
+    '<lead headline>, <Bangla date> | আন্তর্জাতিক খবর | International News | ajker khobor'
+    variant>0 rotates in a curiosity hook prefix (self-improve A/B)."""
     lead = re.sub(r"\s+", " ", items[0]["title"]).strip().rstrip("।")
-    date = now.strftime("%d %B %Y")
-    suffix = " | Uronto Bangla News" if mode == "shorts" else f" | {label} {date} | Uronto Bangla News"
-    room = 100 - len(hook) - 1 - len(suffix)
+    bdate = bangla_date(now)
+    if mode == "world":
+        tail = f", {bdate} | আন্তর্জাতিক খবর | International News | ajker khobor"
+    elif mode == "desher":
+        tail = f", {bdate} | দেশের খবর | ajker khobor | bangla news"
+    else:  # shorts: keep it tight
+        tail = f" | {bdate} | ajker khobor #shorts"
+    hook = ""
+    if variant % 3 == 1 and mode != "shorts":
+        hook = HOOKS[mode][variant % len(HOOKS[mode])] + " "
+        if len(lead.split(",")[0].strip()) > 100 - len(hook) - len(tail):
+            hook = ""  # keep headline clause + keyword tail intact
+    room = 100 - len(hook) - len(tail)
     if len(lead) > room:
-        lead = lead[:room].rsplit(" ", 1)[0] + "…"
-    return f"{hook} {lead}{suffix}"
+        clause = lead.split(",")[0].strip()
+        if 15 <= len(clause) <= room:
+            lead = clause
+        else:
+            lead = lead[:max(room, 10)].rsplit(" ", 1)[0] + "…"
+    return f"{hook}{lead}{tail}"[:100]
 
 def thumbnail_text(items, mode):
     """2-4 word punch text for thumbnail overlay (formula: hook + keyword)."""
     words = [w for w in re.split(r"\s+", items[0]["title"]) if len(w) > 2][:4]
     return " ".join(words)[:40]
+
+def keyword_paragraph(items, mode, now):
+    kws = list(BASE_KEYWORDS)
+    if mode == "desher":
+        kws += DESHER_KEYWORDS
+    for t in topics_of(items):
+        kws += TOPIC_TAGS[t][2]
+    kws += [f"ajker khobor {now.strftime('%d %B %Y')}",
+            f"antorjatik khobor {bangla_date(now)}",
+            "uronto bangla news", "uronto bangla"]
+    seen, out = set(), []
+    for k in kws:
+        if k.lower() not in seen:
+            seen.add(k.lower()); out.append(k)
+    return ", ".join(out)
+
+def hashtag_set(items, mode):
+    tags_ = list(HASHTAGS)
+    if mode == "desher":
+        tags_ += ["#desherkhobor", "#দেশেরখবর"]
+    if mode == "shorts":
+        tags_ = ["#shorts", "#ajkerkhobor", "#banglanews", "#breakingnews",
+                 "#antorjatikkhobor", "#UrontoBangla"]
+    for t in topics_of(items):
+        tags_ += TOPIC_HASHTAGS.get(t, [])
+    seen, out = set(), []
+    for h in tags_:
+        if h.lower() not in seen:
+            seen.add(h.lower()); out.append(h)
+    return " ".join(out[:18])
 
 def affiliate_block(items):
     """Shopping Deals section from stored pool; constructs only verified
@@ -70,10 +171,11 @@ def affiliate_block(items):
     return "\n".join(block)
 
 def description(items, mode, now, chapters=None):
-    date = now.strftime("%d %B %Y")
-    label = {"world": "আজকের বিশ্ব সংবাদ", "desher": "আজকের দেশের সংবাদ",
+    bdate = bangla_date(now)
+    label = {"world": "আজকের আন্তর্জাতিক সব খবর", "desher": "আজকের দেশের সব খবর",
              "shorts": "সর্বশেষ খবর"}[mode]
-    parts = [f"🔴 {label} | {date} | Uronto Bangla News — সারা বিশ্বের সর্বশেষ খবর, প্রতিদিন।",
+    parts = [f"🔴 {label}, {bdate} | International News | ajker khobor | Uronto Bangla News",
+             "সারা বিশ্বের সর্বশেষ খবর প্রতিদিন পেতে চ্যানেলটি Subscribe করে পাশে থাকুন।",
              "", "📌 আজকের খবর:"]
     parts += [f"• {it['title']} (সূত্র: {it['source']}) {it['link']}" for it in items]
     if chapters:
@@ -81,19 +183,23 @@ def description(items, mode, now, chapters=None):
     parts += ["", "📲 Telegram: https://t.me/urontobangla",
               "📲 BS Deals India: https://t.me/bsdealsindia", "",
               affiliate_block(items), "",
-              "#UrontoBangla #BanglaNews #WorldNews #বাংলাখবর #আজকেরখবর #BreakingNews"]
+              "Keywords:", keyword_paragraph(items, mode, now), "",
+              hashtag_set(items, mode)]
     return "\n".join(parts)
 
 def tags(items, mode):
-    base = ["Uronto Bangla", "Bangla News", "World News", "বাংলা খবর", "আজকের খবর",
-            "breaking news bangla", "bangla news today", "world news bangla",
-            "আন্তর্জাতিক সংবাদ", "সর্বশেষ খবর"]
+    base = ["Uronto Bangla", "ajker khobor", "antorjatik khobor", "bangla news",
+            "world news bangla", "breaking news", "আজকের খবর", "আন্তর্জাতিক খবর",
+            "বাংলা খবর", "bangla news today", "international news",
+            "bissher khobor", "latest bangla news", "ajker bangla khobor",
+            "world news today", "সর্বশেষ খবর", "bangla khobor", "taza khobor"]
+    if mode == "desher":
+        base += ["desher khobor", "দেশের খবর", "india news bangla"]
     for t in topics_of(items):
         base += TOPIC_TAGS[t][0]
-    if mode == "desher":
-        base += ["দেশের খবর", "India News Bangla"]
-    seen, out = set(), []
+    seen, out, total = set(), [], 0
     for t in base:
-        if t.lower() not in seen:
-            seen.add(t.lower()); out.append(t)
+        if t.lower() in seen or total + len(t) + 1 > 450:  # YouTube tag budget
+            continue
+        seen.add(t.lower()); out.append(t); total += len(t) + 1
     return out[:30]
