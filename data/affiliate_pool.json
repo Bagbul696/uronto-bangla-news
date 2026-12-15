@@ -1,0 +1,7 @@
+{
+  "_note": "Stored product pool. Add real product URLs only (Flipkart/Amazon product pages). seo.py appends verified affiliate params: Flipkart affid=adminpais&affExtParam1=EPTG2041730, Amazon tag=extrape2003-21. Empty url = skipped, never invented. Refresh weekly from deals site top products.",
+  "products": [
+    {"name": "PLACEHOLDER - replace with real product", "store": "flipkart", "theme": "general", "url": ""},
+    {"name": "PLACEHOLDER - replace with real product", "store": "amazon", "theme": "general", "url": ""}
+  ]
+}

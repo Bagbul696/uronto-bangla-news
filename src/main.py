@@ -5,7 +5,7 @@ Posting is separate (post.py) and skipped without secrets."""
 import argparse, json, os, subprocess, sys
 from datetime import datetime, timezone, timedelta
 sys.path.insert(0, os.path.dirname(__file__))
-import feeds, render, tts, audio, broll
+import feeds, render, tts, audio, broll, seo, selfimprove
 
 IST = timezone(timedelta(hours=5, minutes=30))
 ROOT = os.path.join(os.path.dirname(__file__), "..")
@@ -131,21 +131,27 @@ def build(mode, max_items, outdir, state_path, dry_items=None):
     subprocess.run(cmd, check=True)
     thumb = os.path.join(outdir, f"uronto-{mode}-{stamp}-thumb.jpg")
     render.thumbnail(items[0], datebar, mode).save(thumb, quality=90)
-    label = {"world": "আজকের বিশ্ব সংবাদ", "desher": "আজকের দেশের সংবাদ",
-             "shorts": "সর্বশেষ খবর"}[mode]
+    # chapters from scene durations (intro = scene 0)
+    chapters, tacc = [], 0.0
+    for i, it in enumerate(items):
+        tacc += durs[i] if i == 0 else durs[i]
+        mm, ss = divmod(int(tacc), 60)
+        chapters.append(f"{mm:02d}:{ss:02d} {it['title'][:60]}")
     meta = {
         "built": True, "mode": mode, "video": os.path.basename(video),
         "thumbnail": os.path.basename(thumb), "duration_sec": round(total, 1),
         "voice": voice_names[0],
-        "title": f"{label} | {items[0]['title'][:70]} | Uronto Bangla News",
-        "description": ("উড়ন্ত বাংলা নিউজ — সারা বিশ্বের সর্বশেষ খবর।\n\n" +
-                        "\n".join(f"• {it['title']} (সূত্র: {it['source']}) {it['link']}" for it in items) +
-                        "\n\nTelegram: https://t.me/urontobangla"),
-        "tags": ["Uronto Bangla", "Bangla News", "World News", "বাংলা খবর", "আজকের খবর"],
+        "title": seo.viral_title(items, mode, now),
+        "thumbnail_text": seo.thumbnail_text(items, mode),
+        "topics": seo.topics_of(items),
+        "description": seo.description(items, mode, now, chapters),
+        "tags": seo.tags(items, mode),
         "items": [{k: it[k] for k in ("title", "link", "source", "sources", "verify_note")} for it in items],
         "created_ist": now.isoformat(),
     }
     json.dump(meta, open(os.path.join(outdir, "result.json"), "w"), ensure_ascii=False, indent=1)
+    try: selfimprove.log_build(meta, items)
+    except Exception as e: print("[selfimprove] log failed", e)
     state["used_ids"] += [it["id"] for it in items]
     feeds.save_state(state_path, state)
     print("Built:", video, f"{total:.0f}s")

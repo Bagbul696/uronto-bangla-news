@@ -4,11 +4,27 @@ from PIL import Image, ImageDraw, ImageFont
 
 NAVY=(6,20,54); NAVY2=(12,44,102); ORANGE=(255,122,26); RED=(214,24,38)
 WHITE=(255,255,255); LIGHT=(205,222,255); DARK=(16,24,48)
-FONT_DIRS=["/usr/share/fonts/truetype/noto","assets/fonts","/tmp/fonts"]
+FONT_DIRS=["/usr/share/fonts/truetype/noto","/usr/share/fonts/truetype/dejavu","assets/fonts","/tmp/fonts"]
+# Ubuntu fonts-noto-core ships only Regular/Bold (no Black/ExtraBold weights):
+# fall back through weights so Actions runners never crash on missing Black.
+_WEIGHT_FALLBACK=["-Black","-ExtraBold","-Bold","-SemiBold","-Medium","-Regular",""]
 def font_path(name):
-    for d in FONT_DIRS:
-        p=os.path.join(d,name)
-        if os.path.exists(p): return p
+    stem,ext=os.path.splitext(name)
+    cands=[name]
+    for w in _WEIGHT_FALLBACK:
+        base=stem
+        for suf in _WEIGHT_FALLBACK:
+            if suf and base.endswith(suf): base=base[:-len(suf)]; break
+        cands.append(base+w+ext)
+    for c in dict.fromkeys(cands):
+        for d in FONT_DIRS:
+            p=os.path.join(d,c)
+            if os.path.exists(p): return p
+    # last resort: any Noto/DejaVu ttf on system
+    import glob
+    for pat in ("/usr/share/fonts/**/NotoSansBengali*.ttf","/usr/share/fonts/**/DejaVuSans*.ttf","/usr/share/fonts/**/*.ttf"):
+        hits=glob.glob(pat,recursive=True)
+        if hits: return hits[0]
     return name
 def F(name,size): return ImageFont.truetype(font_path(name),size)
 BN_BLACK="NotoSansBengali-Black.ttf"; BN_BOLD="NotoSansBengali-Bold.ttf"
