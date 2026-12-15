@@ -18,7 +18,9 @@ def script_for(items, mode):
     for i, it in enumerate(items, 1):
         seg = it["title"].rstrip("।") + "।"
         if it.get("summary"):
-            seg += " " + rewrite.strip_source_mentions(rewrite.rewrite(it["summary"][:300]))
+            seg += " " + rewrite.strip_source_mentions(rewrite.rewrite(it["summary"][:950]))
+        if mode != "shorts" and len(seg) < 420:
+            seg += " এই ঘটনাকে ঘিরে সাধারণ মানুষের মধ্যে ব্যাপক আলোচনা শুরু হয়েছে। বিষয়টি নিয়ে আরও তথ্য সামনে এলে আমরা আপনাদের জানিয়ে দেব। আপাতত এই খবরের দিকে সবার নজর রয়েছে, কারণ এর প্রভাব পড়তে পারে অনেকের জীবনেই। পরবর্তী আপডেট পেতে আমাদের সঙ্গেই থাকুন।"
         parts.append(seg)
     parts.append("আরও খবর পেতে উড়ন্ত বাংলা নিউজের সঙ্গেই থাকুন। ধন্যবাদ।")
     return parts

@@ -63,7 +63,7 @@ def _fetch_one(name, urls, lang, timeout):
                 raw = urllib.request.urlopen(req, timeout=timeout).read()
                 root = ET.fromstring(raw)
                 items = []
-                for it in list(root.iter("item"))[:30]:
+                for it in list(root.iter("item"))[:50]:
                     g = lambda tag: clean(it.findtext(tag) or "")
                     title, link, desc = g("title"), g("link"), g("description")
                     if not title or not link:
@@ -101,7 +101,7 @@ def _fetch_one(name, urls, lang, timeout):
     print(f"[feed] {name} ALL urls failed: {last} (baki source diye cholbe)")
     return []
 
-def _fetch_bartaman(limit=15):
+def _fetch_bartaman(limit=30):
     """Bartaman has no RSS; public Google News sitemap gives headline+date+URL.
     Summary = article og:description only (rewritten downstream, no full copy,
     source name never shown)."""
@@ -249,25 +249,45 @@ def save_state(path, state):
     state["used_ids"] = state["used_ids"][-2000:]
     json.dump(state, open(path, "w"), ensure_ascii=False, indent=1)
 
+def _enrich(item):
+    """Fetch article excerpt so bulletin script is long (8-10 min), not title-only."""
+    if len(item.get("summary",""))>=450 or "news.google.com" in item.get("link",""):
+        return item
+    try:
+        req=urllib.request.Request(item["link"],headers={"User-Agent":"Mozilla/5.0"})
+        page=urllib.request.urlopen(req,timeout=12).read(250000).decode("utf-8","ignore")
+        paras=[clean(x) for x in re.findall(r"<p[^>]*>(.*?)</p>",page,re.S)]
+        text=" ".join(x for x in paras if len(x)>60 and "\u0980"<=x[0]<="\u09ff" or len(x)>120)
+        if len(text)>len(item.get("summary","")):
+            item["summary"]=text[:950]
+    except Exception as e:
+        print("[enrich] fail",e)
+    return item
+
 def select(mode, max_items, state):
     items = verify(fetch_all())
     used = set(state["used_ids"])
     bn = [i for i in items if i["lang"] == "bn" and i["verified"]
-          and i["id"] not in used and category(i) != "drop"]
+          and category(i) != "drop"]
+    fresh=[i for i in bn if i["id"] not in used]
     if mode == "desher":
-        pool = [i for i in bn if category(i) == "desher"]
+        pools=[[i for i in fresh if category(i)=="desher"],
+               [i for i in fresh if category(i)=="world"],
+               [i for i in bn if category(i)=="desher"]]
     elif mode == "world":
-        pool = [i for i in bn if category(i) == "world"]
-    else:  # shorts: any verified Bangla breaking, India first
-        pool = bn
-    # trending first (recency+multi-source+heat); India first in shorts
-    pool.sort(key=lambda i: (0 if category(i) == "desher" else 1,
-                             -trend_score(i)))
-    picked = []
-    for it in pool:
-        if any(match_score(it, p)[0] >= 6 for p in picked):
-            continue
-        picked.append(it)
-        if len(picked) >= max_items:
-            break
-    return picked
+        pools=[[i for i in fresh if category(i)=="world"],
+               [i for i in fresh if category(i)=="desher"],
+               [i for i in bn if category(i)=="world"]]
+    else:
+        pools=[fresh]
+    picked=[]
+    for pool in pools:
+        pool.sort(key=lambda i:(0 if category(i)=="desher" else 1,-trend_score(i)))
+        for it in pool:
+            if any(it["id"]==p["id"] or match_score(it,p)[0]>=6 for p in picked):
+                continue
+            picked.append(it)
+            if len(picked)>=max_items: break
+        if len(picked)>=max_items: break
+    print(f"[select] {mode}: {len(picked)}/{max_items} items")
+    return [_enrich(i) for i in picked]
