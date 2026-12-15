@@ -26,10 +26,18 @@ def make_assets(workdir,seconds=60):
     for i in range(int(seconds/bar)):
         ch=chords[i%4]; start=int(i*bar*SR)
         for fr in ch:
-            seg=tone(fr,bar,0.055,0.35)*np.linspace(0.7,1.0,int(SR*bar))
+            seg=tone(fr,bar,0.085,0.35)*np.linspace(0.7,1.0,int(SR*bar))
             end=min(start+len(seg),len(bed)); bed[start:end]+=seg[:end-start]
         for b in range(4):
-            s=start+int(b*0.5*SR); seg=tone(ch[0],0.32,0.11,0.005,0.11)
+            s=start+int(b*0.5*SR); seg=tone(ch[0],0.32,0.16,0.005,0.11)
             end=min(s+len(seg),len(bed)); bed[s:end]+=seg[:end-s]
     save_wav(os.path.join(workdir,"bed.wav"),bed)
+    # breaking-news alert: two-tone beep + sweep (per item start)
+    alert=np.zeros(int(SR*0.9))
+    for j,fr in enumerate((880,1318.5)):
+        seg=tone(fr,0.22,0.30,0.005,0.12); st=int(SR*(0.05+j*0.28))
+        alert[st:st+len(seg)]+=seg
+    t=np.arange(int(SR*0.35))/SR
+    alert[int(SR*0.55):int(SR*0.55)+len(t)]+=0.14*np.sin(2*np.pi*(500+700*t/0.35)*t)*(1-t/0.35)
+    save_wav(os.path.join(workdir,"alert.wav"),alert)
     return bed

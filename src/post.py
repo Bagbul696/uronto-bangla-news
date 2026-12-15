@@ -1,42 +1,122 @@
 #!/usr/bin/env python3
-"""Posting stubs behind secrets. Without secrets: skip cleanly, never fail build.
-Secrets (GitHub Actions): TELEGRAM_BOT_TOKEN, FACEBOOK_PAGE_TOKEN,
-YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET, YOUTUBE_REFRESH_TOKEN."""
-import json, os, sys, urllib.request
+"""Posting with backup chain (BACKUP.md).
+- Each platform isolated: YouTube fail holeo Telegram/Facebook post hobe.
+- Fail -> state/retry_queue.json, `post.py --retry` abar try kore
+  (backoff 30m/2h/6h/12h/24h, max 5, tarpor dead + alert).
+- Token expired -> alert, baki platform cholbe.
+- Kill switch on -> kichui post hobe na.
+- Secrets na thakle skip (fail na, queue o na).
+Secrets: TELEGRAM_BOT_TOKEN, FACEBOOK_PAGE_TOKEN,
+YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET, YOUTUBE_REFRESH_TOKEN.
+Optional: TELEGRAM_ALERT_CHAT_ID (alert message pete)."""
+import json, os, subprocess, sys
+sys.path.insert(0, os.path.dirname(__file__))
+import backup
 
-def telegram(meta, outdir):
+FB_PAGE_ID = "1482340651635075"  # Uronto Bangla
+
+
+def _curl(args):
+    r = subprocess.run(["curl", "-s"] + args, capture_output=True, text=True, timeout=600)
+    return r.stdout
+
+
+def telegram(meta, video_path):
     tok = os.environ.get("TELEGRAM_BOT_TOKEN")
     if not tok:
-        print("[post] Telegram skipped: TELEGRAM_BOT_TOKEN secret not set"); return
-    # sendVideo multipart via curl for simplicity
-    import subprocess
-    r = subprocess.run(["curl", "-s", "-F", "chat_id=@urontobangla",
-                        "-F", f"video=@{os.path.join(outdir, meta['video'])}",
-                        "-F", f"caption={meta['title']}\nhttps://t.me/urontobangla",
-                        f"https://api.telegram.org/bot{tok}/sendVideo"],
-                       capture_output=True, text=True)
-    print("[post] Telegram:", r.stdout[:200])
+        print("[post] Telegram skipped: secret not set"); return "skipped"
+    out = _curl(["-F", "chat_id=@urontobangla", "-F", f"video=@{video_path}",
+                 "-F", f"caption={meta['title']}\nhttps://t.me/urontobangla",
+                 f"https://api.telegram.org/bot{tok}/sendVideo"])
+    print("[post] Telegram:", out[:200])
+    d = json.loads(out or "{}")
+    if not d.get("ok"):
+        raise RuntimeError(f"telegram: {out[:200]}")
+    return "ok"
 
-def facebook(meta, outdir):
+
+def facebook(meta, video_path):
     tok = os.environ.get("FACEBOOK_PAGE_TOKEN")
     if not tok:
-        print("[post] Facebook skipped: FACEBOOK_PAGE_TOKEN secret not set"); return
-    import subprocess
-    r = subprocess.run(["curl", "-s", "-F", f"source=@{os.path.join(outdir, meta['video'])}",
-                        "-F", f"title={meta['title']}", "-F", f"description={meta['description']}",
-                        "-F", f"access_token={tok}",
-                        "https://graph.facebook.com/v21.0/1482340651635075/videos"],
-                       capture_output=True, text=True)
-    print("[post] Facebook:", r.stdout[:200])
+        print("[post] Facebook skipped: secret not set"); return "skipped"
+    out = _curl(["-F", f"source=@{video_path}", "-F", f"title={meta['title']}",
+                 "-F", f"description={meta.get('description','')}",
+                 "-F", f"access_token={tok}",
+                 f"https://graph.facebook.com/v21.0/{FB_PAGE_ID}/videos"])
+    print("[post] Facebook:", out[:200])
+    d = json.loads(out or "{}")
+    if d.get("error"):
+        raise RuntimeError(f"facebook: {out[:200]}")
+    return "ok"
 
-def youtube(meta, outdir):
+
+def youtube(meta, video_path):
     if not os.environ.get("YOUTUBE_REFRESH_TOKEN"):
-        print("[post] YouTube skipped: YOUTUBE_* secrets not set"); return
-    print("[post] YouTube: OAuth secrets present — upload step to enable in Phase 2")
+        print("[post] YouTube skipped: secrets not set"); return "skipped"
+    # Upload code Phase 2 — queue kore rakha hoy jate hariye na jay.
+    raise RuntimeError("youtube upload Phase 2 pending (queued, hariye jabe na)")
+
+
+PLATFORMS = {"telegram": telegram, "facebook": facebook, "youtube": youtube}
+
+
+def post_all(meta, outdir):
+    if backup.kill_switch_on():
+        print("[post] KILL SWITCH on — post bondho")
+        return {"kill_switch": True}
+    backup.check_tokens()  # expired hole alert, post theme thakbe na
+    video_path = os.path.join(outdir, meta["video"])
+    results = {}
+    for name, fn in PLATFORMS.items():
+        try:
+            results[name] = fn(meta, video_path)
+        except Exception as e:
+            results[name] = f"failed: {e}"
+            backup.enqueue(name, meta, e, video_path=os.path.abspath(video_path))
+    print("[post] results:", results)
+    return results
+
+
+def retry_due():
+    """Retry queue er due entry gulo abar try. Video file na thakle
+    entry pending thake + alert (Actions artifact theke manual post)."""
+    if backup.kill_switch_on():
+        print("[retry] KILL SWITCH on"); return
+    q = backup.load_queue()
+    changed = False
+    for e in backup.due_entries(q):
+        vp = e.get("video_path") or ""
+        if not vp or not os.path.exists(vp):
+            print(f"[retry] {e['platform']} {e['video']}: video file nai "
+                  f"(artifact run {e.get('artifact_hint') or '?'} theke nao)")
+            backup.alert("retry-no-video",
+                         f"{e['platform']} retry: {e['video']} file nai. "
+                         f"GitHub Actions artifact theke download kore manual post koro.")
+            continue
+        meta = {"title": e["title"], "description": e.get("description", ""),
+                "video": e["video"]}
+        try:
+            res = PLATFORMS[e["platform"]](meta, vp)
+            if res == "skipped":
+                print(f"[retry] {e['platform']} secret nai, pending thaklo")
+                continue
+            backup.mark_attempt(e, True)
+            print(f"[retry] {e['platform']} {e['video']} OK")
+        except Exception as ex:
+            backup.mark_attempt(e, False, ex)
+            print(f"[retry] {e['platform']} fail ({e['attempts']}): {ex}")
+        changed = True
+    if changed:
+        backup.save_queue(q)
+
 
 if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "--retry":
+        retry_due(); sys.exit(0)
+    if len(sys.argv) > 1 and sys.argv[1] == "--check-tokens":
+        print(json.dumps(backup.check_tokens(), indent=1)); sys.exit(0)
     outdir = sys.argv[1] if len(sys.argv) > 1 else "out"
     meta = json.load(open(os.path.join(outdir, "result.json")))
     if not meta.get("built"):
         print("[post] nothing built"); sys.exit(0)
-    telegram(meta, outdir); facebook(meta, outdir); youtube(meta, outdir)
+    post_all(meta, outdir)

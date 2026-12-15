@@ -15,10 +15,25 @@ def edge_tts(text, out_mp3):
 def piper_tts(text, out_wav, workdir):
     model = os.path.join(workdir, "bn_BD-google-medium.onnx")
     if not os.path.exists(model):
+        for cand in (os.environ.get("URONTO_PIPER_MODEL", ""),
+                     os.path.join(os.path.dirname(__file__), "..", "models",
+                                  "bn_BD-google-medium.onnx")):
+            if cand and os.path.exists(cand):
+                import shutil; shutil.copy(cand, model)
+                if os.path.exists(cand + ".json"):
+                    shutil.copy(cand + ".json", model + ".json")
+                print("[tts] piper model cache theke nilam")
+                break
+    if not os.path.exists(model):
         base = "https://huggingface.co/rhasspy/piper-voices/resolve/main/bn/bn_BD/google/medium/"
         for f in ("bn_BD-google-medium.onnx", "bn_BD-google-medium.onnx.json"):
-            r = run(["curl", "-sL", "-o", os.path.join(workdir, f), base + f])
-            if r.returncode != 0:
+            ok = False
+            for attempt in range(3):  # model download retry
+                r = run(["curl", "-sL", "--retry", "2", "-o", os.path.join(workdir, f), base + f])
+                if r.returncode == 0 and os.path.getsize(os.path.join(workdir, f)) > 1000:
+                    ok = True; break
+            if not ok:
+                print("[tts] piper model download FAILED", f)
                 return False
     raw = out_wav + ".raw.wav"
     r = subprocess.run([sys.executable, "-m", "piper", "--model", model,
@@ -34,7 +49,11 @@ def piper_tts(text, out_wav, workdir):
     if r.returncode != 0:  # rubberband may be missing
         af = "bass=g=5,treble=g=3,acompressor=threshold=-18dB:ratio=3,loudnorm=I=-16:TP=-1.5"
         r = run(["ffmpeg", "-y", "-v", "error", "-i", raw, "-af", af, out_wav])
-    print("[tts] piper anchor:", "OK" if r.returncode == 0 else "FAILED")
+    if r.returncode != 0:  # last resort: raw piper voice, no processing
+        r = run(["ffmpeg", "-y", "-v", "error", "-i", raw, out_wav])
+        print("[tts] piper raw fallback:", "OK" if r.returncode == 0 else "FAILED")
+    else:
+        print("[tts] piper anchor: OK")
     return r.returncode == 0
 
 def synth(text, out_wav, workdir):

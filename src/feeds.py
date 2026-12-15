@@ -1,16 +1,19 @@
 """RSS fetch, dedupe, 2-source verification for Uronto Bangla."""
-import hashlib, html, json, os, re, urllib.request
+import hashlib, html, json, os, re, time, urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
-FEEDS = [
-    ("BBC Bangla", "https://feeds.bbci.co.uk/bengali/rss.xml", "bn"),
-    ("Prothom Alo", "https://www.prothomalo.com/feed", "bn"),
-    ("JagoNews24", "https://www.jagonews24.com/rss/rss.xml", "bn"),
-    ("BBC World", "https://feeds.bbci.co.uk/news/world/rss.xml", "en"),
-    ("Al Jazeera", "https://www.aljazeera.com/xml/rss/all.xml", "en"),
-    ("The Daily Star", "https://www.thedailystar.net/frontpage/rss.xml", "en"),
+FEEDS = [  # (name, [primary, backup...], lang) — ekta down hole porer ta
+    ("BBC Bangla", ["https://feeds.bbci.co.uk/bengali/rss.xml"], "bn"),
+    ("Prothom Alo", ["https://www.prothomalo.com/feed",
+                     "https://www.prothomalo.com/feed/"], "bn"),
+    ("JagoNews24", ["https://www.jagonews24.com/rss/rss.xml"], "bn"),
+    ("BBC World", ["https://feeds.bbci.co.uk/news/world/rss.xml",
+                   "https://feeds.bbci.co.uk/news/rss.xml"], "en"),
+    ("Al Jazeera", ["https://www.aljazeera.com/xml/rss/all.xml"], "en"),
+    ("The Daily Star", ["https://www.thedailystar.net/frontpage/rss.xml"], "en"),
 ]
+CACHE_PATH = os.path.join(os.path.dirname(__file__), "..", "state", "feed_cache.json")
 INDIA_KEYS = ["ভারত", "দিল্লি", "কলকাতা", "পশ্চিমবঙ্গ", "মোদী", "মমতা", "মুম্বাই",
               "চেন্নাই", "বেঙ্গালুরু", "হায়দরাবাদ", "উত্তর প্রদেশ", "বিহার", "আসাম",
               "ত্রিপুরা", "কেরালা", "গুজরাট", "রাজস্থান", "পাঞ্জাব", "ঝাড়খণ্ড",
@@ -26,25 +29,56 @@ def tokens(t):
     return {w.lower().strip("।,.:;!?\"'()[]") for w in re.findall(r"[A-Za-z0-9\u0980-\u09FF]+", t or "")
             if len(w) > 2 and w.lower() not in STOP}
 
+def _fetch_one(name, urls, lang, timeout):
+    last = None
+    for url in urls:
+        for attempt in range(2):  # retry once per URL
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent": "UrontoBanglaNews/1.0"})
+                raw = urllib.request.urlopen(req, timeout=timeout).read()
+                root = ET.fromstring(raw)
+                items = []
+                for it in root.iter("item"):
+                    g = lambda tag: clean(it.findtext(tag) or "")
+                    title, link, desc = g("title"), g("link"), g("description")
+                    if not title or not link:
+                        continue
+                    items.append({"title": title, "link": link, "summary": desc[:600],
+                                  "source": name, "lang": lang,
+                                  "id": hashlib.sha1(link.encode()).hexdigest()[:16],
+                                  "fetched": datetime.now(timezone.utc).isoformat()})
+                if items:
+                    return items
+                last = "empty feed"
+            except Exception as e:
+                last = e
+                time.sleep(2)
+    print(f"[feed] {name} ALL urls failed: {last} (baki source diye cholbe)")
+    return []
+
 def fetch_all(timeout=25):
-    items = []
-    for name, url, lang in FEEDS:
-        try:
-            req = urllib.request.Request(url, headers={"User-Agent": "UrontoBanglaNews/1.0"})
-            raw = urllib.request.urlopen(req, timeout=timeout).read()
-            root = ET.fromstring(raw)
-            for it in root.iter("item"):
-                g = lambda tag: clean(it.findtext(tag) or "")
-                title, link, desc = g("title"), g("link"), g("description")
-                if not title or not link:
-                    continue
-                items.append({"title": title, "link": link, "summary": desc[:600],
-                              "source": name, "lang": lang,
-                              "id": hashlib.sha1(link.encode()).hexdigest()[:16],
-                              "fetched": datetime.now(timezone.utc).isoformat()})
+    items, ok_sources = [], 0
+    for name, urls, lang in FEEDS:
+        got = _fetch_one(name, urls, lang, timeout)
+        if got:
+            ok_sources += 1
+            items += got
+    print(f"[feed] {ok_sources}/{len(FEEDS)} sources OK, {len(items)} items")
+    if items:
+        try:  # last-good cache for total-outage fallback
+            os.makedirs(os.path.dirname(CACHE_PATH), exist_ok=True)
+            json.dump(items, open(CACHE_PATH, "w"), ensure_ascii=False)
         except Exception as e:
-            print(f"[feed] {name} failed: {e}")
-    return items
+            print("[feed] cache save failed", e)
+        return items
+    # TOTAL outage: last-good cache (dedupe still applies, no fake news)
+    try:
+        cached = json.load(open(CACHE_PATH))
+        print(f"[feed] ALL sources down -> cache fallback {len(cached)} items")
+        return cached
+    except Exception:
+        print("[feed] ALL sources down, cache nai -> no items, alert jabe")
+        return []
 
 def is_india(item):
     t = (item["title"] + " " + item["summary"]).lower()

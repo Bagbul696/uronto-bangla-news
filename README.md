@@ -14,7 +14,7 @@ Telegram: https://t.me/urontobangla
 GitHub Actions (public repo = free minutes) runs the Python pipeline:
 RSS (BBC Bangla, Prothom Alo, JagoNews24 + BBC World, Al Jazeera, Daily Star)
 → dedupe → 2-source verification → Bangla script → anchor voice
-(edge-tts bn-BD-PradeepNeural, Piper fallback) → PIL news cards →
+(Piper speaker 0 final voice, edge-tts opt-in) → PIL news cards →
 FFmpeg video (1920x1080 long / 1080x1920 Short) + thumbnail + metadata.
 Cloudflare Worker cron (worker/) is the reliable clock that dispatches builds.
 
@@ -23,3 +23,7 @@ Cloudflare Worker cron (worker/) is the reliable clock that dispatches builds.
 - FACEBOOK_PAGE_TOKEN — long-lived Page token for Uronto Bangla Page
 - YOUTUBE_CLIENT_ID / YOUTUBE_CLIENT_SECRET / YOUTUBE_REFRESH_TOKEN
 Without secrets the pipeline still builds and uploads the video as an artifact.
+
+## Backup plan
+Fallback chain, retry queue, kill switch, weekly backup, failure table:
+**[BACKUP.md](BACKUP.md)** — ki hole ki hobe, owner ki korbe.

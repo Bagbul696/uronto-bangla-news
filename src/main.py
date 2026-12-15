@@ -5,7 +5,7 @@ Posting is separate (post.py) and skipped without secrets."""
 import argparse, json, os, subprocess, sys
 from datetime import datetime, timezone, timedelta
 sys.path.insert(0, os.path.dirname(__file__))
-import feeds, render, tts, audio, broll, seo, selfimprove
+import feeds, render, tts, audio, broll, seo, selfimprove, backup, rewrite
 
 IST = timezone(timedelta(hours=5, minutes=30))
 ROOT = os.path.join(os.path.dirname(__file__), "..")
@@ -18,7 +18,7 @@ def script_for(items, mode):
     for i, it in enumerate(items, 1):
         seg = it["title"].rstrip("।") + "।"
         if it.get("summary"):
-            seg += " " + it["summary"][:300]
+            seg += " " + rewrite.rewrite(it["summary"][:300])
         parts.append(seg)
     parts.append("আরও খবর পেতে উড়ন্ত বাংলা নিউজের সঙ্গেই থাকুন। ধন্যবাদ।")
     return parts
@@ -81,7 +81,7 @@ def build(mode, max_items, outdir, state_path, dry_items=None):
     for v in voices: inputs += ["-i", v]
     base_idx = tick_idx + 1
     inputs += ["-i", os.path.join(work, "sting.wav"), "-i", os.path.join(work, "whoosh.wav"),
-               "-i", os.path.join(work, "bed.wav")]
+               "-i", os.path.join(work, "bed.wav"), "-i", os.path.join(work, "alert.wav")]
     fc = []
     for i, d in enumerate(durs):
         ii = scene_input_idx[i]
@@ -104,21 +104,31 @@ def build(mode, max_items, outdir, state_path, dry_items=None):
     en = render.font_path(render.EN_BOLD)
     fc.append(f"[vtk][lab]overlay=0:H-96,drawtext=fontfile={en}:text='LIVE UPDATES':"
               f"fontsize=34:fontcolor=white:x=18:y=H-66,format=yuv420p[vout]")
-    # audio
-    labels, t0 = [], 0.0
+    # audio: voice bus + SFX + bed ducked under voice (news sound audible)
+    labels, vlabels, t0 = [], [], 0.0
     for i, v in enumerate(voices):
         fc.append(f"[{base_idx+i}:a]adelay={int(t0*1000)}|{int(t0*1000)},apad,atrim=0:{total:.2f}[a{i}]")
-        labels.append(f"[a{i}]"); t0 += durs[i]
-    sting_i, whoosh_i, bed_i = base_idx + len(voices), base_idx + len(voices) + 1, base_idx + len(voices) + 2
-    fc.append(f"[{sting_i}:a]apad,atrim=0:{total:.2f},volume=0.65[sting]")
+        vlabels.append(f"[a{i}]"); t0 += durs[i]
+    fc.append("".join(vlabels) + f"amix=inputs={len(vlabels)}:duration=first:normalize=0,asplit=2[vmain][vkey]")
+    labels.append("[vmain]")
+    sting_i, whoosh_i, bed_i, alert_i = (base_idx + len(voices), base_idx + len(voices) + 1,
+                                         base_idx + len(voices) + 2, base_idx + len(voices) + 3)
+    fc.append(f"[{sting_i}:a]apad,atrim=0:{total:.2f},volume=1.05[sting]")
     labels.append("[sting]")
     t0 = durs[0]
     for i in range(1, len(durs)):
         fc.append(f"[{whoosh_i}:a]adelay={int((t0-0.35)*1000)}|{int((t0-0.35)*1000)},"
-                  f"apad,atrim=0:{total:.2f},volume=0.5[w{i}]")
+                  f"apad,atrim=0:{total:.2f},volume=0.95[w{i}]")
         labels.append(f"[w{i}]"); t0 += durs[i]
-    fc.append(f"[{bed_i}:a]atrim=0:{total:.2f},volume=0.10,"
-              f"afade=t=in:st=0:d=0.8,afade=t=out:st={total-1.5:.2f}:d=1.5[bed]")
+    t0 = 0.0
+    for i in range(len(durs)):
+        fc.append(f"[{alert_i}:a]adelay={int(t0*1000)}|{int(t0*1000)},"
+                  f"apad,atrim=0:{total:.2f},volume=0.85[al{i}]")
+        labels.append(f"[al{i}]"); t0 += durs[i]
+    fc.append(f"[{bed_i}:a]atrim=0:{total:.2f},volume=0.55,"
+              f"afade=t=in:st=0:d=0.8,afade=t=out:st={total-1.5:.2f}:d=1.5[bedraw]")
+    # sidechain duck: voice bolle bed neme jay, pause e bed shona jay
+    fc.append("[bedraw][vkey]sidechaincompress=threshold=0.015:ratio=8:attack=15:release=350[bed]")
     labels.append("[bed]")
     fc.append("".join(labels) + f"amix=inputs={len(labels)}:duration=first:normalize=0,"
               "alimiter=limit=0.95[aout]")
@@ -164,4 +174,17 @@ if __name__ == "__main__":
     ap.add_argument("--out", default="out")
     ap.add_argument("--state", default=os.path.join(ROOT, "state", "used.json"))
     a = ap.parse_args()
-    build(a.mode, a.max_items, a.out, a.state)
+    if backup.kill_switch_on():
+        print("[backup] KILL SWITCH on — build bondho (BACKUP.md dekho)")
+        os.makedirs(a.out, exist_ok=True)
+        json.dump({"built": False, "reason": "kill_switch"},
+                  open(os.path.join(a.out, "result.json"), "w"))
+        sys.exit(0)
+    try:
+        build(a.mode, a.max_items, a.out, a.state)
+    except Exception as e:
+        backup.alert("build-failed", f"{a.mode} build fail: {e}")
+        os.makedirs(a.out, exist_ok=True)
+        json.dump({"built": False, "reason": f"error: {e}"},
+                  open(os.path.join(a.out, "result.json"), "w"))
+        raise
