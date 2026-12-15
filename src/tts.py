@@ -36,19 +36,20 @@ def piper_tts(text, out_wav, workdir):
                 print("[tts] piper model download FAILED", f)
                 return False
     raw = out_wav + ".raw.wav"
+    # clarity fix 2026-12-15 (Bagbul: bojha jache na): slower + sentence pause
     r = subprocess.run([sys.executable, "-m", "piper", "--model", model,
-                        "--speaker", "0", "--output_file", raw],
+                        "--speaker", "0", "--length-scale", "1.15",
+                        "--sentence-silence", "0.35", "--output_file", raw],
                        input=text.encode(), capture_output=True)
     if r.returncode != 0 or not os.path.exists(raw):
         print("[tts] piper FAILED", r.stderr[-300:])
         return False
-    # anchor processing: pitch -2 st, bass, presence, compression, loudnorm
-    af = ("rubberband=pitch=0.8909,bass=g=5,treble=g=3,"
-          "acompressor=threshold=-18dB:ratio=3,loudnorm=I=-16:TP=-1.5")
+    # clarity EQ: NO pitch drop / bass boost (muffled voice-er karon chilo).
+    # Deep speaker 0 thakbe, kintu clear: highpass, low-mid cut, presence boost.
+    af = ("highpass=f=80,equalizer=f=300:width_type=o:width=1:g=-3,"
+          "equalizer=f=3000:width_type=o:width=1:g=4,treble=g=2,"
+          "acompressor=threshold=-18dB:ratio=2.5,loudnorm=I=-15:TP=-1.5")
     r = run(["ffmpeg", "-y", "-v", "error", "-i", raw, "-af", af, out_wav])
-    if r.returncode != 0:  # rubberband may be missing
-        af = "bass=g=5,treble=g=3,acompressor=threshold=-18dB:ratio=3,loudnorm=I=-16:TP=-1.5"
-        r = run(["ffmpeg", "-y", "-v", "error", "-i", raw, "-af", af, out_wav])
     if r.returncode != 0:  # last resort: raw piper voice, no processing
         r = run(["ffmpeg", "-y", "-v", "error", "-i", raw, out_wav])
         print("[tts] piper raw fallback:", "OK" if r.returncode == 0 else "FAILED")
