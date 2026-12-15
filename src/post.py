@@ -57,7 +57,35 @@ def youtube(meta, video_path):
     raise RuntimeError("youtube upload Phase 2 pending (queued, hariye jabe na)")
 
 
+def telegram_card(meta, photo_path):
+    tok = os.environ.get("TELEGRAM_BOT_TOKEN")
+    if not tok:
+        print("[post] Telegram card skipped: secret not set"); return "skipped"
+    out = _curl(["-F", "chat_id=@urontobangla", "-F", f"photo=@{photo_path}",
+                 "-F", f"caption={meta.get('description','')[:1024]}",
+                 f"https://api.telegram.org/bot{tok}/sendPhoto"])
+    print("[post] Telegram card:", out[:200])
+    if not json.loads(out or "{}").get("ok"):
+        raise RuntimeError(f"telegram card: {out[:200]}")
+    return "ok"
+
+
+def facebook_card(meta, photo_path):
+    tok = os.environ.get("FACEBOOK_PAGE_TOKEN")
+    if not tok:
+        print("[post] Facebook card skipped: secret not set"); return "skipped"
+    out = _curl(["-F", f"source=@{photo_path}",
+                 "-F", f"caption={meta.get('description','')}",
+                 "-F", f"access_token={tok}",
+                 f"https://graph.facebook.com/v21.0/{FB_PAGE_ID}/photos"])
+    print("[post] Facebook card:", out[:200])
+    if json.loads(out or "{}").get("error"):
+        raise RuntimeError(f"facebook card: {out[:200]}")
+    return "ok"
+
+
 PLATFORMS = {"telegram": telegram, "facebook": facebook, "youtube": youtube}
+CARD_PLATFORMS = {"telegram_card": telegram_card, "facebook_card": facebook_card}
 
 
 def post_all(meta, outdir):
@@ -73,6 +101,18 @@ def post_all(meta, outdir):
         except Exception as e:
             results[name] = f"failed: {e}"
             backup.enqueue(name, meta, e, video_path=os.path.abspath(video_path))
+    # viral news cards: FB portrait (1080x1350) + Telegram square (1080x1080)
+    for c in meta.get("cards", []):
+        for name, fn, key in (("facebook_card", facebook_card, "portrait"),
+                              ("telegram_card", telegram_card, "square")):
+            path = os.path.join(outdir, c[key])
+            cmeta = {"title": c["title"], "description": c["caption"],
+                     "video": c[key], "mode": meta.get("mode", "")}
+            try:
+                results[f"{name}:{c[key]}"] = fn(cmeta, path)
+            except Exception as e:
+                results[f"{name}:{c[key]}"] = f"failed: {e}"
+                backup.enqueue(name, cmeta, e, video_path=os.path.abspath(path))
     print("[post] results:", results)
     return results
 
@@ -96,7 +136,8 @@ def retry_due():
         meta = {"title": e["title"], "description": e.get("description", ""),
                 "video": e["video"]}
         try:
-            res = PLATFORMS[e["platform"]](meta, vp)
+            fn = PLATFORMS.get(e["platform"]) or CARD_PLATFORMS[e["platform"]]
+            res = fn(meta, vp)
             if res == "skipped":
                 print(f"[retry] {e['platform']} secret nai, pending thaklo")
                 continue

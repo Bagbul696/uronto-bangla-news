@@ -5,7 +5,7 @@ Posting is separate (post.py) and skipped without secrets."""
 import argparse, json, os, subprocess, sys
 from datetime import datetime, timezone, timedelta
 sys.path.insert(0, os.path.dirname(__file__))
-import feeds, render, tts, audio, broll, seo, selfimprove, backup, rewrite
+import feeds, render, tts, audio, broll, seo, selfimprove, backup, rewrite, card
 
 IST = timezone(timedelta(hours=5, minutes=30))
 ROOT = os.path.join(os.path.dirname(__file__), "..")
@@ -141,6 +141,11 @@ def build(mode, max_items, outdir, state_path, dry_items=None):
     subprocess.run(cmd, check=True)
     thumb = os.path.join(outdir, f"uronto-{mode}-{stamp}-thumb.jpg")
     render.thumbnail(items[0], datebar, mode).save(thumb, quality=90)
+    # viral news cards (1080x1080 + 1080x1350) for top stories
+    try:
+        cards = card.make_cards(items, mode, now, datebar, outdir, stamp)
+    except Exception as e:
+        print("[card] failed, video unaffected:", e); cards = []
     # chapters from scene durations (intro = scene 0)
     chapters, tacc = [], 0.0
     for i, it in enumerate(items):
@@ -156,6 +161,7 @@ def build(mode, max_items, outdir, state_path, dry_items=None):
         "topics": seo.topics_of(items),
         "description": seo.description(items, mode, now, chapters),
         "tags": seo.tags(items, mode),
+        "cards": cards,
         "items": [{k: it[k] for k in ("title", "link", "source", "sources", "verify_note")} for it in items],
         "created_ist": now.isoformat(),
     }
