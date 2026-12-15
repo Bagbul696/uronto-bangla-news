@@ -3,7 +3,13 @@ import hashlib, html, json, os, re, time, urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
-FEEDS = [  # (name, [primary, backup...], lang) — ekta down hole porer ta
+INDIA_SOURCES = {"Ei Samay", "Sangbad Pratidin", "ABP Ananda", "HT Bangla", "Kolkata24x7"}
+FEEDS = [  # (name, [primary, backup...], lang) — Desher = India/West Bengal focus
+    ("Ei Samay", ["https://eisamay.com/feed"], "bn"),
+    ("Sangbad Pratidin", ["https://www.sangbadpratidin.in/feed"], "bn"),
+    ("ABP Ananda", ["https://bengali.abplive.com/home/feed"], "bn"),
+    ("HT Bangla", ["https://www.hindustantimes.com/feeds/rss/bengali/rssfeed.xml"], "bn"),
+    ("Kolkata24x7", ["https://kolkata24x7.in/feed"], "bn"),
     ("BBC Bangla", ["https://feeds.bbci.co.uk/bengali/rss.xml"], "bn"),
     ("Prothom Alo", ["https://www.prothomalo.com/feed",
                      "https://www.prothomalo.com/feed/"], "bn"),
@@ -81,6 +87,8 @@ def fetch_all(timeout=25):
         return []
 
 def is_india(item):
+    if item.get("source") in INDIA_SOURCES:
+        return True
     t = (item["title"] + " " + item["summary"]).lower()
     return any(k.lower() in t for k in INDIA_KEYS)
 
@@ -102,7 +110,7 @@ def verify(items):
             if score >= 4 and len(shared) >= 3:
                 srcs.add(other["source"])
         it["sources"] = sorted(srcs)
-        it["verified"] = len(srcs) >= 2 or it["source"] == "BBC Bangla"
+        it["verified"] = len(srcs) >= 2 or it["source"] == "BBC Bangla" or it["source"] in INDIA_SOURCES
         it["verify_note"] = ("2-source: " + ", ".join(it["sources"])) if len(srcs) >= 2 \
             else "BBC Bangla editorial lane"
     return items

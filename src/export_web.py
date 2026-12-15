@@ -13,7 +13,7 @@ OUT = os.path.join(os.path.dirname(__file__), "..", "data", "news.json")
 def export(max_items=40):
     items = feeds.verify(feeds.fetch_all())
     bn = [i for i in items if i["lang"] == "bn" and i["verified"]]
-    bn.sort(key=lambda i: -len(i["sources"]))
+    bn.sort(key=lambda i: (0 if feeds.is_india(i) else 1, -len(i["sources"])))  # Desher (India/WB) age
     seen, out = [], []
     for it in bn:
         if any(feeds.match_score(it, s)[0] >= 6 for s in seen):
