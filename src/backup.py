@@ -92,6 +92,7 @@ def enqueue(platform, meta, error, video_path=None):
         "description": meta.get("description", ""),
         "thumbnail": meta.get("thumbnail", ""),
         "mode": meta.get("mode", ""),
+        "items": meta.get("items", []),
         "attempts": 0,
         "status": "pending",
         "created": now_iso(),

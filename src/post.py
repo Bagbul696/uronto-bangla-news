@@ -11,7 +11,8 @@ YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET, YOUTUBE_REFRESH_TOKEN.
 Optional: TELEGRAM_ALERT_CHAT_ID (alert message pete)."""
 import json, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(__file__))
-import backup
+import backup, telegram_text
+from datetime import datetime, timezone, timedelta
 
 FB_PAGE_ID = "1482340651635075"  # Uronto Bangla
 
@@ -84,6 +85,55 @@ def facebook_card(meta, photo_path):
     return "ok"
 
 
+def _tg_send(tok, method, payload):
+    out = _curl(["-H", "Content-Type: application/json",
+                 "-d", json.dumps(payload, ensure_ascii=False),
+                 f"https://api.telegram.org/bot{tok}/{method}"])
+    d = json.loads(out or "{}")
+    if not d.get("ok"):
+        raise RuntimeError(f"telegram {method}: {out[:200]}")
+    return d["result"]
+
+
+def telegram_long(meta, _path=None):
+    """Full Bangla article text post + Telegraph Instant View +
+    pinned summary + inline buttons. Split >4096 chars."""
+    tok = os.environ.get("TELEGRAM_BOT_TOKEN")
+    if not tok:
+        print("[post] Telegram long text skipped: secret not set"); return "skipped"
+    items = meta.get("items") or []
+    if not items:
+        print("[post] Telegram long text: no items"); return "skipped"
+    mode = meta.get("mode", "world")
+    now = datetime.now(timezone(timedelta(hours=5, minutes=30)))
+    tg_url = telegram_text.telegraph_page(items, mode, now)
+    # pinned summary first
+    try:
+        msg = _tg_send(tok, "sendMessage", {
+            "chat_id": telegram_text.CHANNEL,
+            "text": telegram_text.summary_html(items, mode, now),
+            "parse_mode": "HTML", "disable_notification": True,
+            "link_preview_options": {"is_disabled": True}})
+        _tg_send(tok, "pinChatMessage", {
+            "chat_id": telegram_text.CHANNEL, "message_id": msg["message_id"],
+            "disable_notification": True})
+        print("[post] Telegram summary pinned")
+    except Exception as e:
+        print("[post] Telegram pin failed (bot admin pin permission?):", e)
+    # full article, split, buttons on last chunk
+    chunks = telegram_text.split_html(
+        telegram_text.article_html(items, mode, now, meta.get("title", "")))
+    for i, chunk in enumerate(chunks):
+        payload = {"chat_id": telegram_text.CHANNEL, "text": chunk,
+                   "parse_mode": "HTML",
+                   "link_preview_options": {"is_disabled": True}}
+        if i == len(chunks) - 1:
+            payload["reply_markup"] = telegram_text.inline_buttons(tg_url)
+        _tg_send(tok, "sendMessage", payload)
+    print(f"[post] Telegram long article OK ({len(chunks)} message)")
+    return "ok"
+
+
 PLATFORMS = {"telegram": telegram, "facebook": facebook, "youtube": youtube}
 CARD_PLATFORMS = {"telegram_card": telegram_card, "facebook_card": facebook_card}
 
@@ -113,6 +163,13 @@ def post_all(meta, outdir):
             except Exception as e:
                 results[f"{name}:{c[key]}"] = f"failed: {e}"
                 backup.enqueue(name, cmeta, e, video_path=os.path.abspath(path))
+    # Telegram long article text (full Bangla news + Instant View + pin)
+    try:
+        results["telegram_long"] = telegram_long(meta)
+    except Exception as e:
+        results["telegram_long"] = f"failed: {e}"
+        backup.enqueue("telegram_long", meta, e,
+                       video_path=os.path.abspath(video_path))
     print("[post] results:", results)
     return results
 
@@ -134,8 +191,16 @@ def retry_due():
                          f"GitHub Actions artifact theke download kore manual post koro.")
             continue
         meta = {"title": e["title"], "description": e.get("description", ""),
-                "video": e["video"]}
+                "video": e["video"], "mode": e.get("mode", "world"),
+                "items": e.get("items", [])}
         try:
+            if e["platform"] == "telegram_long":
+                res = telegram_long(meta)
+                if res == "skipped":
+                    print("[retry] telegram_long secret nai, pending thaklo")
+                    continue
+                backup.mark_attempt(e, True); changed = True
+                print("[retry] telegram_long OK"); continue
             fn = PLATFORMS.get(e["platform"]) or CARD_PLATFORMS[e["platform"]]
             res = fn(meta, vp)
             if res == "skipped":

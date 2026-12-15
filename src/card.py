@@ -3,7 +3,7 @@
 
 Per top story: 1080x1080 (Facebook feed) + 1080x1350 (portrait, more
 feed space) Bangla news card — logo, big bold headline with orange
-key-word highlights, summary box, source + date, ticker bar at bottom,
+key-word highlights, summary box, date, ticker bar at bottom,
 Uronto Bangla branding only (no place names in branding).
 Posted to Facebook Page + Telegram by post.py with viral caption.
 Schedule: rides with every bulletin (top 3 stories) and hourly
@@ -77,9 +77,6 @@ def news_card(item, datebar, size=(1080, 1080), label="BREAKING NEWS"):
                     x += d.textlength(tok, font=f2) + space
                 yy += 66
             y += card_h + 22
-    # source + follow line
-    render.draw_lines(d, W, [["Source:", item.get("source", "")]],
-                      render.F(render.EN_BOLD, 38), min(y, H - ticker_h - 58), 50, LIGHT)
     # ticker bar (static strip, bottom)
     d.rectangle([0, H - ticker_h, W, H], fill=(8, 10, 18, 255))
     d.rectangle([0, H - ticker_h, 300, H], fill=RED + (255,))
@@ -93,7 +90,7 @@ def card_caption(item, mode, now):
     hook = seo.HOOKS.get(mode, seo.HOOKS["shorts"])[0]
     parts = [f"🔴 {hook}",
              f"📰 {item['title']}",
-             f"📅 {seo.bangla_date(now)} | সূত্র: {item.get('source','')}"]
+             f"📅 {seo.bangla_date(now)} | Uronto Bangla News"]
     if item.get("summary"):
         parts += ["", item["summary"][:400].strip()]
     parts += ["",
@@ -116,8 +113,7 @@ def make_cards(items, mode, now, datebar, outdir, stamp):
         pt = f"card-{mode}-{stamp}-{i}-1080x1350.png"
         news_card(it, datebar, (1080, 1080), label).save(os.path.join(outdir, sq))
         news_card(it, datebar, (1080, 1350), label).save(os.path.join(outdir, pt))
-        cards.append({"title": it["title"], "source": it.get("source", ""),
-                      "link": it.get("link", ""), "square": sq, "portrait": pt,
+        cards.append({"title": it["title"], "square": sq, "portrait": pt,
                       "caption": card_caption(it, mode, now)})
         print("[card] built", sq, "+", pt)
     return cards

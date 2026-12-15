@@ -177,7 +177,7 @@ def description(items, mode, now, chapters=None):
     parts = [f"🔴 {label}, {bdate} | International News | ajker khobor | Uronto Bangla News",
              "সারা বিশ্বের সর্বশেষ খবর প্রতিদিন পেতে চ্যানেলটি Subscribe করে পাশে থাকুন।",
              "", "📌 আজকের খবর:"]
-    parts += [f"• {it['title']} (সূত্র: {it['source']}) {it['link']}" for it in items]
+    parts += [f"• {it['title']}" for it in items]
     if chapters:
         parts += ["", "⏱️ Chapters:"] + chapters
     parts += ["", "📲 Telegram: https://t.me/urontobangla",

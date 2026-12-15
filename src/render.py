@@ -132,7 +132,6 @@ def story_scene(W,H,item,datebar,idx,total):
                     d.text((x,yy),tok,font=f2,fill=DARK); x+=d.textlength(tok,font=f2)+space
                 yy+=int(64*s)
             y+=card_h+int(20*s)
-    draw_lines(d,W,[["Source:",item["source"]]],F(EN_BOLD,int(38*s)),min(y,H-190),int(50*s),LIGHT)
     return img
 
 def ticker_strip(headlines):
@@ -180,5 +179,4 @@ def story_overlay(W,H,item,datebar,idx,total):
     d.rounded_rectangle([int(44*s),y,W-int(44*s),y+box_h],radius=28,fill=(3,12,36,215))
     d.rounded_rectangle([int(44*s),y,W-int(44*s),y+12],radius=6,fill=ORANGE+(255,))
     y=draw_lines(d,W,lines,f,y+int(30*s),int(88*s))+int(16*s)
-    draw_lines(d,W,[["Source:",item["source"]]],F(EN_BOLD,int(36*s)),min(y,H-190),int(48*s),LIGHT)
     return img

@@ -4,3 +4,4 @@ test-state.json
 test-run.log
 out/
 __pycache__/
+state/telegraph.json

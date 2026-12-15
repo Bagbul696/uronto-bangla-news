@@ -162,7 +162,7 @@ def build(mode, max_items, outdir, state_path, dry_items=None):
         "description": seo.description(items, mode, now, chapters),
         "tags": seo.tags(items, mode),
         "cards": cards,
-        "items": [{k: it[k] for k in ("title", "link", "source", "sources", "verify_note")} for it in items],
+        "items": [{"title": it["title"], "summary": it.get("summary", "")} for it in items],
         "created_ist": now.isoformat(),
     }
     json.dump(meta, open(os.path.join(outdir, "result.json"), "w"), ensure_ascii=False, indent=1)
