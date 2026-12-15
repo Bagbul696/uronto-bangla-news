@@ -37,18 +37,47 @@ def telegram(meta, video_path):
 
 
 def facebook(meta, video_path):
+    """Resumable upload via graph-video (simple graph upload boro file
+    e ok bole kintu video publish hoy na — run7 card gelo, video jayni)."""
     tok = (os.environ.get("FACEBOOK_PAGE_TOKEN") or "").strip().strip(chr(34)).strip(chr(39))
     if not tok:
         print("[post] Facebook skipped: secret not set"); return "skipped"
-    out = _curl(["-F", f"source=@{video_path}", "-F", f"title={meta['title']}",
-                 "-F", f"description={meta.get('description','')}",
-                 "-F", f"access_token={tok}",
-                 f"https://graph.facebook.com/v21.0/{FB_PAGE_ID}/videos"])
-    print("[post] Facebook:", out[:200])
+    size = os.path.getsize(video_path)
+    print(f"[post] Facebook video {size/1048576:.1f} MB resumable upload")
+    base = f"https://graph-video.facebook.com/v21.0/{FB_PAGE_ID}/videos"
+    out = _curl(["-F", "upload_phase=start", "-F", f"file_size={size}",
+                 "-F", f"access_token={tok}", base])
     d = json.loads(out or "{}")
-    if d.get("error"):
-        raise RuntimeError(f"facebook: {out[:200]}")
-    return "ok"
+    if d.get("error") or not d.get("upload_session_id"):
+        raise RuntimeError(f"facebook start: {out[:200]}")
+    sid, vid = d["upload_session_id"], d.get("video_id")
+    start, end = int(d.get("start_offset", 0)), int(d.get("end_offset", 0))
+    with open(video_path, "rb") as f:
+        data = f.read()
+    while start < size:
+        chunk = data[start:end] if end > start else data[start:start+4194304]
+        tmp = video_path + ".chunk"
+        open(tmp, "wb").write(chunk)
+        out = _curl(["-F", "upload_phase=transfer",
+                     "-F", f"upload_session_id={sid}",
+                     "-F", f"start_offset={start}",
+                     "-F", f"video_file_chunk=@{tmp}",
+                     "-F", f"access_token={tok}", base])
+        d = json.loads(out or "{}")
+        if d.get("error"):
+            raise RuntimeError(f"facebook transfer: {out[:200]}")
+        start, end = int(d["start_offset"]), int(d["end_offset"])
+    out = _curl(["-F", "upload_phase=finish",
+                 "-F", f"upload_session_id={sid}",
+                 "-F", f"title={meta['title'][:255]}",
+                 "-F", f"description={meta.get('description','')}",
+                 "-F", "published=true",
+                 "-F", f"access_token={tok}", base])
+    print("[post] Facebook finish:", out[:200], "video_id:", vid)
+    d = json.loads(out or "{}")
+    if d.get("error") or not d.get("success", True):
+        raise RuntimeError(f"facebook finish: {out[:200]}")
+    return f"ok:{vid}"
 
 
 def youtube(meta, video_path):
