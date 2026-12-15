@@ -1,10 +1,11 @@
 name: Uronto Bangla Bulletin
 on:
   schedule:
-    - cron: "30 2 * * *"
-    - cron: "30 7 * * *"
-    - cron: "30 14 * * *"
-    - cron: "30 16 * * *"
+    # IST = UTC+5:30. World: 08:00 & 20:00 IST. Desher: 13:00 & 22:00 IST.
+    - cron: "30 2 * * *"    # 08:00 IST world
+    - cron: "30 7 * * *"    # 13:00 IST desher
+    - cron: "30 14 * * *"   # 20:00 IST world
+    - cron: "30 16 * * *"   # 22:00 IST desher
   workflow_dispatch:
     inputs:
       mode:
@@ -47,17 +48,26 @@ jobs:
             else echo "mode=world" >> $GITHUB_OUTPUT; fi
             echo "max=8" >> $GITHUB_OUTPUT
           fi
-      - name: Build bulletin video
+      - name: Build bulletin video (fail hole ekbar retry)
+        id: build1
+        continue-on-error: true
         run: python3 src/main.py --mode ${{ steps.mode.outputs.mode }} --max-items ${{ steps.mode.outputs.max }} --out out
+      - name: Build retry (backup)
+        if: steps.build1.outcome == 'failure'
+        run: |
+          sleep 60
+          python3 src/main.py --mode ${{ steps.mode.outputs.mode }} --max-items ${{ steps.mode.outputs.max }} --out out
       - name: Post (skips cleanly without secrets)
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
         run: python3 src/post.py out
       - name: Upload video artifact
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: uronto-${{ steps.mode.outputs.mode }}-${{ github.run_number }}
@@ -70,6 +80,17 @@ jobs:
         run: |
           git config user.name "uronto-bot"
           git config user.email "bot@urontobangla.local"
-          git add state/used.json || true
+          git add state/used.json state/retry_queue.json state/alerts.jsonl state/performance.jsonl state/feed_cache.json || true
           git diff --cached --quiet || git commit -m "state: bulletin $(date -u +%FT%TZ)"
+          git push || true
+      - name: Alert on failure (backup)
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+        run: |
+          python3 -c "import sys; sys.path.insert(0,'src'); import backup; backup.alert('actions-failed','Bulletin workflow fail koreche, retry o fail. GitHub Actions log dekho.')"
+          git config user.name "uronto-bot"; git config user.email "bot@urontobangla.local"
+          git add state/alerts.jsonl || true
+          git diff --cached --quiet || git commit -m "alert: bulletin failed"
           git push || true

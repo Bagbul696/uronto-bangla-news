@@ -1,7 +1,7 @@
 name: Uronto Bangla Shorts
 on:
   schedule:
-    - cron: "15 * * * *"
+    - cron: "15 * * * *"   # hourly breaking check
   workflow_dispatch:
 permissions:
   contents: write
@@ -17,14 +17,30 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-dejavu-core
           pip install -q -r requirements.txt
-      - run: python3 src/main.py --mode shorts --max-items 1 --out out
+      - name: Retry queued posts first (backup)
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+        run: python3 src/post.py --retry || true
+      - name: Build short (fail hole ekbar retry)
+        id: build1
+        continue-on-error: true
+        run: python3 src/main.py --mode shorts --max-items 1 --out out
+      - if: steps.build1.outcome == 'failure'
+        run: |
+          sleep 60
+          python3 src/main.py --mode shorts --max-items 1 --out out
       - name: Post (skips cleanly without secrets)
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
         run: python3 src/post.py out
-      - uses: actions/upload-artifact@v4
+      - if: always()
+        uses: actions/upload-artifact@v4
         with:
           name: uronto-short-${{ github.run_number }}
           path: |
@@ -36,6 +52,6 @@ jobs:
         run: |
           git config user.name "uronto-bot"
           git config user.email "bot@urontobangla.local"
-          git add state/used.json || true
+          git add state/used.json state/retry_queue.json state/alerts.jsonl state/performance.jsonl state/feed_cache.json || true
           git diff --cached --quiet || git commit -m "state: short $(date -u +%FT%TZ)"
           git push || true

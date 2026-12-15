@@ -1,0 +1,42 @@
+name: Uronto Bangla Weekly Backup
+on:
+  schedule:
+    - cron: "30 4 * * 1"   # Monday 10:00 IST
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Token health check (expired hole alert)
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+        run: python3 src/post.py --check-tokens || true
+      - name: Make backup zip (state + data + config, no secrets)
+        run: |
+          STAMP=$(date -u +%Y%m%d)
+          python3 src/backup.py zip "uronto-backup-$STAMP.zip"
+          echo "STAMP=$STAMP" >> $GITHUB_ENV
+      - name: Upload backup artifact (90 days)
+        uses: actions/upload-artifact@v4
+        with:
+          name: uronto-backup-${{ env.STAMP }}
+          path: uronto-backup-*.zip
+          retention-days: 90
+      - name: Publish backup release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "backup-$STAMP" uronto-backup-$STAMP.zip \
+            --title "Uronto Bangla backup $STAMP" \
+            --notes "Weekly state+config backup. Restore: BACKUP.md dekho." || \
+          gh release upload "backup-$STAMP" uronto-backup-$STAMP.zip --clobber
