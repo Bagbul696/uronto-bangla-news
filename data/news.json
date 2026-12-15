@@ -1,13 +1,37 @@
 {
- "updated": "2026-12-15T20:33:46.541222+05:30",
+ "updated": "2026-12-15T21:19:34.881769+05:30",
  "items": [
+  {
+   "id": "54c23fdb94eba080",
+   "title": "Crime News: সন্দেহের বশে শাশুড়ির সামনেই স্ত্রীকে খুন! রাতভর দেহ আগলে বসে স্বামী, সকালে দরজা ভেঙে উদ্ধার",
+   "summary": "",
+   "category": "desher",
+   "image": "",
+   "trend": 65.3,
+   "tags": [
+    "desh"
+   ],
+   "published": "2026-12-15T13:30:00+00:00"
+  },
+  {
+   "id": "ddff2301bf787ee5",
+   "title": "Modi Melody Selfie Time: জি২০ শীর্ষ সম্মেলন থেকে এল ‘মেলোডি মোমেন্ট’- মোদির সঙ্গে মেলোনির দারুণ সেলফি, ভাইরাল",
+   "summary": "",
+   "category": "desher",
+   "image": "",
+   "trend": 56.8,
+   "tags": [
+    "desh"
+   ],
+   "published": "2026-12-15T14:15:00+00:00"
+  },
   {
    "id": "88ecd36a5804ecd4",
    "title": "‘দেশের ভবিষ্যৎ বিক্রি করে দিলেন নাকি?’ ভারত-আমেরিকা বাণিজ্য চুক্তি নিয়ে মোদীকে ৫ প্রশ্ন রাহুলের",
    "summary": "",
    "category": "desher",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-15/toz1ydgi/rahul-11.webp",
-   "trend": 72.6,
+   "trend": 61.0,
    "tags": [
     "desh",
     "bidesh",
@@ -16,42 +40,17 @@
    "published": "2026-12-15T11:50:24+00:00"
   },
   {
-   "id": "54c23fdb94eba080",
-   "title": "Crime News: সন্দেহের বশে শাশুড়ির সামনেই স্ত্রীকে খুন! রাতভর দেহ আগলে বসে স্বামী, সকালে দরজা ভেঙে উদ্ধার",
-   "summary": "",
+   "id": "ab4666f76f8fc763",
+   "title": "রাজ্যের ২,৫৫৮টি গ্রন্থাগারে নিয়োগে PSC ও SSC! শূন্যপদ ১,৮৩৮",
+   "summary": "কলকাতা: রাজ্যের সরকারি ও সরকারপোষিত গ্রন্থাগারগুলিতে কর্মী নিয়োগের নিয়মে বড় পরিবর্তন আনতে চলেছে পশ্চিমবঙ্গ সরকার। এত দিন লোকাল লাইব্রেরি অথরিটি বা এলএলএ-র মাধ্যমে নিয়োগের যে ব্যবস্থা চালু ছিল,…।",
    "category": "desher",
-   "image": "",
-   "trend": 66.9,
+   "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/west-bengal-public-library-recruitment-psc-ssc-1838-vacancies.jpg",
+   "trend": 52.9,
    "tags": [
-    "desh"
+    "kolkata",
+    "rajya"
    ],
-   "published": "2026-12-15T13:30:00+00:00"
-  },
-  {
-   "id": "2833b7eb6b98e501",
-   "title": "‘মার্কিন কৃষকদের জন্য ভারতের দরজা খুলেছেন’, বাণিজ্যচুক্তি নিয়ে মোদিকে কটাক্ষ রাহুলের",
-   "summary": "India-US Trade Deal: ভারতীয় সময় মঙ্গলবার ভোরে মোদি এবং মার্কিন প্রেসিডেন্ট ডোনাল্ড ট্রাম্প এই চুক্তিতে সই করেন। তবে এটি স্বল্পমেয়াদের চুক্তি। ট্রাম্প জানান, এই অন্তর্বর্তীকালীন চুক্তির ফলে দুই দেশের মধ্যে বাণিজ্যের পরিমাণ ৫ হাজার কোটি ডলারে গিয়ে দাঁড়াবে।",
-   "category": "desher",
-   "image": "",
-   "trend": 65.8,
-   "tags": [
-    "desh",
-    "bidesh",
-    "byabsa"
-   ],
-   "published": "2026-12-15T12:58:11+00:00"
-  },
-  {
-   "id": "ddff2301bf787ee5",
-   "title": "Modi Melody Selfie Time: জি২০ শীর্ষ সম্মেলন থেকে এল ‘মেলোডি মোমেন্ট’- মোদির সঙ্গে মেলোনির দারুণ সেলফি, ভাইরাল",
-   "summary": "",
-   "category": "desher",
-   "image": "",
-   "trend": 58.4,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-15T14:15:00+00:00"
+   "published": "2026-12-15T15:45:28+00:00"
   },
   {
    "id": "2c1d4566c7d8452d",
@@ -59,7 +58,7 @@
    "summary": "রাজ্যের শীতলতম স্থানগুলির মধ্যে দার্জিলিংয়ের পরই দ্বিতীয় স্থানে সিউড়ি এবং তৃতীয় স্থানে শ্রীনিকেতন।",
    "category": "desher",
    "image": "",
-   "trend": 55.7,
+   "trend": 54.2,
    "tags": [
     "abhawa",
     "desh"
@@ -67,12 +66,37 @@
    "published": "2026-12-15T14:55:31+00:00"
   },
   {
+   "id": "6dfb5f07389fe7d4",
+   "title": "পার্টি অফিসের মধ্যেই হামলা, ডিম খেলেন অখিল গিরি, প্রাক্তন বিধায়ককে ছোড়া হল কালিও",
+   "summary": "ঘটনায় শোরগোল ছড়িয়েছে এলাকায়।",
+   "category": "desher",
+   "image": "",
+   "trend": 52.5,
+   "tags": [
+    "khela",
+    "desh"
+   ],
+   "published": "2026-12-15T15:03:36+00:00"
+  },
+  {
+   "id": "f14a7fbe2439a851",
+   "title": "বদলি করে দেওয়া হলো বর্ধমান উইমেন্স কলেজের অধ্যক্ষ আসরফি খাতুনকে",
+   "summary": "",
+   "category": "desher",
+   "image": "https://cf-images.assettype.com/eisamay/2026-12-15/71y6hl1n/Burdwan-Womens-College.png",
+   "trend": 51.9,
+   "tags": [
+    "desh"
+   ],
+   "published": "2026-12-15T15:16:40+00:00"
+  },
+  {
    "id": "ea336dd683446abb",
    "title": "বিধানসভার নিরাপত্তা ভেঙে ভিতরে আদিবাসী বিক্ষোভ, মুখ্যমন্ত্রীর দফতরেও ভাঙচুর",
    "summary": "রায়পুর: ছত্তীসগঢ় বিধানসভার নিরাপত্তা বলয় ভেঙে ভিতরে ঢুকে পড়লেন আদিবাসী বিক্ষোভকারীরা। মঙ্গলবার রায়পুরে শীতকালীন অধিবেশন চলাকালীন এই ঘটনাকে কেন্দ্র করে চরম উত্তেজনা ছড়ায়। সর্ব আদিবাসী সমাজের ডাকে ১৫…।",
    "category": "desher",
    "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/Chhattisgarh-Assembly.jpg",
-   "trend": 57.4,
+   "trend": 55.9,
    "tags": [
     "rajya",
     "rajneeti",
@@ -81,16 +105,108 @@
    "published": "2026-12-15T12:15:47+00:00"
   },
   {
+   "id": "7b940e101f47bf88",
+   "title": "২০২৭ সালে ভারতে আসছে ১২টি প্রিমিয়াম গাড়ি! তালিকায় Honda Prelude, Toyota FJ",
+   "summary": "নয়াদিল্লি: ২০২৭ সালে ভারতের গাড়ির বাজারে প্রিমিয়াম সেগমেন্টে একাধিক নতুন মডেল নিয়ে আসার প্রস্তুতি নিচ্ছে বিভিন্ন সংস্থা। ইলেকট্রিক এসইউভি, প্লাগ-ইন হাইব্রিড, শক্তিশালী হাইব্রিড এমপিভি থেকে শুরু করে স্পোর্টস…।",
+   "category": "desher",
+   "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/upcoming-premium-cars-suvs-india-2027-honda-prelude-toyota-land-cruiser-fj.jpg",
+   "trend": 48.4,
+   "tags": [
+    "desh",
+    "byabsa"
+   ],
+   "published": "2026-12-15T15:30:06+00:00"
+  },
+  {
+   "id": "341eb8368fbd2ce1",
+   "title": "গুজরাতের গান্ধীনগরে গাড়ি তল্লাশিতে ৫ কোটি টাকার মাদক উদ্ধার, গ্রেপ্তার ১",
+   "summary": "",
+   "category": "desher",
+   "image": "https://cdn.bartamanpatrika.com/images/2026/12/15/CGKmAdy5YWZxdSbN_og.png",
+   "trend": 48.2,
+   "tags": [
+    "byabsa",
+    "desh"
+   ],
+   "published": "2026-12-15T15:26:37+00:00"
+  },
+  {
+   "id": "46ec91bf5b86bc8e",
+   "title": "সোনার চাহিদা কমাতে GST বাড়ানোর প্রস্তাব! ৩% থেকে কত হতে পারে?",
+   "summary": "নয়াদিল্লি: সোনার উপর আমদানি শুল্ক বাড়িয়েও দেশের বাজারে চাহিদা কমানো যাচ্ছে না। বরং সরকারি হিসাবের বাইরে বেআইনি পথে সোনা আমদানির পরিমাণ বাড়তে পারে। এমনই আশঙ্কা প্রকাশ করেছে কোটাক…।",
+   "category": "desher",
+   "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/gold-import-duty-gst-hike-kotak-report-india-gold-demand.jpg",
+   "trend": 47.9,
+   "tags": [
+    "desh",
+    "byabsa"
+   ],
+   "published": "2026-12-15T15:15:09+00:00"
+  },
+  {
    "id": "238569c604ee5021",
    "title": "Accident: মৃতদেহ নিয়ে বাড়ি ফেরার পথে দুর্ঘটনা! উল্টে গেল পিকআপ ভ্যান, আহত ৯ শবযাত্রী",
    "summary": "",
    "category": "desher",
    "image": "",
-   "trend": 49.7,
+   "trend": 48.2,
    "tags": [
     "desh"
    ],
    "published": "2026-12-15T14:55:00+00:00"
+  },
+  {
+   "id": "c457653dc663fee8",
+   "title": "Vaibhav Sooryavanshi : বিশ্বরেকর্ড, টাকা-পয়সা, যশ-খ্যাতি, এত কিছুর পরও বৈভব যা করল, দেখে অনেকেই বলছেন, এই ছেলে আরও বড় তারকা হবে",
+   "summary": "",
+   "category": "desher",
+   "image": "",
+   "trend": 47.2,
+   "tags": [
+    "byabsa",
+    "desh"
+   ],
+   "published": "2026-12-15T15:25:00+00:00"
+  },
+  {
+   "id": "0078fea20c66e07f",
+   "title": "শীতের রসনাবিলাসে বাদ সাধছে অ্যাসিডিটি? বুকজ্বালা এড়াতে মানুন ৬ নিয়ম",
+   "summary": "শীতের ভুরিভোজের পর বুকজ্বালা, টক ঢেকুর বা পেট ফাঁপা? মরশুমের কোন অভ্যাসে বাড়ছে অ্যাসিডিটি, আর কীভাবে মিলবে স্বস্তি?।",
+   "category": "desher",
+   "image": "https://www.sangbadpratidin.in/wp-content/uploads/2026/12/pakora1-118x66.jpg",
+   "trend": 47.5,
+   "tags": [
+    "abhawa",
+    "desh"
+   ],
+   "published": "2026-12-15T15:05:16+00:00"
+  },
+  {
+   "id": "b457807571090be8",
+   "title": "PSL-এর জন্য কপাল খুলল তিন ক্রিকেটারের, IPL 2027 Auction-এ হলো লেট এন্ট্রি",
+   "summary": "",
+   "category": "desher",
+   "image": "https://cf-images.assettype.com/eisamay/2026-12-15/tq317a2e/IPL-2027-Auction",
+   "trend": 47.5,
+   "tags": [
+    "khela",
+    "desh"
+   ],
+   "published": "2026-12-15T15:05:11+00:00"
+  },
+  {
+   "id": "e16f15cf71140023",
+   "title": "বৈভবের ছক্কার অনুপ্রেরণায় Puma-র Sooryavanshield! দাম ৪৯৯ টাকা",
+   "summary": "নয়াদিল্লি: মাঠের বাইরে থেকেও বৈভব সূর্যবংশীর ছক্কার আনন্দ উদ্‌যাপন করতে পারবেন ক্রিকেটপ্রেমীরা। কিশোর ক্রিকেট তারকার বিধ্বংসী ব্যাটিংয়ের অনুপ্রেরণায় বিশেষ ধরনের দর্শক-হেডগিয়ার ‘Sooryavanshield’ বাজারে আনল ক্রীড়াসামগ্রী প্রস্তুতকারী সংস্থা Puma…।",
+   "category": "desher",
+   "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/vaibhav-sooryavanshi-puma-sooryavanshield-price-features-india.jpg",
+   "trend": 47.5,
+   "tags": [
+    "desh",
+    "khela",
+    "byabsa"
+   ],
+   "published": "2026-12-15T15:04:19+00:00"
   },
   {
    "id": "c2a835d6d46b3c85",
@@ -98,7 +214,7 @@
    "summary": "নয়াদিল্লি: প্রত্যন্ত গ্রামের মেয়েদের শিক্ষার সুযোগ বাড়ানো, স্কুলছুট পড়ুয়াদের ফিরিয়ে আনা এবং সামাজিক কুসংস্কারের বিরুদ্ধে লড়াই। দীর্ঘ ২৩ বছরেরও বেশি সময় ধরে এই কাজের স্বীকৃতি পেলেন জম্মু-কাশ্মীরের বারামুল্লার…।",
    "category": "desher",
    "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/aasima-jan-global-teacher-prize-2027-world-top-50-teachers.jpg",
-   "trend": 48.7,
+   "trend": 47.2,
    "tags": [
     "desh"
    ],
@@ -110,11 +226,23 @@
    "summary": "চাঞ্চল্যকর এই ঘটনাটি ঘটেছে পূর্ব বর্ধমান জেলার গুসকরা শহরে।",
    "category": "desher",
    "image": "",
-   "trend": 49.1,
+   "trend": 47.5,
    "tags": [
     "desh"
    ],
    "published": "2026-12-15T14:35:51+00:00"
+  },
+  {
+   "id": "9d813ab9068328f1",
+   "title": "৭৯ বছর পর বিদ্যুৎ পৌঁছল বলাগড়ের আদিবাসী পাড়ায়",
+   "summary": "",
+   "category": "desher",
+   "image": "https://cf-images.assettype.com/eisamay/2026-12-15/iwem7054/Hooghly-News.jpeg",
+   "trend": 47.0,
+   "tags": [
+    "desh"
+   ],
+   "published": "2026-12-15T14:49:06+00:00"
   },
   {
    "id": "d1f0993ee8c42960",
@@ -122,7 +250,7 @@
    "summary": "",
    "category": "desher",
    "image": "",
-   "trend": 48.9,
+   "trend": 47.4,
    "tags": [
     "desh"
    ],
@@ -134,7 +262,7 @@
    "summary": "",
    "category": "desher",
    "image": "",
-   "trend": 47.5,
+   "trend": 46.0,
    "tags": [
     "kolkata",
     "desh"
@@ -142,18 +270,67 @@
    "published": "2026-12-15T14:50:00+00:00"
   },
   {
-   "id": "d484a970b0295226",
-   "title": "বস্ত্র থেকে খেলনা, আমেরিকার বাজারে নতুন সুযোগ ভারতের! কর্মসংস্থান ও রফতানি বাড়ার আশা",
-   "summary": "নয়াদিল্লি: ভারত-আমেরিকা অন্তর্বর্তী বাণিজ্য চুক্তির ফলে দেশের একাধিক শ্রমনির্ভর শিল্পে নতুন সম্ভাবনা তৈরি হতে পারে। বিশেষত বস্ত্র ও পোশাক, চামড়াজাত পণ্য, জুতো, হিরে-জহরত, খেলনা এবং হস্তশিল্পের মতো ক্ষেত্রগুলি…।",
+   "id": "45edf2aa41a4c6d9",
+   "title": "প্রকাশিত রাজ্যের খসড়া ভোটার তালিকা! একধাক্কায় ভোটগ্রহণ কেন্দ্র বাড়ল ৭ হাজার",
+   "summary": "ভোটাররা নিজেদের নাম রয়েছে কিনা খতিয়ে দেখতে পারেন। কোনও অভিযোগ থাকলে সেটাও জানানো যাবে।",
    "category": "desher",
-   "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/indi-us-trde.jpg",
-   "trend": 60.0,
+   "image": "",
+   "trend": 44.7,
    "tags": [
-    "desh",
-    "bidesh",
-    "byabsa"
+    "rajneeti",
+    "desh"
    ],
-   "published": "2026-12-15T08:34:05+00:00"
+   "published": "2026-12-15T15:11:34+00:00"
+  },
+  {
+   "id": "e545b14d4ab51b48",
+   "title": "বরফের চাদরে ঢেকেছে সান্দাকফু, বছর শেষে পাহাড় পাড়ির হিড়িক পর্যটকদের",
+   "summary": "ঘন কুয়াশার সতর্কতা জারি হয়েছে উত্তরের পাহাড়-সমতলে, কমবে দৃশ্যমানতা।",
+   "category": "desher",
+   "image": "https://www.sangbadpratidin.in/wp-content/uploads/2026/12/lachun-pic-3-118x66.jpg",
+   "trend": 42.9,
+   "tags": [
+    "desh"
+   ],
+   "published": "2026-12-15T15:46:07+00:00"
+  },
+  {
+   "id": "80e10ad5304daa2e",
+   "title": "বুধবার ভিক্টোরিয়ার উদ্বোধনী অনুষ্ঠানে চাঁদের হাট, নন্দনের বৈঠকে অনুষ্ঠানসূচির ঘোষণা মিঠুনের",
+   "summary": "মঙ্গলবার থেকেই আলোয় আলোয় সেজে উঠেছে ভিক্টোরিয়া থেকে সিনেমার প্রাণকেন্দ্র নন্দন চত্বর।",
+   "category": "desher",
+   "image": "https://www.sangbadpratidin.in/wp-content/uploads/2026/12/KIFF1-118x66.jpg",
+   "trend": 42.9,
+   "tags": [
+    "binodon",
+    "desh"
+   ],
+   "published": "2026-12-15T15:46:02+00:00"
+  },
+  {
+   "id": "de319ade4c1e71ed",
+   "title": "মেয়ের জন্মদিনে নজিরবিহীন উদ্যোগ! মালদায় ১০০০ মানুষকে বিনামূল্যে ডালপুরি-পনির খাওয়ালেন বিক্রেতা",
+   "summary": "",
+   "category": "desher",
+   "image": "",
+   "trend": 44.4,
+   "tags": [
+    "desh"
+   ],
+   "published": "2026-12-15T15:01:00+00:00"
+  },
+  {
+   "id": "ac95e0f9643db03d",
+   "title": "বিধানসভায় বিদ্যুৎ বিল নিয়ে বড় প্রস্তাব মন্ত্রী স্বপনের, বাড়বে বিদ্যুতের দাম?",
+   "summary": "এই বিল কার্যকর হলে ভবিষ্যতে রাজ্যে বিদ্যুতের চাহিদা মেটানো সম্ভব হবে।",
+   "category": "desher",
+   "image": "",
+   "trend": 43.3,
+   "tags": [
+    "rajya",
+    "rajneeti"
+   ],
+   "published": "2026-12-15T15:27:46+00:00"
   },
   {
    "id": "4f1e15dd0f597b83",
@@ -161,158 +338,47 @@
    "summary": "",
    "category": "desher",
    "image": "",
-   "trend": 50.6,
+   "trend": 49.1,
    "tags": [
     "rajya"
    ],
    "published": "2026-12-15T12:23:00+00:00"
   },
   {
-   "id": "3c7169571c551979",
-   "title": "‘কিং’য়ের প্রচারে কেকেআরও, মা দুর্গার সামনে শাহরুখ, বং কানেকশনে সঙ্গী বিতর্কও",
-   "summary": "'কিং' সিনেমার বহুপ্রতীক্ষিত ট্রেলার মুক্তি পেতেই শাহরুখের অ্যাকশন মুডের ঝলকে কুপোকাত ভক্তরা। তবে বাঙালির জন্য ট্রেলারটা একটু স্পেশাল।",
-   "category": "desher",
+   "id": "711ae8266f85b536",
+   "title": "আমেরিকার বিমানবন্দরে দুই বিমানের সংঘর্ষ! আহত ৩",
+   "summary": "একাধিক সংবাদমাধ্যমের খবর অনুযায়ী, সোমবার গভীর রাতে দুর্ঘটনাটি ঘটেছে। বিমানবন্দরের একটি টার্মিনাল র‍্যাম্পে দু’টি বিমানের লেজের অংশে ধাক্কা লাগে।",
+   "category": "world",
    "image": "",
-   "trend": 47.6,
+   "trend": 69.3,
    "tags": [
-    "binodon",
-    "desh"
+    "bidesh"
    ],
-   "published": "2026-12-15T13:51:16+00:00"
+   "published": "2026-12-15T15:27:18+00:00"
   },
   {
-   "id": "5799c7176dd386db",
-   "title": "চাকরি না করলেও মিলবে ১০ হাজার অবধি সরকারি পেনশন! মহিলাদের জন্য রয়েছে কী কী সরকারি প্রকল্প?",
-   "summary": "পরিবারের প্রতিকূল পরিস্থিতি কিংবা সংসারের চাপে অনেক মহিলাই কর্মজীবনে প্রবেশ করতে পারেন না। ফলে বয়স বৃদ্ধির সঙ্গে সঙ্গে আর্থিক অনিশ্চয়তা তৈরি হয়।",
-   "category": "desher",
+   "id": "4094e5c1ca15c462",
+   "title": "আমেরিকার বিমানবন্দরে ভয়াবহ ঘটনা, মাটিতেই দুই বিমানের ধাক্কা",
+   "summary": "",
+   "category": "world",
+   "image": "https://cf-images.assettype.com/eisamay/2026-12-15/uoxisw2o/Airplane",
+   "trend": 60.9,
+   "tags": [
+    "bidesh"
+   ],
+   "published": "2026-12-15T14:45:49+00:00"
+  },
+  {
+   "id": "dacb2176467c4556",
+   "title": "চিনকে শায়েস্তা করতে অরুণাচলে বহুমুখী প্রকল্প, কাঁটা জনজাতি আন্দোলন, সমাধানে কেন্দ্রীয় প্রতিনিধি দল",
+   "summary": "স্থানীয় জনজাতি সম্প্রদায়ের আশঙ্কা জাতীয় নিরাপত্তার দোহাই দিয়ে বাঁধ নির্মাণ-সহ গোটা প্রকল্প বাস্তবায়িত হলে বাস্তুচ্যুতি, ভূমিকম্প ও ধসের ঝুঁকি তৈরি হবে।",
+   "category": "world",
    "image": "",
-   "trend": 45.2,
+   "trend": 43.0,
    "tags": [
-    "desh"
+    "bidesh"
    ],
-   "published": "2026-12-15T14:40:08+00:00"
-  },
-  {
-   "id": "f2981eae2e61b9ee",
-   "title": "অন্নপ্রাশনের অনুষ্ঠান থেকে ফেরার পথে দুর্ঘটনা, বেপরোয়া গাড়ির ধাক্কায় মৃত্যু ২ যুবকের",
-   "summary": "",
-   "category": "desher",
-   "image": "https://cf-images.assettype.com/eisamay/2026-11-08/fukn16gb/crime",
-   "trend": 50.2,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-15T11:38:30+00:00"
-  },
-  {
-   "id": "2f31a579254064fe",
-   "title": "Santiniketan Hotel Booking: বড়দিন-বর্ষবরণে শান্তিনিকেতন যাওয়ার প্ল্যান? হোটেল ভাড়ায় পকেটে চাপ পড়বে কতটা? জেনে নিন আগেই",
-   "summary": "",
-   "category": "desher",
-   "image": "",
-   "trend": 43.2,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-15T14:41:00+00:00"
-  },
-  {
-   "id": "61ac3454f7e0372b",
-   "title": "আগুনে ঘর পুড়ে ছাই, ত্রিপলের নীচে রাত কাটাতে গিয়ে ছুরিকাহত মা-মেয়ে! বর্ধমানে চাঞ্চল্য",
-   "summary": "",
-   "category": "desher",
-   "image": "",
-   "trend": 43.1,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-15T14:36:00+00:00"
-  },
-  {
-   "id": "446cfc3044434078",
-   "title": "Asansol Update: ৪৮ ঘণ্টা পার! খনির ভিতরে প্রস্তুত করা হচ্ছে হোলেজ রোড, ৫৩ জনকে বাঁচাতে নতুন পদক্ষেপ উদ্ধারকারীদের",
-   "summary": "",
-   "category": "desher",
-   "image": "",
-   "trend": 48.8,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-15T11:28:00+00:00"
-  },
-  {
-   "id": "c9d04f9b89f51df6",
-   "title": "‘মন থেকে ক্ষমা চাননি’, প্রধান বিচারপতিকে নিয়ে আপত্তিকর মন্তব্যের মামলায় কংগ্রেসকে তুলোধনা সুপ্রিম কোর্টের",
-   "summary": "",
-   "category": "desher",
-   "image": "https://cf-images.assettype.com/eisamay/2026-12-15/iyq29v55/s-18.webp",
-   "trend": 42.2,
-   "tags": [
-    "rajneeti",
-    "desh"
-   ],
-   "published": "2026-12-15T14:39:43+00:00"
-  },
-  {
-   "id": "07247f155e577971",
-   "title": "রাজ্যে স্কুল ও উচ্চশিক্ষার বেহাল দশা নিয়ে আন্দোলনে এসএফআই–ছাত্র পরিষদ",
-   "summary": "",
-   "category": "desher",
-   "image": "https://cf-images.assettype.com/eisamay/2026-12-15/ofawpyzb/rally-of-SFI.webp",
-   "trend": 42.0,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-15T14:32:31+00:00"
-  },
-  {
-   "id": "fdbb3d829d53045b",
-   "title": "AIFF-এর President পদে ফিরতে চলেছেন প্রফুল প্যাটেল, কল্যাণ চৌবের কী স্ট্যাটাস?",
-   "summary": "",
-   "category": "desher",
-   "image": "https://cf-images.assettype.com/eisamay/2026-12-15/yiyyoogt/AIFF-elections",
-   "trend": 41.9,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-15T14:29:28+00:00"
-  },
-  {
-   "id": "94b18c5cd1d9a038",
-   "title": "কুলটির খনিতে এখনও নিখোঁজ শ্রমিক",
-   "summary": "",
-   "category": "desher",
-   "image": "https://cf-images.assettype.com/eisamay/2026-12-15/vbrgy7un/Kulti-Mine-Blast",
-   "trend": 41.7,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-15T14:24:50+00:00"
-  },
-  {
-   "id": "e00765a82dc4f764",
-   "title": "ছত্তিশগড় বিধানসভায় আদিবাসী বিক্ষোভকারীদের তাণ্ডব, নিরপত্তা বেষ্টনী টপকে ঢুকে পড়ল শতাধিক",
-   "summary": "ছত্তিশগড় বিধানসভায় আদিবাসী বিক্ষোভকারীরা নিরাপত্তা ভেঙে ঢুকে পড়েছে। ভাঙচুরের ঘটনায় নিরাপত্তা ব্যবস্থা নিয়ে প্রশ্ন উঠেছে। বিস্তারিত পড়ুন।",
-   "category": "desher",
-   "image": "https://cdn.bartamanpatrika.com/images/2026/12/15/BlxJVYG1XMqx9liC_og.png",
-   "trend": 46.7,
-   "tags": [
-    "rajya"
-   ],
-   "published": "2026-12-15T11:53:25+00:00"
-  },
-  {
-   "id": "f4c18c0cb9ce7575",
-   "title": "সুপারবাগের বিরুদ্ধে লড়াইয়ে ভারতের বড়ো সাফল্য, প্রায় ৪০ বছর পর বাজারে নতুন অ্যান্টিবায়োটিক",
-   "summary": "ভারতের ওয়কহার্ড তৈরি করেছে নতুন অ্যান্টিবায়োটিক ‘জেনিচ’। ৪০ বছর পর সুপারবাগের বিরুদ্ধে বড় সাফল্য। বিস্তারিত পড়ুন।",
-   "category": "desher",
-   "image": "https://cdn.bartamanpatrika.com/images/2026/12/15/NkMhsrtUrWz2TZ6I_og.png",
-   "trend": 49.7,
-   "tags": [
-    "desh",
-    "byabsa"
-   ],
-   "published": "2026-12-15T10:23:22+00:00"
+   "published": "2026-12-15T15:18:33+00:00"
   },
   {
    "id": "c6b43aff964352c4",
@@ -320,7 +386,7 @@
    "summary": "",
    "category": "world",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-15/0mbn2c7f/Dulu-Mahato.jpeg",
-   "trend": 43.3,
+   "trend": 41.8,
    "tags": [
     "rajneeti",
     "bidesh"
@@ -333,7 +399,7 @@
    "summary": "",
    "category": "world",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-15/hv1r5ayz/Ukraine-Russia-President.webp",
-   "trend": 43.2,
+   "trend": 41.7,
    "tags": [
     "bidesh"
    ],
@@ -345,7 +411,7 @@
    "summary": "",
    "category": "world",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-15/h7hhgbyi/Mohammed-Siraj",
-   "trend": 39.8,
+   "trend": 38.3,
    "tags": [
     "bidesh"
    ],
@@ -357,7 +423,7 @@
    "summary": "",
    "category": "world",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-15/xxrli2rm/psl-saudi-funding.webp",
-   "trend": 38.9,
+   "trend": 37.4,
    "tags": [
     "khela",
     "bidesh"
@@ -370,7 +436,7 @@
    "summary": "",
    "category": "world",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-15/8s54t8ym/Mitchell-Marsh",
-   "trend": 38.1,
+   "trend": 36.5,
    "tags": [
     "bidesh"
    ],
@@ -382,7 +448,7 @@
    "summary": "",
    "category": "world",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-15/s88i4hte/eisamay2026-06-03chov4cl4Prashanta-Barman.avif",
-   "trend": 36.9,
+   "trend": 35.4,
    "tags": [
     "bidesh"
    ],
@@ -394,7 +460,7 @@
    "summary": "",
    "category": "world",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-15/zfidi80d/Chinakuri-coal-mine-blast-arrest",
-   "trend": 36.5,
+   "trend": 34.9,
    "tags": [
     "bidesh"
    ],
@@ -406,7 +472,7 @@
    "summary": "",
    "category": "world",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-15/0fci9eef/kareena-kapoor-khan.png",
-   "trend": 36.5,
+   "trend": 34.9,
    "tags": [
     "bidesh"
    ],
@@ -418,50 +484,11 @@
    "summary": "",
    "category": "world",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-15/6jggpem1/Apuia",
-   "trend": 36.1,
+   "trend": 34.6,
    "tags": [
     "bidesh"
    ],
    "published": "2026-12-15T11:36:14+00:00"
-  },
-  {
-   "id": "464880e27ac3ef20",
-   "title": "IPL Auction : আইপিএল থেকে ক্রিকেটার তুলে নিচ্ছে! পাকিস্তান এত টাকা পাচ্ছে কোথা থেকে? এমন তথ্য সামনে এল, অবাক হতে হবে",
-   "summary": "",
-   "category": "world",
-   "image": "",
-   "trend": 34.1,
-   "tags": [
-    "khela",
-    "byabsa",
-    "bidesh"
-   ],
-   "published": "2026-12-15T12:08:00+00:00"
-  },
-  {
-   "id": "6f1b752651231cb9",
-   "title": "Kulti:৩ দিন আগেই নিরাপত্তা প্রশ্নে চিঠি, বিস্ফোরণে ঝলসে গিয়েছিল শ্রমিকের মুখ! চিনাকুড়ির ৪ খনিতেই বড় গাফিলতি? সামনে এল চাঞ্চল্যকর তথ্য",
-   "summary": "",
-   "category": "world",
-   "image": "",
-   "trend": 34.1,
-   "tags": [
-    "bidesh"
-   ],
-   "published": "2026-12-15T05:08:00+00:00"
-  },
-  {
-   "id": "10ed111f7167a3d8",
-   "title": "অভিনেত্রী অঞ্জলি বর্মার সঙ্গে পাক-যোগ! তাঁর বিরুদ্ধে হওয়া এফআইআরের কপি পাকিস্তানে পাঠান বোন, বড় ষড়যন্ত্রের ছক?",
-   "summary": "",
-   "category": "world",
-   "image": "",
-   "trend": 24.8,
-   "tags": [
-    "binodon",
-    "bidesh"
-   ],
-   "published": "2026-12-15T05:26:24+00:00"
   }
  ]
 }
