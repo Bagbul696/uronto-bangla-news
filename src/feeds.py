@@ -1,0 +1,107 @@
+"""RSS fetch, dedupe, 2-source verification for Uronto Bangla."""
+import hashlib, html, json, os, re, urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
+
+FEEDS = [
+    ("BBC Bangla", "https://feeds.bbci.co.uk/bengali/rss.xml", "bn"),
+    ("Prothom Alo", "https://www.prothomalo.com/feed", "bn"),
+    ("JagoNews24", "https://www.jagonews24.com/rss/rss.xml", "bn"),
+    ("BBC World", "https://feeds.bbci.co.uk/news/world/rss.xml", "en"),
+    ("Al Jazeera", "https://www.aljazeera.com/xml/rss/all.xml", "en"),
+    ("The Daily Star", "https://www.thedailystar.net/frontpage/rss.xml", "en"),
+]
+INDIA_KEYS = ["ভারত", "দিল্লি", "কলকাতা", "পশ্চিমবঙ্গ", "মোদী", "মমতা", "মুম্বাই",
+              "চেন্নাই", "বেঙ্গালুরু", "হায়দরাবাদ", "উত্তর প্রদেশ", "বিহার", "আসাম",
+              "ত্রিপুরা", "কেরালা", "গুজরাট", "রাজস্থান", "পাঞ্জাব", "ঝাড়খণ্ড",
+              "ওড়িশা", "মধ্যপ্রদেশ", "india", "delhi", "kolkata", "modi", "mumbai"]
+STOP = set("the a an and or of to in on for with as at by from is are was were be been "
+           "এবং ও এর এ এই যে না হয় হলে করে থেকে জন্য মধ্যে নিয়ে পরে আগে".split())
+
+def clean(t):
+    t = html.unescape(re.sub(r"<[^>]+>", " ", t or ""))
+    return re.sub(r"\s+", " ", t).strip()
+
+def tokens(t):
+    return {w.lower().strip("।,.:;!?\"'()[]") for w in re.findall(r"[A-Za-z0-9\u0980-\u09FF]+", t or "")
+            if len(w) > 2 and w.lower() not in STOP}
+
+def fetch_all(timeout=25):
+    items = []
+    for name, url, lang in FEEDS:
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "UrontoBanglaNews/1.0"})
+            raw = urllib.request.urlopen(req, timeout=timeout).read()
+            root = ET.fromstring(raw)
+            for it in root.iter("item"):
+                g = lambda tag: clean(it.findtext(tag) or "")
+                title, link, desc = g("title"), g("link"), g("description")
+                if not title or not link:
+                    continue
+                items.append({"title": title, "link": link, "summary": desc[:600],
+                              "source": name, "lang": lang,
+                              "id": hashlib.sha1(link.encode()).hexdigest()[:16],
+                              "fetched": datetime.now(timezone.utc).isoformat()})
+        except Exception as e:
+            print(f"[feed] {name} failed: {e}")
+    return items
+
+def is_india(item):
+    t = (item["title"] + " " + item["summary"]).lower()
+    return any(k.lower() in t for k in INDIA_KEYS)
+
+def match_score(a, b):
+    """Shared significant tokens; numbers/proper nouns weigh more."""
+    ta, tb = tokens(a["title"] + " " + a["summary"][:200]), tokens(b["title"] + " " + b["summary"][:200])
+    shared = ta & tb
+    score = sum(3 if any(c.isdigit() for c in w) else 1 for w in shared)
+    return score, shared
+
+def verify(items):
+    """Attach sources[]; verified = same event in >=2 feeds, or BBC Bangla lane."""
+    for it in items:
+        srcs = {it["source"]}
+        for other in items:
+            if other["id"] == it["id"] or other["source"] == it["source"]:
+                continue
+            score, shared = match_score(it, other)
+            if score >= 4 and len(shared) >= 3:
+                srcs.add(other["source"])
+        it["sources"] = sorted(srcs)
+        it["verified"] = len(srcs) >= 2 or it["source"] == "BBC Bangla"
+        it["verify_note"] = ("2-source: " + ", ".join(it["sources"])) if len(srcs) >= 2 \
+            else "BBC Bangla editorial lane"
+    return items
+
+def load_state(path):
+    try:
+        return json.load(open(path))
+    except Exception:
+        return {"used_ids": []}
+
+def save_state(path, state):
+    d=os.path.dirname(path)
+    if d: os.makedirs(d, exist_ok=True)
+    state["used_ids"] = state["used_ids"][-2000:]
+    json.dump(state, open(path, "w"), ensure_ascii=False, indent=1)
+
+def select(mode, max_items, state):
+    items = verify(fetch_all())
+    used = set(state["used_ids"])
+    bn = [i for i in items if i["lang"] == "bn" and i["verified"] and i["id"] not in used]
+    if mode == "desher":
+        pool = [i for i in bn if is_india(i)]
+    elif mode == "world":
+        pool = [i for i in bn if not is_india(i)]
+    else:  # shorts: any verified Bangla breaking
+        pool = bn
+    # dedupe near-identical titles, prefer multi-source
+    pool.sort(key=lambda i: -len(i["sources"]))
+    picked = []
+    for it in pool:
+        if any(match_score(it, p)[0] >= 6 for p in picked):
+            continue
+        picked.append(it)
+        if len(picked) >= max_items:
+            break
+    return picked

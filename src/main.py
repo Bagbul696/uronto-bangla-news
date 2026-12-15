@@ -1,0 +1,161 @@
+#!/usr/bin/env python3
+"""Uronto Bangla auto bulletin builder. Runs without Muse, ₹0.
+Modes: world | desher | shorts. Produces video+thumbnail+metadata in --out.
+Posting is separate (post.py) and skipped without secrets."""
+import argparse, json, os, subprocess, sys
+from datetime import datetime, timezone, timedelta
+sys.path.insert(0, os.path.dirname(__file__))
+import feeds, render, tts, audio, broll
+
+IST = timezone(timedelta(hours=5, minutes=30))
+ROOT = os.path.join(os.path.dirname(__file__), "..")
+
+def script_for(items, mode):
+    intro = {"world": "উড়ন্ত বাংলা নিউজে স্বাগতম। আজকের বিশ্বের গুরুত্বপূর্ণ সংবাদ।",
+             "desher": "উড়ন্ত বাংলা নিউজে স্বাগতম। আজকের দেশের গুরুত্বপূর্ণ সংবাদ।",
+             "shorts": "উড়ন্ত বাংলা নিউজ। সর্বশেষ খবর।"}[mode]
+    parts = [intro]
+    for i, it in enumerate(items, 1):
+        seg = it["title"].rstrip("।") + "।"
+        if it.get("summary"):
+            seg += " " + it["summary"][:300]
+        parts.append(seg)
+    parts.append("আরও খবর পেতে উড়ন্ত বাংলা নিউজের সঙ্গেই থাকুন। ধন্যবাদ।")
+    return parts
+
+def build(mode, max_items, outdir, state_path, dry_items=None):
+    os.makedirs(outdir, exist_ok=True)
+    work = os.path.join(outdir, "work"); os.makedirs(work, exist_ok=True)
+    state = feeds.load_state(state_path)
+    items = dry_items or feeds.select(mode, max_items, state)
+    if not items:
+        print("No verified new items; nothing to build.")
+        json.dump({"built": False, "reason": "no_items"}, open(os.path.join(outdir, "result.json"), "w"))
+        return None
+    print(f"Selected {len(items)} items:")
+    for it in items:
+        print(" -", it["title"][:80], "|", it["verify_note"])
+    now = datetime.now(IST)
+    datebar = now.strftime("%d %B %Y  |  %I:%M %p IST")
+    vertical = mode == "shorts"
+    W, H = (1080, 1920) if vertical else (1920, 1080)
+    parts = script_for(items, mode)
+    # scenes: intro + one per item
+    scenes = [render.intro_scene(W, H, datebar)]
+    for i, it in enumerate(items, 1):
+        scenes.append(render.story_scene(W, H, it, datebar, i, len(items)))
+    scenes.append(render.intro_scene(W, H, datebar))  # outro
+    scene_files = []
+    for i, img in enumerate(scenes):
+        p = os.path.join(work, f"scene{i}.png"); img.save(p); scene_files.append(p)
+    # stock B-roll per story (free, no press clips); overlay PNG over clip
+    brolls = {}
+    for i, it in enumerate(items, 1):
+        clip = broll.fetch(it, work, i)
+        if clip:
+            ov = os.path.join(work, f"overlay{i}.png")
+            render.story_overlay(W, H, it, datebar, i, len(items)).save(ov)
+            brolls[i] = (clip, ov)
+    tick, tick_w = render.ticker_strip([it["title"] for it in items])
+    tick_path = os.path.join(work, "ticker.png"); tick.save(tick_path)
+    # voice per part
+    voices, durs, voice_names = [], [], []
+    for i, text in enumerate(parts):
+        vp = os.path.join(work, f"voice{i}.wav")
+        voice_names.append(tts.synth(text, vp, work))
+        voices.append(vp); durs.append(tts.duration(vp) + 0.7)
+    print("Voice used:", voice_names[0])
+    bed = audio.make_assets(work, seconds=int(sum(durs)) + 10)
+    total = sum(durs)
+    # ffmpeg filtergraph
+    inputs = []; scene_input_idx = {}
+    for i, p in enumerate(scene_files):
+        if i in brolls:
+            scene_input_idx[i] = len([x for x in inputs if x == "-i"])
+            inputs += ["-stream_loop", "-1", "-i", brolls[i][0], "-loop", "1", "-i", brolls[i][1]]
+        else:
+            scene_input_idx[i] = len([x for x in inputs if x == "-i"])
+            inputs += ["-loop", "1", "-i", p]
+    tick_idx = len([x for x in inputs if x == "-i"])
+    inputs += ["-loop", "1", "-i", tick_path]
+    for v in voices: inputs += ["-i", v]
+    base_idx = tick_idx + 1
+    inputs += ["-i", os.path.join(work, "sting.wav"), "-i", os.path.join(work, "whoosh.wav"),
+               "-i", os.path.join(work, "bed.wav")]
+    fc = []
+    for i, d in enumerate(durs):
+        ii = scene_input_idx[i]
+        if i in brolls:
+            fc.append(f"[{ii}:v]scale={W}:{H}:force_original_aspect_ratio=increase,"
+                      f"crop={W}:{H},fps=24,trim=duration={d:.2f},setpts=PTS-STARTPTS,"
+                      f"eq=brightness=-0.18:saturation=0.9,setsar=1[bg{i}]")
+            fc.append(f"[bg{i}][{ii+1}:v]overlay=0:0,setsar=1[v{i}]")
+        else:
+            fc.append(f"[{ii}:v]scale={int(W*1.08)}:{int(H*1.08)},"
+                      f"crop={W}:{H}:x='(in_w-out_w)*min(t/{d:.2f}\,1)':y='(in_h-out_h)/2',"
+                      f"fps=24,trim=duration={d:.2f},setpts=PTS-STARTPTS,setsar=1[v{i}]")
+    cur, offset = "v0", durs[0] - 0.6
+    for i in range(1, len(durs)):
+        fc.append(f"[{cur}][v{i}]xfade=transition=fade:duration=0.6:offset={offset:.2f}[vx{i}]")
+        cur = f"vx{i}"; offset += durs[i] - 0.6
+    fc.append(f"[{tick_idx}:v]crop=w={W}:h=96:x='mod(t*170\\,{tick_w})':y=0[tick]")
+    fc.append(f"[{cur}][tick]overlay=0:H-96[vtk]")
+    fc.append(f"color=c=0xD61826:s=300x96:d={total:.2f}[lab]")
+    en = render.font_path(render.EN_BOLD)
+    fc.append(f"[vtk][lab]overlay=0:H-96,drawtext=fontfile={en}:text='LIVE UPDATES':"
+              f"fontsize=34:fontcolor=white:x=18:y=H-66,format=yuv420p[vout]")
+    # audio
+    labels, t0 = [], 0.0
+    for i, v in enumerate(voices):
+        fc.append(f"[{base_idx+i}:a]adelay={int(t0*1000)}|{int(t0*1000)},apad,atrim=0:{total:.2f}[a{i}]")
+        labels.append(f"[a{i}]"); t0 += durs[i]
+    sting_i, whoosh_i, bed_i = base_idx + len(voices), base_idx + len(voices) + 1, base_idx + len(voices) + 2
+    fc.append(f"[{sting_i}:a]apad,atrim=0:{total:.2f},volume=0.65[sting]")
+    labels.append("[sting]")
+    t0 = durs[0]
+    for i in range(1, len(durs)):
+        fc.append(f"[{whoosh_i}:a]adelay={int((t0-0.35)*1000)}|{int((t0-0.35)*1000)},"
+                  f"apad,atrim=0:{total:.2f},volume=0.5[w{i}]")
+        labels.append(f"[w{i}]"); t0 += durs[i]
+    fc.append(f"[{bed_i}:a]atrim=0:{total:.2f},volume=0.10,"
+              f"afade=t=in:st=0:d=0.8,afade=t=out:st={total-1.5:.2f}:d=1.5[bed]")
+    labels.append("[bed]")
+    fc.append("".join(labels) + f"amix=inputs={len(labels)}:duration=first:normalize=0,"
+              "alimiter=limit=0.95[aout]")
+    stamp = now.strftime("%Y%m%d-%H%M")
+    video = os.path.join(outdir, f"uronto-{mode}-{stamp}.mp4")
+    cmd = ["ffmpeg", "-y", "-v", "error"] + inputs + [
+        "-filter_complex", ";".join(fc), "-map", "[vout]", "-map", "[aout]",
+        "-t", f"{total:.2f}", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "23",
+        "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", video]
+    subprocess.run(cmd, check=True)
+    thumb = os.path.join(outdir, f"uronto-{mode}-{stamp}-thumb.jpg")
+    render.thumbnail(items[0], datebar, mode).save(thumb, quality=90)
+    label = {"world": "আজকের বিশ্ব সংবাদ", "desher": "আজকের দেশের সংবাদ",
+             "shorts": "সর্বশেষ খবর"}[mode]
+    meta = {
+        "built": True, "mode": mode, "video": os.path.basename(video),
+        "thumbnail": os.path.basename(thumb), "duration_sec": round(total, 1),
+        "voice": voice_names[0],
+        "title": f"{label} | {items[0]['title'][:70]} | Uronto Bangla News",
+        "description": ("উড়ন্ত বাংলা নিউজ — সারা বিশ্বের সর্বশেষ খবর।\n\n" +
+                        "\n".join(f"• {it['title']} (সূত্র: {it['source']}) {it['link']}" for it in items) +
+                        "\n\nTelegram: https://t.me/urontobangla"),
+        "tags": ["Uronto Bangla", "Bangla News", "World News", "বাংলা খবর", "আজকের খবর"],
+        "items": [{k: it[k] for k in ("title", "link", "source", "sources", "verify_note")} for it in items],
+        "created_ist": now.isoformat(),
+    }
+    json.dump(meta, open(os.path.join(outdir, "result.json"), "w"), ensure_ascii=False, indent=1)
+    state["used_ids"] += [it["id"] for it in items]
+    feeds.save_state(state_path, state)
+    print("Built:", video, f"{total:.0f}s")
+    return meta
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--mode", choices=["world", "desher", "shorts"], default="world")
+    ap.add_argument("--max-items", type=int, default=8)
+    ap.add_argument("--out", default="out")
+    ap.add_argument("--state", default=os.path.join(ROOT, "state", "used.json"))
+    a = ap.parse_args()
+    build(a.mode, a.max_items, a.out, a.state)

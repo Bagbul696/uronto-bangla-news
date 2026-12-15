@@ -1,0 +1,6 @@
+.venv/
+test-out/
+test-state.json
+test-run.log
+out/
+__pycache__/
