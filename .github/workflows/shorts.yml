@@ -46,12 +46,13 @@ jobs:
           path: |
             out/*.mp4
             out/*.jpg
+            out/card-*.png
             out/result.json
           retention-days: 7
       - name: Commit dedupe state
         run: |
           git config user.name "uronto-bot"
           git config user.email "bot@urontobangla.local"
-          git add state/used.json state/retry_queue.json state/alerts.jsonl state/performance.jsonl state/feed_cache.json || true
+          git add state/used.json state/retry_queue.json state/alerts.jsonl state/performance.jsonl state/feed_cache.json data/news.json || true
           git diff --cached --quiet || git commit -m "state: short $(date -u +%FT%TZ)"
           git push || true
