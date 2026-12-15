@@ -56,7 +56,21 @@ def export(max_items=40):
         })
         if len(out) >= max_items:
             break
-    payload = {"updated": datetime.now(IST).isoformat(), "items": out}
+    # Sunday Special article 14 din thakbe (bulletin export muche debe na)
+    try:
+        old = json.load(open(OUT)).get("items", [])
+        cutoff = datetime.now(IST) - timedelta(days=14)
+        for i in old:
+            if i.get("category") == "sunday":
+                try:
+                    pub = datetime.fromisoformat(i.get("published", ""))
+                except Exception:
+                    pub = datetime.now(IST)
+                if pub >= cutoff and all(o["id"] != i["id"] for o in out):
+                    out.insert(0, i)
+    except Exception as e:
+        print("[web] sunday preserve skip:", e)
+    payload = {"updated": datetime.now(IST).isoformat(), "items": out[:41]}
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(payload, open(OUT, "w"), ensure_ascii=False, indent=1)
     print(f"[web] exported {len(out)} items -> data/news.json")

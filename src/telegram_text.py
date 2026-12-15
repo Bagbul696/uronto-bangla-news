@@ -20,7 +20,8 @@ FACEBOOK_URL = "https://www.facebook.com/1482340651635075"
 WEBSITE_URL = "https://urontobangla.pages.dev"
 LABELS = {"world": "🌍 আজকের আন্তর্জাতিক সব খবর",
           "desher": "🇮🇳 আজকের দেশের সব খবর",
-          "shorts": "🚨 সর্বশেষ খবর"}
+          "shorts": "🚨 সর্বশেষ খবর",
+          "sunday": "🌟 রবিবারের বিশেষ গল্প"}
 
 def esc(t):
     return html.escape(t or "", quote=False)
@@ -32,9 +33,12 @@ def article_html(items, mode, now, video_title=""):
              "━━━━━━━━━━━━━━━"]
     for i, it in enumerate(items, 1):
         parts.append(f"\n📰 <b>{i}. {esc(it['title'])}</b>")
-        summary = rewrite.strip_source_mentions(rewrite.rewrite((it.get("summary") or "")[:600]))
-        if summary:
-            parts.append(esc(summary))
+        if it.get("full_text"):
+            parts.append(esc(it["full_text"]))
+        else:
+            summary = rewrite.strip_source_mentions(rewrite.rewrite((it.get("summary") or "")[:600]))
+            if summary:
+                parts.append(esc(summary))
     parts += ["\n━━━━━━━━━━━━━━━",
               "📺 <b>ভিডিও বুলেটিন দেখুন</b> নিচের বোতামে 👇",
               "🌐 <b>Website:</b> https://urontobangla.pages.dev",
@@ -112,9 +116,14 @@ def telegraph_page(items, mode, now):
         nodes = [{"tag": "p", "children": [f"{seo.bangla_date(now)} | Uronto Bangla News"]}]
         for i, it in enumerate(items, 1):
             nodes.append({"tag": "h3", "children": [f"{i}. {it['title']}"]})
-            summary = rewrite.strip_source_mentions(rewrite.rewrite((it.get("summary") or "")[:600]))
-            if summary:
-                nodes.append({"tag": "p", "children": [summary]})
+            if it.get("full_text"):
+                for para in it["full_text"].split("\n"):
+                    if para.strip():
+                        nodes.append({"tag": "p", "children": [para]})
+            else:
+                summary = rewrite.strip_source_mentions(rewrite.rewrite((it.get("summary") or "")[:600]))
+                if summary:
+                    nodes.append({"tag": "p", "children": [summary]})
         nodes.append({"tag": "p", "children": [
             "Telegram: ", {"tag": "a", "attrs": {"href": "https://t.me/urontobangla"},
                            "children": ["t.me/urontobangla"]}, {"tag": "br"},

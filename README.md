@@ -9,6 +9,7 @@ Telegram: https://t.me/urontobangla
 - 20:00 World News bulletin (long video)
 - 22:00 Desher News bulletin (long video)
 - Hourly: breaking Shorts check (unlimited)
+- Sunday 09:00 IST: Sunday Special long story video (history/mystery/inspirational true story, src/sunday.py + data/sunday_stories.json, rotates weekly) -> YouTube/Facebook/Telegram + website article
 
 ## How it works
 GitHub Actions (public repo = free minutes) runs the Python pipeline:
