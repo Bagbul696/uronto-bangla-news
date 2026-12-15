@@ -1,0 +1,75 @@
+name: Uronto Bangla Bulletin
+on:
+  schedule:
+    - cron: "30 2 * * *"
+    - cron: "30 7 * * *"
+    - cron: "30 14 * * *"
+    - cron: "30 16 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "world / desher / shorts"
+        default: "world"
+      max_items:
+        description: "max news items"
+        default: "3"
+  repository_dispatch:
+    types: [bulletin]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install ffmpeg + Bengali fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-dejavu-core
+          fc-list | grep -i bengali | head -3 || true
+      - name: Install Python deps
+        run: pip install -q -r requirements.txt
+      - name: Decide mode
+        id: mode
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "mode=${{ inputs.mode }}" >> $GITHUB_OUTPUT
+            echo "max=${{ inputs.max_items }}" >> $GITHUB_OUTPUT
+          elif [ "${{ github.event_name }}" = "repository_dispatch" ]; then
+            echo "mode=${{ github.event.client_payload.mode }}" >> $GITHUB_OUTPUT
+            echo "max=8" >> $GITHUB_OUTPUT
+          else
+            H=$(date -u +%H)
+            if [ "$H" = "07" ] || [ "$H" = "16" ]; then echo "mode=desher" >> $GITHUB_OUTPUT;
+            else echo "mode=world" >> $GITHUB_OUTPUT; fi
+            echo "max=8" >> $GITHUB_OUTPUT
+          fi
+      - name: Build bulletin video
+        run: python3 src/main.py --mode ${{ steps.mode.outputs.mode }} --max-items ${{ steps.mode.outputs.max }} --out out
+      - name: Post (skips cleanly without secrets)
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: python3 src/post.py out
+      - name: Upload video artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: uronto-${{ steps.mode.outputs.mode }}-${{ github.run_number }}
+          path: |
+            out/*.mp4
+            out/*.jpg
+            out/result.json
+          retention-days: 14
+      - name: Commit dedupe state
+        run: |
+          git config user.name "uronto-bot"
+          git config user.email "bot@urontobangla.local"
+          git add state/used.json || true
+          git diff --cached --quiet || git commit -m "state: bulletin $(date -u +%FT%TZ)"
+          git push || true
