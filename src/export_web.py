@@ -33,7 +33,12 @@ def export(max_items=40):
     items = feeds.verify(feeds.fetch_all())
     bn = [i for i in items if i["lang"] == "bn" and i["verified"]
           and feeds.category(i) != "drop"]  # Bangladesh-topic bad
-    bn.sort(key=lambda i: (0 if feeds.is_india(i) else 1, -feeds.trend_score(i)))  # trending age
+    # Fresh news first (Bagbul 2026-12-15: eki khobor thakche) — recency primary,
+    # trend secondary; 36h er purono bad.
+    now_ts = datetime.now(timezone.utc).timestamp()
+    bn = [i for i in bn if not i.get("published_ts") or now_ts - i["published_ts"] < 36 * 3600]
+    bn.sort(key=lambda i: (0 if feeds.is_india(i) else 1,
+                           -(i.get("published_ts") or 0) / 3600 - feeds.trend_score(i) * 0.5))
     # India/WB dominate (Bagbul 2026-12-15), World section alada choto
     desher = [i for i in bn if feeds.category(i) == "desher"][:28]
     world = [i for i in bn if feeds.category(i) == "world"][:12]
@@ -52,7 +57,9 @@ def export(max_items=40):
             "image": it.get("image") or "",
             "trend": round(feeds.trend_score(it), 1),
             "tags": tags_of(it),
-            "published": it.get("fetched") or datetime.now(timezone.utc).isoformat(),
+            "published": (datetime.fromtimestamp(it["published_ts"], timezone.utc).isoformat()
+                          if it.get("published_ts") else it.get("fetched")
+                          or datetime.now(timezone.utc).isoformat()),
         })
         if len(out) >= max_items:
             break
