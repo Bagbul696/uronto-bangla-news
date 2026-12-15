@@ -1,0 +1,41 @@
+name: Uronto Bangla Shorts
+on:
+  schedule:
+    - cron: "15 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  shorts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-dejavu-core
+          pip install -q -r requirements.txt
+      - run: python3 src/main.py --mode shorts --max-items 1 --out out
+      - name: Post (skips cleanly without secrets)
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: python3 src/post.py out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: uronto-short-${{ github.run_number }}
+          path: |
+            out/*.mp4
+            out/*.jpg
+            out/result.json
+          retention-days: 7
+      - name: Commit dedupe state
+        run: |
+          git config user.name "uronto-bot"
+          git config user.email "bot@urontobangla.local"
+          git add state/used.json || true
+          git diff --cached --quiet || git commit -m "state: short $(date -u +%FT%TZ)"
+          git push || true
