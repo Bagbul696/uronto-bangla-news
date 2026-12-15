@@ -180,7 +180,8 @@ def description(items, mode, now, chapters=None):
     parts += [f"• {it['title']}" for it in items]
     if chapters:
         parts += ["", "⏱️ Chapters:"] + chapters
-    parts += ["", "📲 Telegram: https://t.me/urontobangla",
+    parts += ["", "🌐 Website: https://urontobangla.pages.dev",
+              "📲 Telegram: https://t.me/urontobangla",
               "📲 BS Deals India: https://t.me/bsdealsindia", "",
               affiliate_block(items), "",
               "Keywords:", keyword_paragraph(items, mode, now), "",

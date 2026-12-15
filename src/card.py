@@ -95,6 +95,7 @@ def card_caption(item, mode, now):
         parts += ["", __import__("rewrite").strip_source_mentions(item["summary"])[:400].strip()]
     parts += ["",
               "👉 পুরো খবর ভিডিওতে দেখুন, পেজটি Follow করুন প্রতিদিনের আপডেটের জন্য।",
+              "🌐 পুরো খবর: https://urontobangla.pages.dev",
               "📲 Telegram: https://t.me/urontobangla",
               "▶️ YouTube: https://www.youtube.com/@UrontoBanglaNews",
               "",

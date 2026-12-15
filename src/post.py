@@ -27,7 +27,7 @@ def telegram(meta, video_path):
     if not tok:
         print("[post] Telegram skipped: secret not set"); return "skipped"
     out = _curl(["-F", "chat_id=@urontobangla", "-F", f"video=@{video_path}",
-                 "-F", f"caption={meta['title']}\nhttps://t.me/urontobangla",
+                 "-F", f"caption={meta['title']}\n🌐 https://urontobangla.pages.dev\nhttps://t.me/urontobangla",
                  f"https://api.telegram.org/bot{tok}/sendVideo"])
     print("[post] Telegram:", out[:200])
     d = json.loads(out or "{}")

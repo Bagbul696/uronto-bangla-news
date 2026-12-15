@@ -17,6 +17,7 @@ TG_STATE = os.path.join(ROOT, "state", "telegraph.json")
 CHANNEL = "@urontobangla"
 YOUTUBE_URL = "https://www.youtube.com/@UrontoBanglaNews"
 FACEBOOK_URL = "https://www.facebook.com/1482340651635075"
+WEBSITE_URL = "https://urontobangla.pages.dev"
 LABELS = {"world": "🌍 আজকের আন্তর্জাতিক সব খবর",
           "desher": "🇮🇳 আজকের দেশের সব খবর",
           "shorts": "🚨 সর্বশেষ খবর"}
@@ -36,6 +37,7 @@ def article_html(items, mode, now, video_title=""):
             parts.append(esc(summary))
     parts += ["\n━━━━━━━━━━━━━━━",
               "📺 <b>ভিডিও বুলেটিন দেখুন</b> নিচের বোতামে 👇",
+              "🌐 <b>Website:</b> https://urontobangla.pages.dev",
               "📲 প্রতিদিনের খবর পেতে চ্যানেলটি Follow করুন।",
               "",
               seo.hashtag_set(items, mode)]
@@ -45,7 +47,7 @@ def summary_html(items, mode, now):
     """Short pinned summary: headline list only."""
     lines = [f"📌 <b>{LABELS[mode]} — {seo.bangla_date(now)}</b>", ""]
     lines += [f"{i}. {esc(it['title'])}" for i, it in enumerate(items, 1)]
-    lines += ["", "👇 বিস্তারিত খবর ও ভিডিও নিচে"]
+    lines += ["", "🌐 https://urontobangla.pages.dev", "👇 বিস্তারিত খবর ও ভিডিও নিচে"]
     return "\n".join(lines)
 
 def split_html(text, limit=4000):
@@ -68,7 +70,8 @@ def split_html(text, limit=4000):
 
 def inline_buttons(telegraph_url=None):
     row = [{"text": "▶️ YouTube ভিডিও", "url": YOUTUBE_URL},
-           {"text": "📘 Facebook পেজ", "url": FACEBOOK_URL}]
+           {"text": "📘 Facebook পেজ", "url": FACEBOOK_URL},
+           {"text": "🌐 Website", "url": WEBSITE_URL}]
     rows = [row]
     if telegraph_url:
         rows.append([{"text": "📖 পুরো খবর পড়ুন (Instant View)",
@@ -114,7 +117,9 @@ def telegraph_page(items, mode, now):
                 nodes.append({"tag": "p", "children": [summary]})
         nodes.append({"tag": "p", "children": [
             "Telegram: ", {"tag": "a", "attrs": {"href": "https://t.me/urontobangla"},
-                           "children": ["t.me/urontobangla"]},
+                           "children": ["t.me/urontobangla"]}, {"tag": "br"},
+                 "Website: ", {"tag": "a", "attrs": {"href": WEBSITE_URL},
+                           "children": ["urontobangla.pages.dev"]},
             " | YouTube: ", {"tag": "a", "attrs": {"href": YOUTUBE_URL},
                               "children": ["@UrontoBanglaNews"]}]})
         title = re.sub(r"[<>]", "", f"{LABELS[mode]} — {seo.bangla_date(now)}")[:256]

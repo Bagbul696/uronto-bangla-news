@@ -10,6 +10,25 @@ import feeds, rewrite
 IST = timezone(timedelta(hours=5, minutes=30))
 OUT = os.path.join(os.path.dirname(__file__), "..", "data", "news.json")
 
+TAG_KEYWORDS = {
+ "kolkata": ["কলকাতা", "হাওড়া", "শিয়ালদহ"],
+ "rajya": ["পশ্চিমবঙ্গ", "মমতা", "নবান্ন", "মুর্শিদাবাদ", "নদিয়া", "মালদহ", "শিলিগুড়ি", "উত্তরবঙ্গ", "বিধানসভা"],
+ "desh": ["ভারত", "দিল্লি", "মোদী", "লোকসভা", "মুম্বাই"],
+ "bidesh": ["আমেরিকা", "ট্রাম্প", "রাশিয়া", "চীন", "ইউক্রেন", "ইজরায়েল", "গাজা"],
+ "khela": ["ক্রিকেট", "ফুটবল", "আইপিএল", "IPL", "ম্যাচ", "উইকেট", "বিশ্বকাপ", "গোল"],
+ "binodon": ["সিনেমা", "অভিনেতা", "অভিনেত্রী", "ট্রেলার", "বলিউড", "টলিউড", "সিরিয়াল"],
+ "byabsa": ["বাজার", "শেয়ার", "সোনার দাম", "বাণিজ্য", "অর্থনীতি", "ব্যাঙ্ক", "টাকা"],
+ "rajneeti": ["বিজেপি", "তৃণমূল", "কংগ্রেস", "নির্বাচন", "ভোট", "মন্ত্রী", "সাংসদ"],
+ "abhawa": ["বৃষ্টি", "ঝড়", "আবহাওয়া", "তাপমাত্রা", "শীত", "ঘূর্ণিঝড়"],
+}
+def tags_of(it):
+    t = (it.get("title") or "") + " " + (it.get("summary") or "")
+    out = [k for k, ks in TAG_KEYWORDS.items() if any(x in t for x in ks)]
+    cat = feeds.category(it)
+    if cat == "world" and "bidesh" not in out: out.append("bidesh")
+    if cat == "desher" and "desh" not in out and "rajya" not in out: out.append("desh")
+    return out[:5]
+
 def export(max_items=40):
     items = feeds.verify(feeds.fetch_all())
     bn = [i for i in items if i["lang"] == "bn" and i["verified"]
@@ -32,6 +51,7 @@ def export(max_items=40):
             "category": feeds.category(it),
             "image": it.get("image") or "",
             "trend": round(feeds.trend_score(it), 1),
+            "tags": tags_of(it),
             "published": it.get("fetched") or datetime.now(timezone.utc).isoformat(),
         })
         if len(out) >= max_items:
