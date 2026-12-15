@@ -11,10 +11,10 @@ INDIA_SOURCES = {"Bartaman", "Ei Samay", "Sangbad Pratidin", "ABP Ananda",
 # Zee 24 Ghanta: no usable feed (403 / keyword junk) -> skipped.
 _GN = "https://news.google.com/rss/search?q=site%3A{}&hl=bn&gl=IN&ceid=IN%3Abn"
 FEEDS = [  # (name, [primary, backup...], lang) — Desher = India/West Bengal
-    ("Ei Samay", ["https://eisamay.com/feed"], "bn"),
-    ("Sangbad Pratidin", ["https://www.sangbadpratidin.in/feed"], "bn"),
-    ("ABP Ananda", ["https://bengali.abplive.com/home/feed"], "bn"),
-    ("Kolkata24x7", ["https://kolkata24x7.in/feed"], "bn"),
+    ("Ei Samay", ["https://eisamay.com/feed", _GN.format("eisamay.com")], "bn"),
+    ("Sangbad Pratidin", ["https://www.sangbadpratidin.in/feed", _GN.format("sangbadpratidin.in")], "bn"),
+    ("ABP Ananda", ["https://bengali.abplive.com/home/feed", _GN.format("bengali.abplive.com")], "bn"),
+    ("Kolkata24x7", ["https://kolkata24x7.in/feed", _GN.format("kolkata24x7.in")], "bn"),
     ("News18 Bangla", [_GN.format("bengali.news18.com")], "bn"),
     ("Anandabazar", [_GN.format("anandabazar.com")], "bn"),
     ("HT Bangla", ["https://www.hindustantimes.com/feeds/rss/bengali/rssfeed.xml"], "bn"),
@@ -59,7 +59,7 @@ def _fetch_one(name, urls, lang, timeout):
     for url in urls:
         for attempt in range(2):  # retry once per URL
             try:
-                req = urllib.request.Request(url, headers={"User-Agent": "UrontoBanglaNews/1.0"})
+                req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126 Safari/537.36"})
                 raw = urllib.request.urlopen(req, timeout=timeout).read()
                 root = ET.fromstring(raw)
                 items = []

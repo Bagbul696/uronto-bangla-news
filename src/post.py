@@ -52,10 +52,53 @@ def facebook(meta, video_path):
 
 
 def youtube(meta, video_path):
-    if not os.environ.get("YOUTUBE_REFRESH_TOKEN"):
-        print("[post] YouTube skipped: secrets not set"); return "skipped"
-    # Upload code Phase 2 — queue kore rakha hoy jate hariye na jay.
-    raise RuntimeError("youtube upload Phase 2 pending (queued, hariye jabe na)")
+    cid, sec, ref = (os.environ.get(k) for k in
+                     ("YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET",
+                      "YOUTUBE_REFRESH_TOKEN"))
+    if not (cid and sec and ref):
+        print("[post] YouTube skipped: OAuth secrets not set"); return "skipped"
+    import urllib.request, urllib.parse
+    data = urllib.parse.urlencode({
+        "client_id": cid, "client_secret": sec, "refresh_token": ref,
+        "grant_type": "refresh_token"}).encode()
+    tok = json.loads(urllib.request.urlopen(
+        "https://oauth2.googleapis.com/token", data=data, timeout=60).read())
+    access = tok["access_token"]
+    body = {"snippet": {"title": meta["title"][:100],
+                        "description": meta.get("description", "")[:4900],
+                        "tags": meta.get("tags", [])[:30],
+                        "categoryId": "25", "defaultLanguage": "bn"},
+            "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False}}
+    # resumable upload session
+    req = urllib.request.Request(
+        "https://www.googleapis.com/upload/youtube/v3/videos"
+        "?uploadType=resumable&part=snippet,status",
+        data=json.dumps(body).encode(), method="POST",
+        headers={"Authorization": f"Bearer {access}",
+                 "Content-Type": "application/json",
+                 "X-Upload-Content-Type": "video/mp4",
+                 "X-Upload-Content-Length": str(os.path.getsize(video_path))})
+    session = urllib.request.urlopen(req, timeout=60).headers["Location"]
+    with open(video_path, "rb") as f:
+        payload = f.read()
+    req2 = urllib.request.Request(session, data=payload, method="PUT",
+        headers={"Content-Type": "video/mp4"})
+    resp = json.loads(urllib.request.urlopen(req2, timeout=900).read())
+    vid = resp.get("id")
+    print(f"[post] YouTube uploaded https://youtu.be/{vid}")
+    thumb = meta.get("thumbnail")
+    if vid and thumb and os.path.exists(os.path.join(os.path.dirname(video_path), thumb)):
+        try:
+            tp = os.path.join(os.path.dirname(video_path), thumb)
+            req3 = urllib.request.Request(
+                f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={vid}",
+                data=open(tp, "rb").read(), method="POST",
+                headers={"Authorization": f"Bearer {access}",
+                         "Content-Type": "image/jpeg"})
+            urllib.request.urlopen(req3, timeout=120)
+        except Exception as e:
+            print("[post] YouTube thumbnail failed (video live ache):", e)
+    return f"ok:{vid}"
 
 
 def telegram_card(meta, photo_path):
