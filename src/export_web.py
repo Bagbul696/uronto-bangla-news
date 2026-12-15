@@ -12,11 +12,12 @@ OUT = os.path.join(os.path.dirname(__file__), "..", "data", "news.json")
 
 def export(max_items=40):
     items = feeds.verify(feeds.fetch_all())
-    bn = [i for i in items if i["lang"] == "bn" and i["verified"]]
-    bn.sort(key=lambda i: (0 if feeds.is_india(i) else 1, -len(i["sources"])))  # Desher (India/WB) age
-    # balance: Desher (India/WB) lead, but keep World section filled
-    desher = [i for i in bn if feeds.is_india(i)][:24]
-    world = [i for i in bn if not feeds.is_india(i)][:16]
+    bn = [i for i in items if i["lang"] == "bn" and i["verified"]
+          and feeds.category(i) != "drop"]  # Bangladesh-topic bad
+    bn.sort(key=lambda i: (0 if feeds.is_india(i) else 1, -feeds.trend_score(i)))  # trending age
+    # India/WB dominate (Bagbul 2026-12-15), World section alada choto
+    desher = [i for i in bn if feeds.category(i) == "desher"][:28]
+    world = [i for i in bn if feeds.category(i) == "world"][:12]
     bn = desher + world
     seen, out = [], []
     for it in bn:
@@ -28,7 +29,9 @@ def export(max_items=40):
             "id": it["id"],
             "title": rewrite.strip_source_mentions(it["title"]),
             "summary": summary,
-            "category": "desher" if feeds.is_india(it) else "world",
+            "category": feeds.category(it),
+            "image": it.get("image") or "",
+            "trend": round(feeds.trend_score(it), 1),
             "published": it.get("fetched") or datetime.now(timezone.utc).isoformat(),
         })
         if len(out) >= max_items:

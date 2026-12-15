@@ -3,27 +3,46 @@ import hashlib, html, json, os, re, time, urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
-INDIA_SOURCES = {"Bartaman", "Ei Samay", "Sangbad Pratidin", "ABP Ananda", "HT Bangla", "Kolkata24x7"}
-FEEDS = [  # (name, [primary, backup...], lang) — Desher = India/West Bengal focus
+INDIA_SOURCES = {"Bartaman", "Ei Samay", "Sangbad Pratidin", "ABP Ananda",
+                 "HT Bangla", "Kolkata24x7", "News18 Bangla", "Anandabazar"}
+# Bagbul 2026-12-15: India/West Bengal Bangla news dominate. Bangladesh
+# outlets (BBC Bangla/Prothom Alo/JagoNews24/Daily Star) REMOVED entirely.
+# News18 Bangla/Anandabazar direct RSS 403 -> Google News RSS (IN edition).
+# Zee 24 Ghanta: no usable feed (403 / keyword junk) -> skipped.
+_GN = "https://news.google.com/rss/search?q=site%3A{}&hl=bn&gl=IN&ceid=IN%3Abn"
+FEEDS = [  # (name, [primary, backup...], lang) — Desher = India/West Bengal
     ("Ei Samay", ["https://eisamay.com/feed"], "bn"),
     ("Sangbad Pratidin", ["https://www.sangbadpratidin.in/feed"], "bn"),
     ("ABP Ananda", ["https://bengali.abplive.com/home/feed"], "bn"),
-    ("HT Bangla", ["https://www.hindustantimes.com/feeds/rss/bengali/rssfeed.xml"], "bn"),
     ("Kolkata24x7", ["https://kolkata24x7.in/feed"], "bn"),
-    ("BBC Bangla", ["https://feeds.bbci.co.uk/bengali/rss.xml"], "bn"),
-    ("Prothom Alo", ["https://www.prothomalo.com/feed",
-                     "https://www.prothomalo.com/feed/"], "bn"),
-    ("JagoNews24", ["https://www.jagonews24.com/rss/rss.xml"], "bn"),
+    ("News18 Bangla", [_GN.format("bengali.news18.com")], "bn"),
+    ("Anandabazar", [_GN.format("anandabazar.com")], "bn"),
+    ("HT Bangla", ["https://www.hindustantimes.com/feeds/rss/bengali/rssfeed.xml"], "bn"),
+    # English world feeds: cross-verification only, never displayed as-is
     ("BBC World", ["https://feeds.bbci.co.uk/news/world/rss.xml",
                    "https://feeds.bbci.co.uk/news/rss.xml"], "en"),
     ("Al Jazeera", ["https://www.aljazeera.com/xml/rss/all.xml"], "en"),
-    ("The Daily Star", ["https://www.thedailystar.net/frontpage/rss.xml"], "en"),
 ]
 CACHE_PATH = os.path.join(os.path.dirname(__file__), "..", "state", "feed_cache.json")
 INDIA_KEYS = ["ভারত", "দিল্লি", "কলকাতা", "পশ্চিমবঙ্গ", "মোদী", "মমতা", "মুম্বাই",
               "চেন্নাই", "বেঙ্গালুরু", "হায়দরাবাদ", "উত্তর প্রদেশ", "বিহার", "আসাম",
               "ত্রিপুরা", "কেরালা", "গুজরাট", "রাজস্থান", "পাঞ্জাব", "ঝাড়খণ্ড",
-              "ওড়িশা", "মধ্যপ্রদেশ", "india", "delhi", "kolkata", "modi", "mumbai"]
+              "ওড়িশা", "মধ্যপ্রদেশ", "মুর্শিদাবাদ", "নদিয়া", "হাওড়া", "হুগলি",
+              "শিলিগুড়ি", "দার্জিলিং", "মালদহ", "বর্ধমান", "মেদিনীপুর", "বাঁকুড়া",
+              "পুরুলিয়া", "বীরভূম", "কোচবিহার", "জলপাইগুড়ি", "আলিপুরদুয়ার",
+              "উত্তরবঙ্গ", "দক্ষিণবঙ্গ", "লোকসভা", "রাজ্যসভা", "বিধানসভা",
+              "কুলটি", "আসানসোল", "দুর্গাপুর", "রানিগঞ্জ", "শিল্পাঞ্চল",
+              "india", "delhi", "kolkata", "modi", "mumbai"]
+WORLD_KEYS = ["আমেরিকা", "ট্রাম্প", "রাশিয়া", "পুতিন", "ইউক্রেন", "ইসরায়েল",
+              "গাজা", "প্যালেস্তাইন", "ইরান", "চিন", "বেজিং", "পাকিস্তান",
+              "ব্রিটেন", "লন্ডন", "ফ্রান্স", "জার্মানি", "জাপান", "অস্ট্রেলিয়া",
+              "কানাডা", "জাতিসংঘ", "হোয়াইট হাউস", "ক্রেমলিন", "ন্যাটো",
+              "ইউরোপ", "আফ্রিকা", "ওয়াশিংটন", "মস্কো", "কিয়েভ", "তেহরান",
+              "লেবানন", "সিরিয়া", "আফগানিস্তান", "নেপাল", "শ্রীলঙ্কা",
+              "মালদ্বীপ", "মায়ানমার", "আন্তর্জাতিক", "বিশ্বকাপ"]
+# Bangladesh-topic items dropped unless a strong India angle (Bagbul rule)
+BD_KEYS = ["বাংলাদেশ", "ঢাকা", "চট্টগ্রাম", "সিলেট", "রাজশাহী", "খুলনা",
+           "বরিশাল", "রংপুর", "কুমিল্লা", "নারায়ণগঞ্জ", "বিজিবি", "সাভার"]
 STOP = set("the a an and or of to in on for with as at by from is are was were be been "
            "এবং ও এর এ এই যে না হয় হলে করে থেকে জন্য মধ্যে নিয়ে পরে আগে".split())
 
@@ -44,12 +63,32 @@ def _fetch_one(name, urls, lang, timeout):
                 raw = urllib.request.urlopen(req, timeout=timeout).read()
                 root = ET.fromstring(raw)
                 items = []
-                for it in root.iter("item"):
+                for it in list(root.iter("item"))[:30]:
                     g = lambda tag: clean(it.findtext(tag) or "")
                     title, link, desc = g("title"), g("link"), g("description")
                     if not title or not link:
                         continue
+                    if "news.google.com" in link:  # Google News RSS wrapper
+                        title = re.sub(r"\s+-\s+[^-]{2,40}$", "", title).strip()
+                        desc = ""  # desc is a link list, not a summary
+                    image = ""
+                    for el in it.iter():
+                        if el.tag.endswith(("}content", "}thumbnail", "enclosure")) \
+                                and (el.get("url") or "").startswith("http"):
+                            image = el.get("url"); break
+                    if not image:
+                        m = re.search(r'<img[^>]+src="([^"]+)"',
+                                      it.findtext("description") or "")
+                        if m:
+                            image = html.unescape(m.group(1))
+                    pub_ts = None
+                    try:
+                        from email.utils import parsedate_to_datetime
+                        pub_ts = parsedate_to_datetime(g("pubDate")).timestamp()
+                    except Exception:
+                        pass
                     items.append({"title": title, "link": link, "summary": desc[:600],
+                                  "image": image, "published_ts": pub_ts,
                                   "source": name, "lang": lang,
                                   "id": hashlib.sha1(link.encode()).hexdigest()[:16],
                                   "fetched": datetime.now(timezone.utc).isoformat()})
@@ -79,7 +118,7 @@ def _fetch_bartaman(limit=15):
             title = clean(url.findtext("n:news/n:title", "", ns))
             if not title or not link:
                 continue
-            summary = ""
+            summary, image = "", ""
             try:
                 r2 = urllib.request.Request(link, headers={"User-Agent": "Mozilla/5.0"})
                 page = urllib.request.urlopen(r2, timeout=10).read(120000).decode("utf-8", "ignore")
@@ -87,9 +126,21 @@ def _fetch_bartaman(limit=15):
                     re.search(r'name="description" content="([^"]+)"', page)
                 if m:
                     summary = clean(m.group(1))[:500]
+                mi = re.search(r'property="og:image" content="([^"]+)"', page) or \
+                    re.search(r'name="twitter:image" content="([^"]+)"', page)
+                if mi:
+                    image = html.unescape(mi.group(1))
+            except Exception:
+                pass
+            pub_ts = None
+            try:
+                pub_ts = datetime.fromisoformat(
+                    clean(url.findtext("n:news/n:publication_date", "", ns))
+                    .replace("Z", "+00:00")).timestamp()
             except Exception:
                 pass
             items.append({"title": title, "link": link, "summary": summary,
+                          "image": image, "published_ts": pub_ts,
                           "source": "Bartaman", "lang": "bn",
                           "id": hashlib.sha1(link.encode()).hexdigest()[:16],
                           "fetched": datetime.now(timezone.utc).isoformat()})
@@ -128,11 +179,40 @@ def fetch_all(timeout=25):
         print("[feed] ALL sources down, cache nai -> no items, alert jabe")
         return []
 
+def category(item):
+    """desher (India/WB) / world / drop (Bangladesh-topic, no India angle).
+    Topic-based, not source-based: India outlets' world stories -> world,
+    their local WB stories (no keyword) -> desher by default."""
+    t = (item["title"] + " " + item.get("summary", "")).lower()
+    india = any(k.lower() in t for k in INDIA_KEYS)
+    if any(k in t for k in BD_KEYS) and not india:
+        return "drop"
+    if india:
+        return "desher"
+    if any(k in t for k in WORLD_KEYS):
+        return "world"
+    return "desher" if item.get("source") in INDIA_SOURCES else "world"
+
 def is_india(item):
-    if item.get("source") in INDIA_SOURCES:
-        return True
-    t = (item["title"] + " " + item["summary"]).lower()
-    return any(k.lower() in t for k in INDIA_KEYS)
+    return category(item) == "desher"
+
+HEAT_KEYS = ["ব্রেকিং", "হামলা", "নিহত", "মৃত্যু", "বিস্ফোরণ", "আগুন", "ঝড়",
+             "বৃষ্টি", "ভূমিকম্প", "গ্রেফতার", "জয়", "রেকর্ড", "সেঞ্চুরি",
+             "নির্বাচন", "যুদ্ধ", "দুর্ঘটনা", "ভাইরাল", "বড়", "জরুরি"]
+def trend_score(item, now=None):
+    """Trending rank: recency + multi-source + keyword heat (Bagbul)."""
+    now = now or datetime.now(timezone.utc)
+    score = len(item.get("sources", [item.get("source")])) * 10
+    t = item["title"] + " " + item.get("summary", "")
+    score += sum(4 for k in HEAT_KEYS if k in t)
+    score += 6 if any(c.isdigit() for c in item["title"]) else 0
+    ts = item.get("published_ts")
+    if ts:
+        age_h = max(0.0, (now.timestamp() - ts) / 3600)
+        score += max(0.0, 30 - age_h * 2)  # freshest ~30, fades in 15h
+    if item.get("image"):
+        score += 3
+    return score
 
 def match_score(a, b):
     """Shared significant tokens; numbers/proper nouns weigh more."""
@@ -142,7 +222,7 @@ def match_score(a, b):
     return score, shared
 
 def verify(items):
-    """Attach sources[]; verified = same event in >=2 feeds, or BBC Bangla lane."""
+    """Attach sources[]; verified = same event in >=2 feeds, or India outlet."""
     for it in items:
         srcs = {it["source"]}
         for other in items:
@@ -152,9 +232,9 @@ def verify(items):
             if score >= 4 and len(shared) >= 3:
                 srcs.add(other["source"])
         it["sources"] = sorted(srcs)
-        it["verified"] = len(srcs) >= 2 or it["source"] == "BBC Bangla" or it["source"] in INDIA_SOURCES
+        it["verified"] = len(srcs) >= 2 or it["source"] in INDIA_SOURCES
         it["verify_note"] = ("2-source: " + ", ".join(it["sources"])) if len(srcs) >= 2 \
-            else "BBC Bangla editorial lane"
+            else "India outlet lane"
     return items
 
 def load_state(path):
@@ -172,15 +252,17 @@ def save_state(path, state):
 def select(mode, max_items, state):
     items = verify(fetch_all())
     used = set(state["used_ids"])
-    bn = [i for i in items if i["lang"] == "bn" and i["verified"] and i["id"] not in used]
+    bn = [i for i in items if i["lang"] == "bn" and i["verified"]
+          and i["id"] not in used and category(i) != "drop"]
     if mode == "desher":
-        pool = [i for i in bn if is_india(i)]
+        pool = [i for i in bn if category(i) == "desher"]
     elif mode == "world":
-        pool = [i for i in bn if not is_india(i)]
-    else:  # shorts: any verified Bangla breaking
+        pool = [i for i in bn if category(i) == "world"]
+    else:  # shorts: any verified Bangla breaking, India first
         pool = bn
-    # dedupe near-identical titles, prefer multi-source
-    pool.sort(key=lambda i: -len(i["sources"]))
+    # trending first (recency+multi-source+heat); India first in shorts
+    pool.sort(key=lambda i: (0 if category(i) == "desher" else 1,
+                             -trend_score(i)))
     picked = []
     for it in pool:
         if any(match_score(it, p)[0] >= 6 for p in picked):

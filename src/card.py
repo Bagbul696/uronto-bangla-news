@@ -41,7 +41,7 @@ def _fit_headline(d, title, maxw, max_lines, start=92):
 
 def news_card(item, datebar, size=(1080, 1080), label="BREAKING NEWS"):
     W, H = size
-    img = render.base(W, H)
+    img = render.photo_base(W, H, item, darken=0.5)
     d = render.header(img, datebar, label)
     d = ImageDraw.Draw(img, "RGBA")
     portrait = H > W

@@ -62,6 +62,39 @@ def draw_lines(d,W,lines,f,y,lh,fill=WHITE,highlight=()):
         y+=lh
     return y
 
+_photo_cache={}
+def fetch_photo(url):
+    """Download story photo (og:image/RSS thumbnail). Cached; None on fail
+    -> caller falls back to graphic/stock background."""
+    if not url or not url.startswith("http"):
+        return None
+    if url in _photo_cache:
+        return _photo_cache[url]
+    out=None
+    try:
+        import urllib.request
+        req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0 UrontoBanglaNews/1.0"})
+        raw=urllib.request.urlopen(req,timeout=12).read(4000000)
+        out=Image.open(io.BytesIO(raw)).convert("RGB")
+        if min(out.size)<200:
+            out=None
+    except Exception as e:
+        print("[photo] fetch failed:",e)
+    _photo_cache[url]=out
+    return out
+
+def photo_base(W,H,item,darken=0.55):
+    """Story photo as full-bleed background under navy overlay, else base()."""
+    ph=fetch_photo((item or {}).get("image",""))
+    if ph is None:
+        return base(W,H)
+    scale=max(W/ph.width,H/ph.height)
+    ph=ph.resize((int(ph.width*scale)+1,int(ph.height*scale)+1))
+    x=(ph.width-W)//2; y=(ph.height-H)//2
+    img=ph.crop((x,y,x+W,y+H))
+    img=Image.blend(img,Image.new("RGB",(W,H),NAVY),darken)
+    return img
+
 def base(W,H):
     img=Image.new("RGB",(W,H),NAVY); d=ImageDraw.Draw(img,"RGBA")
     for y in range(H):
@@ -108,7 +141,7 @@ def intro_scene(W,H,datebar):
     return img
 
 def story_scene(W,H,item,datebar,idx,total):
-    img=base(W,H); d=header(img,datebar,f"NEWS {idx}/{total}" if total>1 else "BREAKING NEWS")
+    img=photo_base(W,H,item); d=header(img,datebar,f"NEWS {idx}/{total}" if total>1 else "BREAKING NEWS")
     s=W/1080
     headline=item["title"]; summary=item.get("summary","")[:320]
     f=F(BN_BLACK,int(64*s)); lines=wrap(d,headline.split(),f,int(W*0.88))
@@ -151,7 +184,7 @@ def ticker_strip(headlines):
     return out,tw
 
 def thumbnail(item,datebar,mode):
-    W,H=1280,720; img=base(W,H); d=ImageDraw.Draw(img,"RGBA")
+    W,H=1280,720; img=photo_base(W,H,item,darken=0.45); d=ImageDraw.Draw(img,"RGBA")
     lg=logo_circle(300); img.paste(lg,(60,60),lg)
     d.rectangle([0,600,W,720],fill=RED+(255,))
     d.text((60,632),"URONTO BANGLA NEWS",font=F(EN_BOLD,56),fill=WHITE)

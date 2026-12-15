@@ -45,7 +45,10 @@ def rewrite(summary):
 
 SOURCE_NAMES = ["বিবিসি বাংলা", "বিবিসি", "BBC Bangla", "BBC", "প্রথম আলো",
                 "Prothom Alo", "জাগো নিউজ", "JagoNews24", "আল জাজিরা",
-                "Al Jazeera", "ডেইলি স্টার", "Daily Star"]
+                "Al Jazeera", "ডেইলি স্টার", "Daily Star", "বর্তমান পত্রিকা",
+                "এই সময়", "সংবাদ প্রতিদিন", "এবিপি আনন্দ", "ABP Ananda",
+                "নিউজ18 বাংলা", "News18 Bangla", "আনন্দবাজার", "Anandabazar",
+                "কলকাতা 24x7", "Kolkata24x7", "জি ২৪ ঘণ্টা", "Zee 24 Ghanta"]
 
 def strip_source_mentions(text):
     """Bagbul rule: source attribution nowhere. Drop sentences naming
