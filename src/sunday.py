@@ -169,8 +169,8 @@ def thumbnail(story, image_url):
     y = 70
     for line in lines:
         txt = " ".join(line)
-        d.text((63, y + 3), txt, font=f, fill=(0, 0, 0, 180))
-        d.text((60, y), txt, font=f, fill=render.WHITE)
+        render.draw_mixed(d, (63, y + 3), txt, f, (0, 0, 0, 180))
+        render.draw_mixed(d, (60, y), txt, f, render.WHITE)
         y += 112
     d.rectangle([0, 600, 1280, 720], fill=render.RED + (255,))
     d.text((60, 632), "URONTO BANGLA NEWS", font=render.F(render.EN_BOLD, 56),

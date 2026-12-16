@@ -11,8 +11,13 @@ import os, re, subprocess, sys
 
 VOICE_A = {
     "engine": "piper", "model": "bn_BD-google-medium", "speaker": 0,
-    "length_scale": 1.02, "sentence_silence": 0.25,
-    "label": "Voice A Somoy-style piper speaker 0 clear (Bagbul approved sample 2026-12-16)",
+    # Clarity pass 2026-12-16 (Bagbul: "kotha poriskar hocche na"):
+    # same approved Voice A speaker, slower than the 1.02 Somoy pace
+    # (fast pace was swallowing words), longer sentence pauses,
+    # lower duration-noise so words do not rush/clip.
+    "length_scale": 1.12, "sentence_silence": 0.40,
+    "noise_scale": 0.60, "noise_w_scale": 0.65,
+    "label": "Voice A piper speaker 0 clear-slow (clarity pass 2026-12-16)",
 }
 
 def run(cmd, **kw):
@@ -20,28 +25,71 @@ def run(cmd, **kw):
     return subprocess.run(cmd, capture_output=True, text=True, **kw)
 
 BN_DIGITS = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
+_ONES = ["শূন্য","এক","দুই","তিন","চার","পাঁচ","ছয়","সাত","আট","নয়","দশ",
+         "এগারো","বারো","তেরো","চৌদ্দ","পনেরো","ষোলো","সতেরো","আঠারো",
+         "উনিশ","কুড়ি","একুশ","বাইশ","তেইশ","চব্বিশ","পঁচিশ","ছাব্বিশ",
+         "সাতাশ","আটাশ","ঊনত্রিশ","ত্রিশ","একত্রিশ","বত্রিশ","তেত্রিশ",
+         "চৌত্রিশ","পঁয়ত্রিশ","ছত্রিশ","সাঁইত্রিশ","আটত্রিশ","ঊনচল্লিশ",
+         "চল্লিশ","একচল্লিশ","বিয়াল্লিশ","তেতাল্লিশ","চুয়াল্লিশ",
+         "পঁয়তাল্লিশ","ছেচল্লিশ","সাতচল্লিশ","আটচল্লিশ","ঊনপঞ্চাশ",
+         "পঞ্চাশ","একান্ন","বাহান্ন","তিপ্পান্ন","চুয়ান্ন","পঞ্চান্ন",
+         "ছাপ্পান্ন","সাতান্ন","আটান্ন","ঊনষাট","ষাট","একষট্টি","বাষট্টি",
+         "তেষট্টি","চৌষট্টি","পঁয়ষট্টি","ছেষট্টি","সাতষট্টি","আটষট্টি",
+         "ঊনসত্তর","সত্তর","একাত্তর","বাহাত্তর","তিয়াত্তর","চুয়াত্তর",
+         "পঁচাত্তর","ছিয়াত্তর","সাতাত্তর","আটাত্তর","ঊনআশি","আশি",
+         "একাশি","বিরাশি","তিরাশি","চুরাশি","পঁচাশি","ছিয়াশি","সাতাশি",
+         "আটাশি","ঊননব্বই","নব্বই","একানব্বই","বিরানব্বই","তিরানব্বই",
+         "চুরানব্বই","পঁচানব্বই","ছিয়ানব্বই","সাতানব্বই","আটানব্বই","নিরানব্বই"]
+def _num_words(n):
+    """Bengali number words: Piper reads bare digits unclearly /
+    digit-by-digit, full words are pronounced cleanly."""
+    if n < 100: return _ONES[n]
+    if n < 1000:
+        h, r = divmod(n, 100)
+        return _ONES[h] + "শো" + (" " + _ONES[r] if r else "")
+    if n < 100000:
+        th, r = divmod(n, 1000)
+        out = _num_words(th) + " হাজার"
+        return out + (" " + _num_words(r) if r else "")
+    if n < 10000000:
+        lk, r = divmod(n, 100000)
+        out = _num_words(lk) + " লাখ"
+        return out + (" " + _num_words(r) if r else "")
+    cr, r = divmod(n, 10000000)
+    out = _num_words(cr) + " কোটি"
+    return out + (" " + _num_words(r) if r else "")
+
 def normalize_text(text):
-    """Clean bulletin text so Piper pronounces it clearly.
+    """Clean bulletin text so Piper pronounces every word clearly.
     English words/hashtags/URLs make Piper mumble — drop them.
-    Digits become Bengali digits (model reads them natively)."""
+    Numbers become Bengali words (১৮ -> আঠারো), symbols become words,
+    brackets/quotes/colons that break prosody are removed."""
     t = re.sub(r"https?://\S+", " ", text)
     t = re.sub(r"#\S+", " ", t)
     t = re.sub(r"[A-Za-z][A-Za-z0-9_.-]*", " ", t)
-    t = t.translate(BN_DIGITS)
+    t = t.replace("₹", " টাকা ").replace("%", " শতাংশ ")
+    t = re.sub(r"[০-৯0-9]+(?:[.,][০-৯0-9]+)?",
+               lambda m: _num_words(int(re.sub(r"[^0-9]",
+                   "", m.group(0).translate(
+                       str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")))))
+               if len(re.sub(r"[^0-9০-৯]", "", m.group(0))) <= 9 else " ", t)
+    t = re.sub(r"[\(\)\[\]\{\}<>\"\'“”‘’«»]", " ", t)
+    t = t.replace(":", ",").replace(";", ",").replace("—", ", ").replace("–", ", ")
     t = t.replace("।।", "।").replace("..", "।").replace("|", "।")
     t = re.sub(r"\s+", " ", t)
     t = re.sub(r"\s*([।!?])\s*", r"\1 ", t)
-    t = re.sub(r"\s*([,;:])\s*", r"\1 ", t)
-    return t.strip()
+    t = re.sub(r"\s*([,])\s*", r"\1 ", t)
+    t = re.sub(r"(,\s*){2,}", ", ", t)
+    return t.strip(" ,")
 
 def split_sentences(text):
     """One sentence per Piper call = clear prosody, no mumbling run-on."""
     out = []
     for sent in re.split(r"(?<=[।!?])\s+", text):
         sent = sent.strip()
-        while len(sent) > 170:  # split long sentence at comma
-            cut = sent.rfind(",", 0, 170)
-            if cut < 60: cut = 170
+        while len(sent) > 110:  # short chunks = clear words, no rush
+            cut = sent.rfind(",", 0, 110)
+            if cut < 40: cut = 110
             out.append(sent[:cut].strip() + "।")
             sent = sent[cut:].strip(" ,")
         if len(sent) > 3:
@@ -88,6 +136,8 @@ def piper_tts(text, out_wav, workdir):
                             "--speaker", str(VOICE_A["speaker"]),
                             "--length-scale", str(VOICE_A["length_scale"]),
                             "--sentence-silence", str(VOICE_A["sentence_silence"]),
+                            "--noise-scale", str(VOICE_A["noise_scale"]),
+                            "--noise-w-scale", str(VOICE_A["noise_w_scale"]),
                             "--output_file", cp],
                            input=sent.encode(), capture_output=True)
         if r.returncode == 0 and os.path.exists(cp) and os.path.getsize(cp) > 2000:
@@ -100,9 +150,16 @@ def piper_tts(text, out_wav, workdir):
     if len(chunks) == 1:
         import shutil; shutil.copy(chunks[0], raw)
     else:
+        # explicit 0.30s pause between sentences (concat copy of
+        # piper chunks alone gives uneven, rushed joins)
+        sil = out_wav + ".sil.wav"
+        run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi",
+             "-i", "anullsrc=r=22050:cl=mono", "-t", "0.30", sil])
         lst = out_wav + ".concat.txt"
         with open(lst, "w") as f:
-            for c in chunks:
+            for i, c in enumerate(chunks):
+                if i and os.path.exists(sil):
+                    f.write(f"file '{os.path.abspath(sil)}'\n")
                 f.write(f"file '{os.path.abspath(c)}'\n")
         r = run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0",
                  "-i", lst, "-c", "copy", raw])
@@ -110,9 +167,12 @@ def piper_tts(text, out_wav, workdir):
             print("[tts] concat FAILED")
             return False
     # clarity EQ: NO pitch drop / bass boost (muffled voice-er karon chilo).
-    af = ("aresample=48000,highpass=f=75,equalizer=f=250:width_type=o:width=1:g=-2,"
-          "equalizer=f=3500:width_type=o:width=1:g=3,treble=g=2,"
-          "acompressor=threshold=-18dB:ratio=3,loudnorm=I=-14:TP=-1.5")
+    af = ("aresample=48000,highpass=f=85,"
+          "equalizer=f=300:width_type=o:width=1:g=-3,"
+          "equalizer=f=2800:width_type=o:width=1:g=4,"
+          "equalizer=f=6000:width_type=o:width=1:g=2,"
+          "acompressor=threshold=-20dB:ratio=2.5:attack=5:release=180,"
+          "loudnorm=I=-14:TP=-1.5")
     r = run(["ffmpeg", "-y", "-v", "error", "-i", raw, "-af", af, out_wav])
     if r.returncode != 0:  # last resort: raw piper voice, no processing
         r = run(["ffmpeg", "-y", "-v", "error", "-i", raw, out_wav])

@@ -70,11 +70,11 @@ def news_card(item, datebar, size=(1080, 1080), label="BREAKING NEWS"):
             yy = y + 32
             space = d.textlength(" ", font=f2)
             for line in sl:
-                tw = sum(d.textlength(t, font=f2) for t in line) + space * (len(line) - 1)
+                tw = sum(render.textlength_mixed(d, t, f2) for t in line) + space * (len(line) - 1)
                 x = (W - tw) / 2
                 for tok in line:
-                    d.text((x, yy), tok, font=f2, fill=DARK)
-                    x += d.textlength(tok, font=f2) + space
+                    render.draw_mixed(d, (x, yy), tok, f2, DARK)
+                    x += render.textlength_mixed(d, tok, f2) + space
                 yy += 66
             y += card_h + 22
     # ticker bar (static strip, bottom)
@@ -82,7 +82,7 @@ def news_card(item, datebar, size=(1080, 1080), label="BREAKING NEWS"):
     d.rectangle([0, H - ticker_h, 300, H], fill=RED + (255,))
     d.text((22, H - ticker_h + 26), "LIVE UPDATES", font=render.F(render.EN_BOLD, 34), fill=WHITE)
     tick = "উড়ন্ত বাংলা নিউজ  |  সর্বশেষ খবর"
-    d.text((326, H - ticker_h + 24), tick, font=render.F(render.BN_BOLD, 40), fill=WHITE)
+    render.draw_mixed(d, (326, H - ticker_h + 24), tick, render.F(render.BN_BOLD, 40), WHITE)
     return img
 
 def card_caption(item, mode, now):

@@ -35,6 +35,54 @@ def F(name,size): return ImageFont.truetype(font_path(name),size)
 BN_BLACK="NotoSansBengali-Black.ttf"; BN_BOLD="NotoSansBengali-Bold.ttf"
 EN_BOLD="DejaVuSans-Bold.ttf"
 
+# --- Mixed-script text (tofu fix, Bagbul screenshot 2026-12-16) ---
+# NotoSansBengali has NO Latin glyphs: a headline like
+# "Kulti Mine Blast: খনি থেকে..." drawn in the Bengali font renders
+# the English words as boxes (tofu). Never strip the English and
+# never draw it in the Bengali font: segment each string by script
+# and draw Latin/digits in DejaVu, Bengali in Noto, same line.
+# PIL libraqm shaping stays on for Bengali conjuncts within a run.
+_en_font_cache={}
+def _en_font(bn_font):
+    size=max(10,int(round(bn_font.size*0.92)))  # DejaVu x-height is larger
+    if size not in _en_font_cache:
+        _en_font_cache[size]=F(EN_BOLD,size)
+    return _en_font_cache[size]
+
+def _is_bn(ch):
+    return "\u0980" <= ch <= "\u09ff" or ch in "\u200c\u200d"
+
+def _segments(text):
+    """[(is_bengali, run), ...]; spaces/punct join the previous run
+    so a colon after an English word is drawn in the Latin font."""
+    segs=[]
+    for ch in text:
+        if ch.isalpha() or ch.isdigit():
+            bn=_is_bn(ch)
+        elif segs:
+            bn=segs[-1][0]
+        else:
+            bn=False
+        if segs and segs[-1][0]==bn:
+            segs[-1]=(bn,segs[-1][1]+ch)
+        else:
+            segs.append((bn,ch))
+    return segs
+
+def textlength_mixed(d,text,f):
+    return sum(d.textlength(run,font=f if bn else _en_font(f))
+               for bn,run in _segments(text))
+
+def draw_mixed(d,xy,text,f,fill=WHITE):
+    x,y=xy
+    for bn,run in _segments(text):
+        font=f if bn else _en_font(f)
+        # align Latin baseline with Bengali (DejaVu sits slightly high)
+        dy=0 if bn else int(f.size*0.06)
+        d.text((x,y+dy),run,font=font,fill=fill)
+        x+=d.textlength(run,font=font)
+    return x
+
 _logo=None
 def logo_circle(size):
     global _logo
@@ -59,7 +107,7 @@ def paste_corner_logo(img):
 def wrap(d,tokens,f,maxw):
     lines=[];cur=[];curw=0;space=d.textlength(" ",font=f)
     for tok in tokens:
-        w=d.textlength(tok,font=f); add=w if not cur else space+w
+        w=textlength_mixed(d,tok,f); add=w if not cur else space+w
         if cur and curw+add>maxw: lines.append(cur);cur=[tok];curw=w
         else: cur.append(tok);curw+=add
     if cur: lines.append(cur)
@@ -68,13 +116,13 @@ def wrap(d,tokens,f,maxw):
 def draw_lines(d,W,lines,f,y,lh,fill=WHITE,highlight=()):
     space=d.textlength(" ",font=f)
     for line in lines:
-        total=sum(d.textlength(t,font=f) for t in line)+space*(len(line)-1)
+        total=sum(textlength_mixed(d,t,f) for t in line)+space*(len(line)-1)
         x=(W-total)/2
         for tok in line:
             col=ORANGE if tok.strip("।,") in highlight else fill
-            d.text((x+3,y+3),tok,font=f,fill=(0,0,0,160))
-            d.text((x,y),tok,font=f,fill=col)
-            x+=d.textlength(tok,font=f)+space
+            draw_mixed(d,(x+3,y+3),tok,f,(0,0,0,160))
+            draw_mixed(d,(x,y),tok,f,col)
+            x+=textlength_mixed(d,tok,f)+space
         y+=lh
     return y
 
@@ -231,8 +279,8 @@ def _left_lines(d,lines,f,x,y,lh,fill):
     for line in lines:
         cx=x
         for tok in line:
-            d.text((cx,y),tok,font=f,fill=fill)
-            cx+=d.textlength(tok,font=f)+space
+            draw_mixed(d,(cx,y),tok,f,fill)
+            cx+=textlength_mixed(d,tok,f)+space
         y+=lh
     return y
 
@@ -293,14 +341,13 @@ def ticker_strip(headlines):
     text="  উড়ন্ত বাংলা নিউজ  |  সারা বিশ্বের সর্বশেষ খবর  |  "+"  |  ".join(headlines)+"  |  URONTO BANGLA NEWS  |  World News 24/7  |"
     f=F(BN_BOLD,46); fe=F(EN_BOLD,42)
     tmp=Image.new("RGB",(10,10)); td=ImageDraw.Draw(tmp)
-    seg_font=lambda seg: fe if all(ord(c)<128 for c in seg) else f
     segs=text.split("  |  ")
-    widths=[td.textlength(seg,font=seg_font(seg)) for seg in segs]
+    widths=[textlength_mixed(td,seg,f) for seg in segs]
     sep=td.textlength("  |  ",font=fe)
     tw=int(sum(widths)+sep*(len(segs)-1))+80
     strip=Image.new("RGBA",(tw,96),(8,10,18,255)); sd=ImageDraw.Draw(strip); x=40
     for i,seg in enumerate(segs):
-        sd.text((x,22),seg,font=seg_font(seg),fill=WHITE); x+=widths[i]
+        draw_mixed(sd,(x,22),seg,f,WHITE); x+=widths[i]
         if i<len(segs)-1: sd.text((x,24),"  |  ",font=fe,fill=ORANGE); x+=sep
     out=Image.new("RGBA",(tw*2,96),(8,10,18,255)); out.paste(strip,(0,0)); out.paste(strip,(tw,0))
     return out,tw
@@ -344,10 +391,10 @@ def headline_top_overlay(W,H,item,datebar,idx,total):
     d.rectangle([int(36*u),int(30*u),int(360*u),int(30*u)+int(58*u)],fill=RED+(255,))
     d.text((int(56*u),int(40*u)),"BREAKING",font=F(EN_BOLD,int(38*u)),fill=WHITE)
     f=F(BN_BLACK,int(64*u))
-    lines=wrap(d,__import__("re").sub(r"[A-Za-z][A-Za-z0-9]*","",item["title"]).strip(" :").split(),f,W-int(90*u))[:4]
+    lines=wrap(d,item["title"].split(),f,W-int(90*u))[:4]
     y=int(112*u)
     for line in lines:
-        d.text((int(42*u),y)," ".join(line),font=f,fill=WHITE)
+        draw_mixed(d,(int(42*u),y)," ".join(line),f,WHITE)
         y+=int(82*u)
     paste_corner_logo(img)
     # bottom summary strip
@@ -359,6 +406,6 @@ def headline_top_overlay(W,H,item,datebar,idx,total):
         lines=wrap(d,summ.split(),f2,W-int(90*u))[:3]
         y=H-96-sh+int(24*u)
         for line in lines:
-            d.text((int(42*u),y)," ".join(line),font=f2,fill=LIGHT)
+            draw_mixed(d,(int(42*u),y)," ".join(line),f2,LIGHT)
             y+=int(54*u)
     return img
