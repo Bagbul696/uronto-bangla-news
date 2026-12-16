@@ -1,7 +1,7 @@
 name: Uronto Bangla Sunday Special
 on:
   schedule:
-    - cron: "30 3 * * 0"
+    - cron: "30 3 * * 0"   # Sunday 09:00 IST (UTC+5:30)
   workflow_dispatch:
     inputs:
       story:
@@ -23,9 +23,21 @@ jobs:
           sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-dejavu-core
       - name: Install Python deps
         run: pip install -q -r requirements.txt
-      - name: Build Sunday Special
-        run: python3 src/sunday.py --out out
-      - name: Post
+      - name: Build Sunday Special story video (fail hole ekbar retry)
+        id: build1
+        continue-on-error: true
+        run: |
+          if [ -n "${{ inputs.story }}" ]; then
+            python3 src/sunday.py --out out --story "${{ inputs.story }}"
+          else
+            python3 src/sunday.py --out out
+          fi
+      - name: Build retry (backup)
+        if: steps.build1.outcome == 'failure'
+        run: |
+          sleep 60
+          python3 src/sunday.py --out out
+      - name: Post YouTube/Facebook/Telegram (skips cleanly without secrets)
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
@@ -34,7 +46,7 @@ jobs:
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
         run: python3 src/post.py out
-      - name: Upload artifact
+      - name: Upload video artifact
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -45,10 +57,21 @@ jobs:
             out/card-*.png
             out/result.json
           retention-days: 30
-      - name: Commit rotation
+      - name: Commit story rotation + website article
         run: |
           git config user.name "uronto-bot"
           git config user.email "bot@urontobangla.local"
-          git add state/sunday_used.json data/news.json || true
-          git diff --cached --quiet || git commit -m "sunday special"
+          git add state/sunday_used.json state/retry_queue.json state/yt_quota.json state/alerts.jsonl state/performance.jsonl data/news.json || true
+          git diff --cached --quiet || git commit -m "sunday special: $(date -u +%FT%TZ)"
+          git push || true
+      - name: Alert on failure (backup)
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+        run: |
+          python3 -c "import sys; sys.path.insert(0,'src'); import backup; backup.alert('sunday-failed','Sunday Special workflow fail koreche. GitHub Actions log dekho.')"
+          git config user.name "uronto-bot"; git config user.email "bot@urontobangla.local"
+          git add state/alerts.jsonl || true
+          git diff --cached --quiet || git commit -m "alert: sunday failed"
           git push || true
