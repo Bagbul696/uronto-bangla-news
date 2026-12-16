@@ -80,12 +80,53 @@ def facebook(meta, video_path):
     return f"ok:{vid}"
 
 
+YT_QUOTA_PATH = os.path.join(os.path.dirname(__file__), "..", "state",
+                             "yt_quota.json")
+# YouTube Data API free quota: 10,000 units/day (Pacific), upload = 1,600
+# => max 6 uploads/day. 4 bulletin priority; Shorts max 2/day on YouTube
+# (Facebook/Telegram e sob Short jabe, quota nai).
+YT_MAX_UPLOADS_DAY = 6
+YT_MAX_SHORTS_DAY = 2
+
+def _yt_quota_state():
+    try:
+        from zoneinfo import ZoneInfo
+        today = datetime.now(ZoneInfo("America/Los_Angeles")).date().isoformat()
+    except Exception:
+        today = (datetime.now(timezone.utc) - timedelta(hours=8)).date().isoformat()
+    try:
+        st = json.load(open(YT_QUOTA_PATH))
+    except Exception:
+        st = {}
+    if st.get("date_pt") != today:
+        st = {"date_pt": today, "uploads": 0, "shorts": 0}
+    return st
+
+def _yt_quota_record(mode):
+    st = _yt_quota_state()
+    st["uploads"] = st.get("uploads", 0) + 1
+    if mode == "shorts":
+        st["shorts"] = st.get("shorts", 0) + 1
+    os.makedirs(os.path.dirname(YT_QUOTA_PATH), exist_ok=True)
+    json.dump(st, open(YT_QUOTA_PATH, "w"), indent=1)
+    print(f"[post] YouTube quota {st['date_pt']}: "
+          f"{st['uploads']}/{YT_MAX_UPLOADS_DAY} uploads, "
+          f"{st['shorts']}/{YT_MAX_SHORTS_DAY} shorts")
+
 def youtube(meta, video_path):
     cid, sec, ref = (os.environ.get(k) for k in
                      ("YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET",
                       "YOUTUBE_REFRESH_TOKEN"))
     if not (cid and sec and ref):
         print("[post] YouTube skipped: OAuth secrets not set"); return "skipped"
+    mode = meta.get("mode", "")
+    st = _yt_quota_state()
+    if st.get("uploads", 0) >= YT_MAX_UPLOADS_DAY or (
+            mode == "shorts" and st.get("shorts", 0) >= YT_MAX_SHORTS_DAY):
+        print(f"[post] YouTube skipped: daily quota guard "
+              f"({st.get('uploads',0)} uploads, {st.get('shorts',0)} shorts "
+              f"aj {st['date_pt']} PT) — Facebook/Telegram cholbe")
+        return "skipped:quota"
     import urllib.request, urllib.parse
     data = urllib.parse.urlencode({
         "client_id": cid, "client_secret": sec, "refresh_token": ref,
@@ -115,6 +156,8 @@ def youtube(meta, video_path):
     resp = json.loads(urllib.request.urlopen(req2, timeout=900).read())
     vid = resp.get("id")
     print(f"[post] YouTube uploaded https://youtu.be/{vid}")
+    if vid:
+        _yt_quota_record(mode)
     thumb = meta.get("thumbnail")
     if vid and thumb and os.path.exists(os.path.join(os.path.dirname(video_path), thumb)):
         try:
@@ -268,14 +311,14 @@ def retry_due():
         try:
             if e["platform"] == "telegram_long":
                 res = telegram_long(meta)
-                if res == "skipped":
+                if str(res).startswith("skipped"):
                     print("[retry] telegram_long secret nai, pending thaklo")
                     continue
                 backup.mark_attempt(e, True); changed = True
                 print("[retry] telegram_long OK"); continue
             fn = PLATFORMS.get(e["platform"]) or CARD_PLATFORMS[e["platform"]]
             res = fn(meta, vp)
-            if res == "skipped":
+            if str(res).startswith("skipped"):
                 print(f"[retry] {e['platform']} secret nai, pending thaklo")
                 continue
             backup.mark_attempt(e, True)
