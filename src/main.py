@@ -91,7 +91,7 @@ def build(mode, max_items, outdir, state_path, dry_items=None, light=False):
     now = datetime.now(IST)
     datebar = now.strftime("%d %B %Y  |  %I:%M %p IST")
     vertical = mode == "shorts"
-    W, H = (1080, 1920) if vertical else (1920, 1080)
+    W, H = (1080, 1920) if vertical else ((1280, 720) if light else (1920, 1080))  # live segment 720p: build fast, stream 720p
     parts = script_for(items, mode)
     # scenes: intro + one per item
     scenes = [render.intro_scene(W, H, datebar)]

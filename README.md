@@ -28,3 +28,18 @@ Without secrets the pipeline still builds and uploads the video as an artifact.
 ## Backup plan
 Fallback chain, retry queue, kill switch, weekly backup, failure table:
 **[BACKUP.md](BACKUP.md)** — ki hole ki hobe, owner ki korbe.
+
+## YouTube Live (automatic, fresh news)
+- `src/live.py` + `.github/workflows/live.yml`: GitHub Actions starts a
+  session every 6 hours (05:30/11:30/17:30/23:30 IST, +20 min backup
+  queues behind), each streams fresh-news bulletin segments for 5h45m
+  to YouTube via RTMP. Builder thread fetches newest verified stories
+  while the current segment plays — no looped bulletin; standby
+  headlines slate only fills build gaps.
+- One owner step: YouTube Studio -> Create -> Go Live -> Stream ->
+  persistent stream key -> GitHub secret `YOUTUBE_STREAM_KEY`
+  (never in chat/code). Channel live must be enabled (phone
+  verification; first enable can take up to 24h).
+- Oracle Always-Free VM upgrade: `deploy/live-oracle.sh` (systemd,
+  11h sessions, auto-restart) — same `src/live.py`.
+- Admin panel Control tab can switch live off (`src/control.py`).
