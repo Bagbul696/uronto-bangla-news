@@ -1,4 +1,9 @@
-"""PIL scene rendering: navy/orange, paper-plane logo, ticker, thumbnail."""
+"""PIL scene rendering: premium TV newsroom format (Bagbul approved
+2026-12-16: "Abar theke ai gulo use korte dow system ke") — the three
+premium studio backgrounds in assets/studio-{1,2,3}.b64 rotate scene
+by scene, story photo on the studio screen, lower-third headline bar,
+scrolling ticker (ffmpeg, bottom 96px), small logo in one corner only.
+Drawn studio remains as fallback if an asset is missing."""
 import base64, io, math, os, random
 from PIL import Image, ImageDraw, ImageFont
 
@@ -39,6 +44,17 @@ def logo_circle(size):
     im=_logo.resize((size,size))
     mask=Image.new("L",(size,size),0); ImageDraw.Draw(mask).ellipse([0,0,size,size],fill=255)
     out=Image.new("RGBA",(size,size),(0,0,0,0)); out.paste(im,(0,0),mask); return out
+
+def paste_corner_logo(img):
+    """Small channel logo in the top-right corner only (TV-style bug).
+
+    Bagbul's rule (2026-12-16): logo thakbe ak konai — never big in
+    front/center of the video. One logo per frame, ~9% of the short
+    side, clear of the headline area."""
+    W,H=img.size
+    size=max(56,int(min(W,H)*0.09)); margin=max(16,int(min(W,H)*0.022))
+    lg=logo_circle(size); img.paste(lg,(W-size-margin,margin),lg)
+    return img
 
 def wrap(d,tokens,f,maxw):
     lines=[];cur=[];curw=0;space=d.textlength(" ",font=f)
@@ -83,16 +99,96 @@ def fetch_photo(url):
     _photo_cache[url]=out
     return out
 
+def screen_box(W,H):
+    """Studio big-screen area the story photo sits in."""
+    if W>=H: return (int(W*0.13),int(H*0.17),int(W*0.87),int(H*0.69))
+    return (int(W*0.055),int(H*0.105),int(W*0.945),int(H*0.70))
+
+_studio_cache={}
+_studio_seq=[0]
+def _premium_studio(W,H):
+    """Approved premium studio background, rotating 1->2->3 per scene
+    so every bulletin uses all three. Cover-crop to any aspect
+    (16:9 bulletin, 9:16 shorts, cards, thumbnail). None if missing."""
+    idx=_studio_seq[0]%3+1; _studio_seq[0]+=1
+    if idx not in _studio_cache:
+        p=os.path.join(os.path.dirname(__file__),"..","assets",f"studio-{idx}.b64")
+        try:
+            _studio_cache[idx]=Image.open(io.BytesIO(
+                base64.b64decode(open(p).read()))).convert("RGB")
+        except Exception as e:
+            print(f"[render] premium studio {idx} load failed, drawn fallback:",e)
+            _studio_cache[idx]=None
+    bg=_studio_cache[idx]
+    if bg is None: return None
+    scale=max(W/bg.width,H/bg.height)
+    im=bg.resize((int(bg.width*scale)+1,int(bg.height*scale)+1))
+    x=(im.width-W)//2; y=(im.height-H)//2
+    return im.crop((x,y,x+W,y+H))
+
+def studio_base(W,H):
+    img=_premium_studio(W,H)
+    if img is not None: return img
+    return _drawn_studio_base(W,H)
+
+def _drawn_studio_base(W,H):
+    """Fallback newsroom set: panelled wall, glowing pillars, big
+    screen with globe graphic, reflective floor, anchor desk."""
+    img=Image.new("RGB",(W,H),NAVY); d=ImageDraw.Draw(img,"RGBA"); u=min(W,H)/1080
+    for y in range(H):
+        t=y/H; d.line([(0,y),(W,y)],fill=tuple(int((4,12,38)[i]+((14,48,110)[i]-(4,12,38)[i])*t) for i in range(3)))
+    # wall panels
+    for i in range(1,8):
+        x=int(W*i/8); d.line([(x,0),(x,int(H*0.8))],fill=(120,170,255,36),width=max(2,int(3*u)))
+    for i in range(1,5):
+        y=int(H*i/6); d.line([(0,y),(W,y)],fill=(120,170,255,24),width=max(2,int(2*u)))
+    # glowing side pillars
+    for px,col in ((int(W*0.035),ORANGE),(int(W*0.965),ORANGE)):
+        for k in range(5,0,-1):
+            d.rectangle([px-k*int(7*u),int(H*0.06),px+k*int(7*u),int(H*0.8)],fill=col+(14,))
+        d.rectangle([px-int(5*u),int(H*0.06),px+int(5*u),int(H*0.8)],fill=col+(230,))
+    # big screen
+    x0,y0,x1,y1=screen_box(W,H)
+    d.rounded_rectangle([x0-int(14*u),y0-int(14*u),x1+int(14*u),y1+int(14*u)],radius=int(26*u),fill=(2,8,26,255),outline=(90,150,255,255),width=max(3,int(5*u)))
+    for y in range(y0,y1):
+        t=(y-y0)/max(1,y1-y0)
+        d.line([(x0,y),(x1,y)],fill=tuple(int((8,30,84)[i]+((20,74,150)[i]-(8,30,84)[i])*t) for i in range(3)))
+    # globe on screen
+    cx,cy=(x0+x1)//2,(y0+y1)//2; r=int(min(x1-x0,y1-y0)*0.36)
+    d.ellipse([cx-r,cy-r,cx+r,cy+r],outline=(140,195,255,170),width=max(3,int(4*u)))
+    for k in range(-3,4):
+        rx=r*abs(math.cos(k*math.pi/7))+2
+        d.ellipse([cx-rx,cy-r,cx+rx,cy+r],outline=(140,195,255,90),width=max(2,int(2*u)))
+        yy=cy+k*r/3.4; half=math.sqrt(max(r*r-(yy-cy)**2,0))
+        d.line([(cx-half,yy),(cx+half,yy)],fill=(140,195,255,90),width=max(2,int(2*u)))
+    d.arc([cx-r-int(60*u),cy-r+int(24*u),cx+r+int(60*u),cy+r+int(84*u)],start=15,end=165,fill=ORANGE+(255,),width=max(6,int(11*u)))
+    # floor + desk
+    fy=int(H*0.8)
+    d.polygon([(0,fy),(W,fy),(W,H),(0,H)],fill=(3,10,30,255))
+    d.line([(0,fy),(W,fy)],fill=ORANGE+(200,),width=max(3,int(4*u)))
+    for i in range(9):
+        x=int(W*i/8); d.line([(x,fy),(int(W/2+(x-W/2)*1.7),H)],fill=(120,170,255,40),width=max(2,int(2*u)))
+    dw=int(W*0.34); dy0=int(H*0.755); dy1=int(H*0.865)
+    if W>=H: d.polygon([(W//2-dw,dy1),(W//2-dw+int(70*u),dy0),(W//2+dw-int(70*u),dy0),(W//2+dw,dy1)],fill=(6,20,54,255),outline=(90,150,255,220))
+    if W>=H: d.rectangle([W//2-dw,dy1-int(16*u),W//2+dw,dy1],fill=ORANGE+(255,))
+    return img
+
 def photo_base(W,H,item,darken=0.55):
-    """Story photo as full-bleed background under navy overlay, else base()."""
+    """Story photo on the studio big screen; studio set around it.
+    No photo -> studio screen keeps its globe graphic."""
+    img=studio_base(W,H)
     ph=fetch_photo((item or {}).get("image",""))
     if ph is None:
-        return base(W,H)
-    scale=max(W/ph.width,H/ph.height)
+        return img
+    x0,y0,x1,y1=screen_box(W,H); sw,sh=x1-x0,y1-y0
+    scale=max(sw/ph.width,sh/ph.height)
     ph=ph.resize((int(ph.width*scale)+1,int(ph.height*scale)+1))
-    x=(ph.width-W)//2; y=(ph.height-H)//2
-    img=ph.crop((x,y,x+W,y+H))
-    img=Image.blend(img,Image.new("RGB",(W,H),NAVY),darken)
+    x=(ph.width-sw)//2; y=(ph.height-sh)//2
+    ph=ph.crop((x,y,x+sw,y+sh))
+    ph=Image.blend(ph,Image.new("RGB",(sw,sh),NAVY),min(darken,0.22))
+    img.paste(ph,(x0,y0))
+    d=ImageDraw.Draw(img,"RGBA"); u=min(W,H)/1080
+    d.rounded_rectangle([x0-int(14*u),y0-int(14*u),x1+int(14*u),y1+int(14*u)],radius=int(26*u),outline=(90,150,255,255),width=max(3,int(5*u)))
     return img
 
 def base(W,H):
@@ -117,54 +213,80 @@ def base(W,H):
     return img
 
 def header(img,datebar,breaking="BREAKING NEWS"):
-    W,H=img.size; d=ImageDraw.Draw(img,"RGBA"); s=W/1080
-    hh=int(215*s)
-    d.rectangle([0,0,W,hh],fill=(4,14,40,235)); d.rectangle([0,hh,W,hh+8],fill=ORANGE+(255,))
-    lg=logo_circle(int(165*s)); img.paste(lg,(int(42*s),int(25*s)),lg)
-    d.text((int(232*s),int(38*s)),"URONTO BANGLA NEWS",font=F(EN_BOLD,int(57*s)),fill=WHITE)
-    d.text((int(235*s),int(112*s)),"WORLD NEWS 24/7",font=F(EN_BOLD,int(40*s)),fill=ORANGE)
-    d.rectangle([0,hh+8,W,hh+int(67*s)],fill=(10,30,72,255))
-    f=F(EN_BOLD,int(36*s)); tw=d.textlength(datebar,font=f)
-    d.text(((W-tw)/2,hh+int(18*s)),datebar,font=f,fill=LIGHT)
-    by=hh+int(103*s)
-    d.rounded_rectangle([int(48*s),by,int(620*s),by+int(90*s)],radius=16,fill=RED+(255,))
-    d.rectangle([int(48*s),by,int(66*s),by+int(90*s)],fill=ORANGE+(255,))
-    d.text((int(92*s),by+int(19*s)),breaking,font=F(EN_BOLD,int(46*s)),fill=WHITE)
-    return d
+    """Slim newsroom top bar: channel name left, date centre-left,
+    small logo in the top-right corner only. Kicker label goes to
+    the lower third, not a big badge over the picture."""
+    W,H=img.size; u=min(W,H)/1080; d=ImageDraw.Draw(img,"RGBA")
+    hh=int(104*u)
+    d.rectangle([0,0,W,hh],fill=(3,10,32,242))
+    d.rectangle([0,hh,W,hh+max(4,int(6*u))],fill=RED+(255,))
+    d.rectangle([0,0,int(14*u),hh],fill=ORANGE+(255,))
+    d.text((int(36*u),int(16*u)),"URONTO BANGLA NEWS",font=F(EN_BOLD,int(44*u)),fill=WHITE)
+    d.text((int(38*u),int(66*u)),datebar,font=F(EN_BOLD,int(27*u)),fill=LIGHT)
+    paste_corner_logo(img)
+    return ImageDraw.Draw(img,"RGBA")
+
+def _left_lines(d,lines,f,x,y,lh,fill):
+    space=d.textlength(" ",font=f)
+    for line in lines:
+        cx=x
+        for tok in line:
+            d.text((cx,y),tok,font=f,fill=fill)
+            cx+=d.textlength(tok,font=f)+space
+        y+=lh
+    return y
+
+def lower_third(img,kicker,headline,summary=""):
+    """TV lower third above the ticker (bottom 96px reserved):
+    red kicker tab, white headline bar (dark Bangla text, left
+    aligned), navy summary strip. Angled right edge like a
+    newsroom graphic; never covers the corner logo."""
+    W,H=img.size; u=min(W,H)/1080; d=ImageDraw.Draw(img,"RGBA")
+    margin=int(44*u); bar_w=W-2*margin
+    f=F(BN_BLACK,int(54*u)); lines=wrap(d,headline.split(),f,int(bar_w*0.93))[:3]
+    lh=int(74*u); head_h=len(lines)*lh+int(36*u)
+    sum_lines=[]
+    if summary:
+        f2=F(BN_BOLD,int(36*u)); sum_lines=wrap(d,summary.split(),f2,int(bar_w*0.93))[:2]
+    sum_h=len(sum_lines)*int(50*u)+int(28*u) if sum_lines else 0
+    kick_h=int(52*u); total=kick_h+head_h+sum_h
+    y=H-108-total  # ticker strip occupies bottom 96px in ffmpeg
+    # kicker tab
+    fk=F(EN_BOLD,int(34*u)); kw=int(d.textlength(kicker,font=fk))+int(72*u)
+    d.polygon([(margin,y),(margin+kw,y),(margin+kw-int(26*u),y+kick_h),(margin,y+kick_h)],fill=RED+(255,))
+    d.rectangle([margin,y,margin+int(12*u),y+kick_h],fill=ORANGE+(255,))
+    d.text((margin+int(30*u),y+int(7*u)),kicker,font=fk,fill=WHITE)
+    # headline bar
+    hy=y+kick_h
+    d.polygon([(margin,hy),(margin+bar_w,hy),(margin+bar_w-int(34*u),hy+head_h),(margin,hy+head_h)],fill=(248,250,255,250))
+    d.rectangle([margin,hy,margin+int(14*u),hy+head_h],fill=ORANGE+(255,))
+    _left_lines(d,lines,f,margin+int(38*u),hy+int(16*u),lh,DARK)
+    # summary strip
+    if sum_lines:
+        sy=hy+head_h
+        d.polygon([(margin,sy),(margin+bar_w-int(34*u),sy),(margin+bar_w-int(60*u),sy+sum_h),(margin,sy+sum_h)],fill=(6,24,66,248))
+        _left_lines(d,sum_lines,f2,margin+int(38*u),sy+int(12*u),int(50*u),WHITE)
+    return img
 
 def intro_scene(W,H,datebar):
-    img=base(W,H); d=ImageDraw.Draw(img,"RGBA"); s=min(W,H)/1080
-    ls=int(560*s); lg=logo_circle(ls); img.paste(lg,((W-ls)//2,int(H*0.18)),lg)
-    draw_lines(d,W,[["URONTO","BANGLA","NEWS"]],F(EN_BOLD,int(66*s)),int(H*0.18)+ls+40,int(100*s))
-    draw_lines(d,W,[["World","News","24/7"]],F(EN_BOLD,int(54*s)),int(H*0.18)+ls+170,int(72*s),ORANGE)
-    draw_lines(d,W,[[datebar]],F(EN_BOLD,int(36*s)),int(H*0.18)+ls+270,int(52*s),LIGHT)
+    """Studio intro: channel name on the big screen, lower-third
+    date bar, small logo in one corner only — no big center logo."""
+    img=studio_base(W,H); u=min(W,H)/1080
+    header(img,datebar)
+    x0,y0,x1,y1=screen_box(W,H); d=ImageDraw.Draw(img,"RGBA")
+    cy=(y0+y1)//2-int(90*u)
+    draw_lines(d,W,[["URONTO","BANGLA","NEWS"]],F(EN_BOLD,int(72*u)),cy,int(96*u))
+    draw_lines(d,W,[["World","News","24/7"]],F(EN_BOLD,int(50*u)),cy+int(118*u),int(68*u),ORANGE)
+    lower_third(img,"LIVE","উড়ন্ত বাংলা নিউজ","সারা বিশ্বের সর্বশেষ খবর")
     return img
 
 def story_scene(W,H,item,datebar,idx,total):
-    img=photo_base(W,H,item); d=header(img,datebar,f"NEWS {idx}/{total}" if total>1 else "BREAKING NEWS")
-    s=W/1080
-    headline=item["title"]; summary=item.get("summary","")[:320]
-    f=F(BN_BLACK,int(64*s)); lines=wrap(d,headline.split(),f,int(W*0.88))
-    y=int(H*0.42)
-    box_h=len(lines)*int(94*s)+int(70*s)
-    d.rounded_rectangle([int(44*s),y,W-int(44*s),y+box_h],radius=30,fill=(3,12,36,232))
-    d.rounded_rectangle([int(44*s),y,W-int(44*s),y+12],radius=6,fill=ORANGE+(255,))
-    y=draw_lines(d,W,lines,f,y+int(35*s),int(94*s))+int(24*s)
-    if summary:
-        f2=F(BN_BOLD,int(42*s)); sl=wrap(d,summary.split(),f2,int(W*0.82))
-        card_h=len(sl)*int(64*s)+int(70*s)
-        if y+card_h < H-140:
-            d.rounded_rectangle([int(54*s),y,W-int(54*s),y+card_h],radius=26,fill=WHITE+(255,))
-            d.rounded_rectangle([int(54*s),y,int(74*s),y+card_h],radius=10,fill=ORANGE+(255,))
-            # dark text, no shadow: reuse draw with fill and cancel shadow by redraw
-            yy=y+int(35*s); space=d.textlength(" ",font=f2)
-            for line in sl:
-                total_w=sum(d.textlength(t,font=f2) for t in line)+space*(len(line)-1)
-                x=(W-total_w)/2
-                for tok in line:
-                    d.text((x,yy),tok,font=f2,fill=DARK); x+=d.textlength(tok,font=f2)+space
-                yy+=int(64*s)
-            y+=card_h+int(20*s)
+    """Newsroom story frame: photo on studio screen, slim top bar,
+    corner logo, lower-third headline + summary above ticker."""
+    img=photo_base(W,H,item)
+    header(img,datebar)
+    kicker=f"NEWS {idx}/{total}" if total>1 else "BREAKING NEWS"
+    lower_third(img,kicker,item["title"],(item.get("summary","") or "")[:260])
     return img
 
 def ticker_strip(headlines):
@@ -184,8 +306,8 @@ def ticker_strip(headlines):
     return out,tw
 
 def thumbnail(item,datebar,mode):
-    W,H=1280,720; img=photo_base(W,H,item,darken=0.45); d=ImageDraw.Draw(img,"RGBA")
-    lg=logo_circle(300); img.paste(lg,(60,60),lg)
+    W,H=1280,720; img=photo_base(W,H,item,darken=0.45)
+    paste_corner_logo(img); d=ImageDraw.Draw(img,"RGBA")
     d.rectangle([0,600,W,720],fill=RED+(255,))
     d.text((60,632),"URONTO BANGLA NEWS",font=F(EN_BOLD,56),fill=WHITE)
     label="WORLD NEWS" if mode=="world" else ("DESHER NEWS" if mode=="desher" else "BREAKING NEWS")
@@ -197,19 +319,14 @@ def thumbnail(item,datebar,mode):
     return img
 
 def story_overlay(W,H,item,datebar,idx,total):
-    """Transparent overlay to place over stock B-roll."""
+    """Transparent newsroom overlay over stock B-roll: slim top bar,
+    corner logo, lower-third headline above the ticker."""
     img=Image.new("RGBA",(W,H),(0,0,0,0))
-    # dark gradient bottom for readability
     d=ImageDraw.Draw(img,"RGBA")
-    for y in range(int(H*0.45),H):
-        a=int(210*(y-H*0.45)/(H*0.55))
+    for y in range(int(H*0.55),H):
+        a=int(150*(y-H*0.55)/(H*0.45))
         d.line([(0,y),(W,y)],fill=(3,10,30,a))
-    header(img,datebar,f"NEWS {idx}/{total}" if total>1 else "BREAKING NEWS")
-    d=ImageDraw.Draw(img,"RGBA"); s=W/1080
-    f=F(BN_BLACK,int(60*s)); lines=wrap(d,item["title"].split(),f,int(W*0.88))
-    y=int(H*0.60)
-    box_h=len(lines)*int(88*s)+int(60*s)
-    d.rounded_rectangle([int(44*s),y,W-int(44*s),y+box_h],radius=28,fill=(3,12,36,215))
-    d.rounded_rectangle([int(44*s),y,W-int(44*s),y+12],radius=6,fill=ORANGE+(255,))
-    y=draw_lines(d,W,lines,f,y+int(30*s),int(88*s))+int(16*s)
+    header(img,datebar)
+    kicker=f"NEWS {idx}/{total}" if total>1 else "BREAKING NEWS"
+    lower_third(img,kicker,item["title"],(item.get("summary","") or "")[:260])
     return img

@@ -123,22 +123,16 @@ def script_parts(story, sample=False):
 
 
 def sunday_header(img, datebar):
-    """Compact top bar (render.header badge overlaps story content)."""
-    d = ImageDraw.Draw(img, "RGBA")
-    d.rectangle([0, 0, W, 168], fill=(4, 14, 40, 238))
-    d.rectangle([0, 168, W, 176], fill=render.ORANGE + (255,))
-    lg = render.logo_circle(132); img.paste(lg, (36, 18), lg)
-    d = ImageDraw.Draw(img, "RGBA")
-    d.text((192, 30), "URONTO BANGLA NEWS", font=render.F(render.EN_BOLD, 58),
-           fill=render.WHITE)
-    d.text((196, 102), datebar, font=render.F(render.EN_BOLD, 36),
-           fill=render.LIGHT)
+    """Newsroom top bar via render.header: slim bar, corner logo."""
+    d = render.header(img, datebar)
     label = "SUNDAY SPECIAL"
-    f = render.F(render.EN_BOLD, 44)
+    f = render.F(render.EN_BOLD, 34)
     tw = d.textlength(label, font=f)
-    d.rounded_rectangle([W - tw - 110, 44, W - 44, 128], radius=18,
+    # tab sits left of the corner logo, inside the top bar
+    x1 = W - 190
+    d.rounded_rectangle([x1 - tw - 56, 24, x1, 82], radius=14,
                         fill=render.RED + (255,))
-    d.text((W - tw - 77, 62), label, font=f, fill=render.WHITE)
+    d.text((x1 - tw - 28, 35), label, font=f, fill=render.WHITE)
     return d
 
 
@@ -146,61 +140,25 @@ def chapter_scene(story, ch, idx, total, datebar, image_url):
     item = {"title": ch["heading"], "summary": ch["text"][:300],
             "image": image_url}
     img = render.photo_base(W, H, item, darken=0.58)
-    d = sunday_header(img, datebar)
-    d = ImageDraw.Draw(img, "RGBA")
-    s = W / 1080
-    # category + chapter kicker
-    kick = f"রবিবারের বিশেষ গল্প · {story['category']} · অধ্যায় {idx}/{total}"
-    f0 = render.F(render.BN_BOLD, int(40 * s))
-    tw = d.textlength(kick, font=f0)
-    d.rounded_rectangle([(W - tw) / 2 - 30, int(H * 0.30),
-                         (W + tw) / 2 + 30, int(H * 0.30) + int(72 * s)],
-                        radius=20, fill=render.ORANGE + (255,))
-    d.text(((W - tw) / 2, int(H * 0.30) + int(12 * s)), kick, font=f0,
-           fill=render.WHITE)
-    f = render.F(render.BN_BLACK, int(76 * s))
-    lines = render.wrap(d, ch["heading"].split(), f, int(W * 0.86))
-    y = int(H * 0.42)
-    box_h = len(lines) * int(108 * s) + int(80 * s)
-    d.rounded_rectangle([int(60 * s), y, W - int(60 * s), y + box_h],
-                        radius=32, fill=(3, 12, 36, 232))
-    d.rounded_rectangle([int(60 * s), y, W - int(60 * s), y + 12],
-                        radius=6, fill=render.ORANGE + (255,))
-    render.draw_lines(d, W, lines, f, y + int(40 * s), int(108 * s))
+    sunday_header(img, datebar)
+    kick = f"SUNDAY SPECIAL {idx}/{total}"
+    render.lower_third(img, kick, ch["heading"], ch["text"][:220])
     return img
 
 
 def intro_scene(story, datebar, image_url):
     item = {"title": story["title"], "image": image_url}
     img = render.photo_base(W, H, item, darken=0.5)
-    d = sunday_header(img, datebar)
-    d = ImageDraw.Draw(img, "RGBA")
-    s = W / 1080
-    kick = "রবিবারের বিশেষ গল্প"
-    f0 = render.F(render.BN_BLACK, int(58 * s))
-    tw = d.textlength(kick, font=f0)
-    d.rounded_rectangle([(W - tw) / 2 - 40, int(H * 0.30),
-                         (W + tw) / 2 + 40, int(H * 0.30) + int(96 * s)],
-                        radius=24, fill=render.RED + (255,))
-    d.text(((W - tw) / 2, int(H * 0.30) + int(16 * s)), kick, font=f0,
-           fill=render.WHITE)
-    f = render.F(render.BN_BLACK, int(72 * s))
-    lines = render.wrap(d, story["title"].split(), f, int(W * 0.88))[:3]
-    y = int(H * 0.45)
-    box_h = len(lines) * int(102 * s) + int(80 * s)
-    d.rounded_rectangle([int(60 * s), y, W - int(60 * s), y + box_h],
-                        radius=32, fill=(3, 12, 36, 235))
-    d.rounded_rectangle([int(60 * s), y, W - int(60 * s), y + 12],
-                        radius=6, fill=render.ORANGE + (255,))
-    render.draw_lines(d, W, lines, f, y + int(40 * s), int(102 * s),
-                      highlight=card.highlight_words(story["title"]))
+    sunday_header(img, datebar)
+    render.lower_third(img, "SUNDAY SPECIAL", story["title"],
+                       story.get("category", ""))
     return img
 
 
 def thumbnail(story, image_url):
     img = render.photo_base(1280, 720, {"image": image_url}, darken=0.42)
     d = ImageDraw.Draw(img, "RGBA")
-    lg = render.logo_circle(260); img.paste(lg, (50, 46), lg)
+    render.paste_corner_logo(img)
     label = "SUNDAY SPECIAL"
     f_lab = render.F(render.EN_BOLD, 46)
     d.rounded_rectangle([50, 386, 50 + int(d.textlength(label, font=f_lab)) + 64, 466],
@@ -211,8 +169,8 @@ def thumbnail(story, image_url):
     y = 70
     for line in lines:
         txt = " ".join(line)
-        d.text((363, y + 3), txt, font=f, fill=(0, 0, 0, 180))
-        d.text((360, y), txt, font=f, fill=render.WHITE)
+        d.text((63, y + 3), txt, font=f, fill=(0, 0, 0, 180))
+        d.text((60, y), txt, font=f, fill=render.WHITE)
         y += 112
     d.rectangle([0, 600, 1280, 720], fill=render.RED + (255,))
     d.text((60, 632), "URONTO BANGLA NEWS", font=render.F(render.EN_BOLD, 56),
