@@ -269,6 +269,9 @@ def trend_score(item, now=None):
         score += 8  # unknown date: neutral, not freshest
     if item.get("image"):
         score += 3
+    # summary-ala khobor age: title-only item = choto/unclear bulletin
+    sl = len(item.get("summary", ""))
+    score += 12 if sl >= 250 else (7 if sl >= 100 else (3 if sl >= 40 else 0))
     score += item.get("trend_boost", 0)
     if is_low_value(item):
         score -= 60
@@ -314,13 +317,16 @@ def save_state(path, state):
 
 def _enrich(item):
     """Fetch article excerpt so bulletin script is long (8-10 min), not title-only."""
-    if len(item.get("summary",""))>=450 or "news.google.com" in item.get("link",""):
+    if len(item.get("summary",""))>=450:
         return item
     try:
         req=urllib.request.Request(item["link"],headers={"User-Agent":"Mozilla/5.0"})
         page=urllib.request.urlopen(req,timeout=12).read(250000).decode("utf-8","ignore")
         paras=[clean(x) for x in re.findall(r"<p[^>]*>(.*?)</p>",page,re.S)]
-        text=" ".join(x for x in paras if len(x)>60 and "\u0980"<=x[0]<="\u09ff" or len(x)>120)
+        text=" ".join(x for x in paras if len(x)>60 and ("\u0980"<=x[0]<="\u09ff" or len(x)>120))
+        if len(text)<150:
+            m=re.search(r'property="og:description" content="([^"]+)"',page) or re.search(r'name="description" content="([^"]+)"',page)
+            if m and len(clean(m.group(1)))>len(text): text=clean(m.group(1))
         if len(text)>len(item.get("summary","")):
             item["summary"]=text[:950]
     except Exception as e:
@@ -354,7 +360,11 @@ def select(mode, max_items, state):
     for pool in pools:
         pool.sort(key=lambda i:-trend_score(i))
         for it in pool:
-            if any(it["id"]==p["id"] or match_score(it,p)[0]>=6 for p in picked):
+            def _dup(p):
+                ta,tb=tokens(it["title"]),tokens(p["title"])
+                jac=len(ta&tb)/max(1,len(ta|tb))
+                return it["id"]==p["id"] or match_score(it,p)[0]>=6 or jac>=0.35
+            if any(_dup(p) for p in picked):
                 continue
             picked.append(it)
             if len(picked)>=max_items: break

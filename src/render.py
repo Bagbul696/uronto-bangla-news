@@ -330,3 +330,35 @@ def story_overlay(W,H,item,datebar,idx,total):
     kicker=f"NEWS {idx}/{total}" if total>1 else "BREAKING NEWS"
     lower_third(img,kicker,item["title"],(item.get("summary","") or "")[:260])
     return img
+
+def headline_top_overlay(W,H,item,datebar,idx,total):
+    """Reference-reel format (Bagbul 2026-12-16): NO voiceover.
+    Raw clip fills frame, big headline text band on TOP, BREAKING tag,
+    corner logo, short summary strip at bottom above ticker."""
+    img=Image.new("RGBA",(W,H),(0,0,0,0)); d=ImageDraw.Draw(img,"RGBA")
+    u=min(W,H)/1080
+    # top headline band
+    band_h=int(H*0.30) if H>W else int(H*0.24)
+    d.rectangle([0,0,W,band_h],fill=(6,16,44,238))
+    d.rectangle([0,band_h,W,band_h+int(10*u)],fill=RED+(255,))
+    d.rectangle([int(36*u),int(30*u),int(360*u),int(30*u)+int(58*u)],fill=RED+(255,))
+    d.text((int(56*u),int(40*u)),"BREAKING",font=F(EN_BOLD,int(38*u)),fill=WHITE)
+    f=F(BN_BLACK,int(64*u))
+    lines=wrap(d,__import__("re").sub(r"[A-Za-z][A-Za-z0-9]*","",item["title"]).strip(" :").split(),f,W-int(90*u))[:4]
+    y=int(112*u)
+    for line in lines:
+        d.text((int(42*u),y)," ".join(line),font=f,fill=WHITE)
+        y+=int(82*u)
+    paste_corner_logo(img)
+    # bottom summary strip
+    summ=(item.get("summary","") or "")[:220]
+    if summ:
+        sh=int(H*0.16)
+        d.rectangle([0,H-96-sh,W,H-96],fill=(3,10,30,225))
+        f2=F(BN_BOLD,int(40*u))
+        lines=wrap(d,summ.split(),f2,W-int(90*u))[:3]
+        y=H-96-sh+int(24*u)
+        for line in lines:
+            d.text((int(42*u),y)," ".join(line),font=f2,fill=LIGHT)
+            y+=int(54*u)
+    return img

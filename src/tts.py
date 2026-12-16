@@ -11,22 +11,42 @@ import os, re, subprocess, sys
 
 VOICE_A = {
     "engine": "piper", "model": "bn_BD-google-medium", "speaker": 0,
-    "length_scale": 1.15, "sentence_silence": 0.35,
-    "label": "Voice A piper bn_BD-google-medium speaker 0 clear (Bagbul chosen)",
+    "length_scale": 1.02, "sentence_silence": 0.25,
+    "label": "Voice A Somoy-style piper speaker 0 clear (Bagbul approved sample 2026-12-16)",
 }
 
 def run(cmd, **kw):
     print("+", " ".join(cmd[:6]), "...")
     return subprocess.run(cmd, capture_output=True, text=True, **kw)
 
+BN_DIGITS = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
 def normalize_text(text):
-    """Clean bulletin text so Piper pronounces it clearly."""
+    """Clean bulletin text so Piper pronounces it clearly.
+    English words/hashtags/URLs make Piper mumble — drop them.
+    Digits become Bengali digits (model reads them natively)."""
     t = re.sub(r"https?://\S+", " ", text)
-    t = t.replace("।।", "।").replace("..", "।")
+    t = re.sub(r"#\S+", " ", t)
+    t = re.sub(r"[A-Za-z][A-Za-z0-9_.-]*", " ", t)
+    t = t.translate(BN_DIGITS)
+    t = t.replace("।।", "।").replace("..", "।").replace("|", "।")
     t = re.sub(r"\s+", " ", t)
-    t = re.sub(r"\s*([।!?])\s*", r"\1 ", t)      # pause after sentence end
+    t = re.sub(r"\s*([।!?])\s*", r"\1 ", t)
     t = re.sub(r"\s*([,;:])\s*", r"\1 ", t)
     return t.strip()
+
+def split_sentences(text):
+    """One sentence per Piper call = clear prosody, no mumbling run-on."""
+    out = []
+    for sent in re.split(r"(?<=[।!?])\s+", text):
+        sent = sent.strip()
+        while len(sent) > 170:  # split long sentence at comma
+            cut = sent.rfind(",", 0, 170)
+            if cut < 60: cut = 170
+            out.append(sent[:cut].strip() + "।")
+            sent = sent[cut:].strip(" ,")
+        if len(sent) > 3:
+            out.append(sent)
+    return out or [text]
 
 def edge_tts(text, out_mp3):
     r = run([sys.executable, "-m", "edge_tts", "--voice", "bn-BD-PradeepNeural",
@@ -59,20 +79,40 @@ def piper_tts(text, out_wav, workdir):
                 print("[tts] piper model download FAILED", f)
                 return False
     raw = out_wav + ".raw.wav"
-    # Voice A exact: speaker 0, slower, sentence pause (sample recipe)
-    r = subprocess.run([sys.executable, "-m", "piper", "--model", model,
-                        "--speaker", str(VOICE_A["speaker"]),
-                        "--length-scale", str(VOICE_A["length_scale"]),
-                        "--sentence-silence", str(VOICE_A["sentence_silence"]),
-                        "--output_file", raw],
-                       input=text.encode(), capture_output=True)
-    if r.returncode != 0 or not os.path.exists(raw):
-        print("[tts] piper FAILED", r.stderr[-300:])
+    # Per-sentence synthesis (Bagbul 2026-12-16: kotha poriskar hocche na).
+    # Long paragraphs make Piper mumble; short sentences stay clear.
+    chunks = []
+    for n, sent in enumerate(split_sentences(text)):
+        cp = f"{out_wav}.chunk{n}.wav"
+        r = subprocess.run([sys.executable, "-m", "piper", "--model", model,
+                            "--speaker", str(VOICE_A["speaker"]),
+                            "--length-scale", str(VOICE_A["length_scale"]),
+                            "--sentence-silence", str(VOICE_A["sentence_silence"]),
+                            "--output_file", cp],
+                           input=sent.encode(), capture_output=True)
+        if r.returncode == 0 and os.path.exists(cp) and os.path.getsize(cp) > 2000:
+            chunks.append(cp)
+        else:
+            print("[tts] chunk failed, skipped:", sent[:50])
+    if not chunks:
+        print("[tts] piper FAILED all chunks")
         return False
+    if len(chunks) == 1:
+        import shutil; shutil.copy(chunks[0], raw)
+    else:
+        lst = out_wav + ".concat.txt"
+        with open(lst, "w") as f:
+            for c in chunks:
+                f.write(f"file '{os.path.abspath(c)}'\n")
+        r = run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0",
+                 "-i", lst, "-c", "copy", raw])
+        if r.returncode != 0:
+            print("[tts] concat FAILED")
+            return False
     # clarity EQ: NO pitch drop / bass boost (muffled voice-er karon chilo).
-    af = ("aresample=48000,highpass=f=80,equalizer=f=300:width_type=o:width=1:g=-3,"
-          "equalizer=f=3000:width_type=o:width=1:g=4,treble=g=2,"
-          "acompressor=threshold=-18dB:ratio=2.5,loudnorm=I=-15:TP=-1.5")
+    af = ("aresample=48000,highpass=f=75,equalizer=f=250:width_type=o:width=1:g=-2,"
+          "equalizer=f=3500:width_type=o:width=1:g=3,treble=g=2,"
+          "acompressor=threshold=-18dB:ratio=3,loudnorm=I=-14:TP=-1.5")
     r = run(["ffmpeg", "-y", "-v", "error", "-i", raw, "-af", af, out_wav])
     if r.returncode != 0:  # last resort: raw piper voice, no processing
         r = run(["ffmpeg", "-y", "-v", "error", "-i", raw, out_wav])

@@ -2,7 +2,7 @@
 """Uronto Bangla auto bulletin builder. Runs without Muse, ₹0.
 Modes: world | desher | shorts. Produces video+thumbnail+metadata in --out.
 Posting is separate (post.py) and skipped without secrets."""
-import argparse, json, os, subprocess, sys
+import argparse, json, os, re, subprocess, sys
 from datetime import datetime, timezone, timedelta
 sys.path.insert(0, os.path.dirname(__file__))
 import feeds, render, tts, audio, broll, seo, selfimprove, backup, rewrite, card, export_web
@@ -10,20 +10,55 @@ import feeds, render, tts, audio, broll, seo, selfimprove, backup, rewrite, card
 IST = timezone(timedelta(hours=5, minutes=30))
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 
+TRANSITIONS = ["এবার পরের খবর।", "এদিকে আরেকটি গুরুত্বপূর্ণ খবর।",
+               "এবার জানা যাক অন্য খবর।", "পরের সংবাদে আসি।",
+               "এদিকে আরও একটি খবর।", "এবার অন্য প্রসঙ্গ।",
+               "সবশেষে আরেকটি খবর।"]
+
+def _norm_sent(x):
+    return re.sub(r"[^\u0980-\u09ff0-9]", "", x)
+
 def script_for(items, mode):
+    """No filler, no repeated sentence anywhere in the bulletin.
+    Bagbul 2026-12-16: 'aki kotha bar bar bolche' — the old identical
+    padding paragraph after every story is removed for good."""
     intro = {"world": "উড়ন্ত বাংলা নিউজে স্বাগতম। আজকের বিশ্বের গুরুত্বপূর্ণ সংবাদ।",
              "desher": "উড়ন্ত বাংলা নিউজে স্বাগতম। আজকের দেশের গুরুত্বপূর্ণ সংবাদ।",
              "shorts": "উড়ন্ত বাংলা নিউজ। সর্বশেষ খবর।"}[mode]
     parts = [intro]
+    seen = {_norm_sent(x) for x in re.split(r"(?<=[।!?])\s+", intro)}
     for i, it in enumerate(items, 1):
-        seg = it["title"].rstrip("।") + "।"
+        sents = []
+        title = it["title"].strip().rstrip("।") + "।"
+        if _norm_sent(title) not in seen:
+            sents.append(title); seen.add(_norm_sent(title))
         if it.get("summary"):
-            seg += " " + rewrite.strip_source_mentions(rewrite.rewrite(it["summary"][:950]))
-        if mode != "shorts" and len(seg) < 420:
-            seg += " এই ঘটনাকে ঘিরে সাধারণ মানুষের মধ্যে ব্যাপক আলোচনা শুরু হয়েছে। বিষয়টি নিয়ে আরও তথ্য সামনে এলে আমরা আপনাদের জানিয়ে দেব। আপাতত এই খবরের দিকে সবার নজর রয়েছে, কারণ এর প্রভাব পড়তে পারে অনেকের জীবনেই। পরবর্তী আপডেট পেতে আমাদের সঙ্গেই থাকুন।"
-        parts.append(seg)
-    parts.append("আরও খবর পেতে উড়ন্ত বাংলা নিউজের সঙ্গেই থাকুন। ধন্যবাদ।")
+            body = rewrite.strip_source_mentions(rewrite.rewrite(it["summary"][:950]))
+            for sent in re.split(r"(?<=[।.!?])\s+", body or ""):
+                sent = sent.strip()
+                if len(sent) < 25:
+                    continue
+                key = _norm_sent(sent)
+                # skip exact repeats and sentences that just restate title
+                if key in seen or key in _norm_sent(title) or _norm_sent(title) in key:
+                    continue
+                seen.add(key)
+                sents.append(sent if sent.endswith(("।", "!", "?")) else sent + "।")
+                if sum(len(x) for x in sents) > 650:
+                    break
+        if not sents:
+            continue  # duplicate story: skip entirely, no empty transition
+        if mode != "shorts" and len(parts) > 1:
+            sents.insert(0, TRANSITIONS[(len(parts) - 2) % len(TRANSITIONS)])
+        if sents:
+            parts.append(" ".join(sents))
+    parts.append("আজকের সংবাদ এই পর্যন্তই। ধন্যবাদ।")
     return parts
+
+def _shorts_scene(W,H,it,datebar,i,total):
+    img=render.photo_base(W,H,it).convert("RGBA")
+    img.alpha_composite(render.headline_top_overlay(W,H,it,datebar,i,total))
+    return img.convert("RGB")
 
 def build(mode, max_items, outdir, state_path, dry_items=None):
     os.makedirs(outdir, exist_ok=True)
@@ -38,6 +73,13 @@ def build(mode, max_items, outdir, state_path, dry_items=None):
         print("No verified new items; nothing to build.")
         json.dump({"built": False, "reason": "no_items"}, open(os.path.join(outdir, "result.json"), "w"))
         return None
+    # drop duplicate stories (same title) so script/scenes stay aligned
+    _seen_t, _uniq = set(), []
+    for _it in items:
+        _k = _norm_sent(_it["title"])
+        if _k not in _seen_t:
+            _seen_t.add(_k); _uniq.append(_it)
+    items = _uniq
     print(f"Selected {len(items)} items:")
     for it in items:
         print(" -", it["title"][:80], "|", it["verify_note"])
@@ -49,7 +91,7 @@ def build(mode, max_items, outdir, state_path, dry_items=None):
     # scenes: intro + one per item
     scenes = [render.intro_scene(W, H, datebar)]
     for i, it in enumerate(items, 1):
-        scenes.append(render.story_scene(W, H, it, datebar, i, len(items)))
+        scenes.append(_shorts_scene(W,H,it,datebar,i,len(items)) if vertical else render.story_scene(W, H, it, datebar, i, len(items)))
     scenes.append(render.intro_scene(W, H, datebar))  # outro
     scene_files = []
     for i, img in enumerate(scenes):
@@ -61,7 +103,7 @@ def build(mode, max_items, outdir, state_path, dry_items=None):
         clip = broll.fetch(it, work, i, size=(W, H))
         if clip:
             ov = os.path.join(work, f"overlay{i}.png")
-            render.story_overlay(W, H, it, datebar, i, len(items)).save(ov)
+            (render.headline_top_overlay(W,H,it,datebar,i,len(items)) if vertical else render.story_overlay(W, H, it, datebar, i, len(items))).save(ov)
             still = os.path.join(work, f"still{i}.png")
             render.photo_base(W, H, it).save(still)
             brolls[i] = (clip, ov, still)
@@ -71,8 +113,17 @@ def build(mode, max_items, outdir, state_path, dry_items=None):
     voices, durs, voice_names = [], [], []
     for i, text in enumerate(parts):
         vp = os.path.join(work, f"voice{i}.wav")
-        voice_names.append(tts.synth(text, vp, work))
-        voices.append(vp); durs.append(tts.duration(vp) + 0.7)
+        if vertical:
+            # Bagbul 2026-12-16: Shorts/breaking = NO voiceover, raw clip
+            # + headline on top (reference reel format), music only.
+            dur = 2.0 if i in (0, len(parts)-1) else 15.0
+            subprocess.run(["ffmpeg","-y","-v","error","-f","lavfi",
+                            "-i","anullsrc=r=48000:cl=stereo","-t",str(dur),vp],check=True)
+            voice_names.append("no voiceover - headline-top raw clip format")
+            voices.append(vp); durs.append(dur)
+        else:
+            voice_names.append(tts.synth(text, vp, work))
+            voices.append(vp); durs.append(tts.duration(vp) + 0.7)
     print("Voice used:", voice_names[0])
     bed = audio.make_assets(work, seconds=int(sum(durs)) + 10)
     total = sum(durs)
@@ -136,16 +187,16 @@ def build(mode, max_items, outdir, state_path, dry_items=None):
     labels.append("[vmain]")
     sting_i, whoosh_i, bed_i, alert_i = (base_idx + len(voices), base_idx + len(voices) + 1,
                                          base_idx + len(voices) + 2, base_idx + len(voices) + 3)
-    fc.append(f"[{sting_i}:a]apad,atrim=0:{total:.2f},volume=0.55[sting]")
+    fc.append(f"[{sting_i}:a]apad,atrim=0:{total:.2f},volume=0.40[sting]")
     labels.append("[sting]")
     t0 = durs[0]
     for i in range(1, len(durs)):
         fc.append(f"[{whoosh_i}:a]adelay={int((t0-0.35)*1000)}|{int((t0-0.35)*1000)},"
-                  f"apad,atrim=0:{total:.2f},volume=0.30[w{i}]")
+                  f"apad,atrim=0:{total:.2f},volume=0.16[w{i}]")
         labels.append(f"[w{i}]"); t0 += durs[i]
-    fc.append(f"[{alert_i}:a]apad,atrim=0:{total:.2f},volume=0.35[al0]")
+    fc.append(f"[{alert_i}:a]apad,atrim=0:{total:.2f},volume=0.22[al0]")
     labels.append("[al0]")
-    fc.append(f"[{bed_i}:a]atrim=0:{total:.2f},highpass=f=160,lowpass=f=6000,volume=0.20,"
+    fc.append(f"[{bed_i}:a]atrim=0:{total:.2f},highpass=f=160,lowpass=f=6000,volume={0.55 if vertical else 0.11},"
               f"afade=t=in:st=0:d=0.8,afade=t=out:st={total-1.5:.2f}:d=1.5[bedraw]")
     # sidechain duck: voice bolle bed neme jay, pause e bed shona jay
     fc.append("[bedraw][vkey]sidechaincompress=threshold=0.01:ratio=12:attack=10:release=250[bed]")
