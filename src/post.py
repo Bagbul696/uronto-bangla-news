@@ -107,6 +107,15 @@ def facebook(meta, video_path):
     d = json.loads(out or "{}")
     if d.get("error") or not d.get("success", True):
         raise RuntimeError(f"facebook finish: {out[:200]}")
+    # Views: first comment = question + cross links (reply bait)
+    try:
+        msg = meta.get("engagement_comment") or ""
+        if vid and msg:
+            out2 = _curl(["-F", f"message={msg}", "-F", f"access_token={tok}",
+                          f"https://graph.facebook.com/v21.0/{vid}/comments"])
+            print("[post] Facebook first comment:", out2[:160])
+    except Exception as e:
+        print("[post] Facebook first comment failed (video live):", e)
     return f"ok:{vid}"
 
 
@@ -200,6 +209,20 @@ def youtube(meta, video_path):
             urllib.request.urlopen(req3, timeout=120)
         except Exception as e:
             print("[post] YouTube thumbnail failed (video live ache):", e)
+    try:
+        msg = meta.get("engagement_comment") or ""
+        if vid and msg:
+            cbody = {"snippet": {"videoId": vid, "topLevelComment":
+                     {"snippet": {"textOriginal": msg}}}}
+            reqc = urllib.request.Request(
+                "https://www.googleapis.com/youtube/v3/commentThreads?part=snippet",
+                data=json.dumps(cbody).encode(), method="POST",
+                headers={"Authorization": f"Bearer {access}",
+                         "Content-Type": "application/json"})
+            urllib.request.urlopen(reqc, timeout=60)
+            print("[post] YouTube first comment posted")
+    except Exception as e:
+        print("[post] YouTube first comment failed (video live):", e)
     return f"ok:{vid}"
 
 
@@ -217,6 +240,7 @@ def telegram_card(meta, photo_path):
 
 
 def facebook_card(meta, photo_path):
+    # short hook caption for reach; credits appended
     tok = (os.environ.get("FACEBOOK_PAGE_TOKEN") or "").strip().strip(chr(34)).strip(chr(39))
     if not tok:
         print("[post] Facebook card skipped: secret not set"); return "skipped"

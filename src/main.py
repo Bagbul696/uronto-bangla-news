@@ -245,6 +245,8 @@ def build(mode, max_items, outdir, state_path, dry_items=None):
         "topics": seo.topics_of(items),
         "description": description,
         "tags": seo.tags(items, mode),
+        "engagement_comment": seo.engagement_comment(items, mode),
+        "card_caption": seo.card_caption(items, mode, now),
         "cards": cards,
         "items": [{"title": it["title"], "summary": it.get("summary", "")} for it in items],
         "created_ist": now.isoformat(),

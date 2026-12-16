@@ -93,8 +93,12 @@ def viral_title(items, mode, now, variant=0):
         tail = f", {bdate} | দেশের খবর | ajker khobor | bangla news"
     else:  # shorts: keep it tight
         tail = f" | {bdate} | ajker khobor #shorts"
+    # Views growth (2026-12-16): rotate hook by slot automatically so
+    # every bulletin differs; hook only when headline clause still fits.
+    if not variant:
+        variant = now.day * 4 + now.hour // 6
     hook = ""
-    if variant % 3 == 1 and mode != "shorts":
+    if variant % 2 == 1 and mode != "shorts":
         hook = HOOKS[mode][variant % len(HOOKS[mode])] + " "
         if len(lead.split(",")[0].strip()) > 100 - len(hook) - len(tail):
             hook = ""  # keep headline clause + keyword tail intact
@@ -174,13 +178,17 @@ def description(items, mode, now, chapters=None):
     bdate = bangla_date(now)
     label = {"world": "আজকের আন্তর্জাতিক সব খবর", "desher": "আজকের দেশের সব খবর",
              "shorts": "সর্বশেষ খবর"}[mode]
-    parts = [f"🔴 {label}, {bdate} | International News | ajker khobor | Uronto Bangla News",
-             "সারা বিশ্বের সর্বশেষ খবর প্রতিদিন পেতে চ্যানেলটি Subscribe করে পাশে থাকুন।",
+    lead = re.sub(r"\s+", " ", items[0]["title"]).strip()
+    parts = [f"🔴 {lead}",
+             f"{label}, {bdate} | International News | ajker khobor | Uronto Bangla News",
+             "👉 এই খবর নিয়ে আপনার মতামত কী? Comment এ লিখুন।",
+             "প্রতিদিনের সব খবর সবার আগে পেতে Subscribe/Follow করে পাশে থাকুন, ভিডিওটি Share করুন।",
              "", "📌 আজকের খবর:"]
     parts += [f"• {it['title']}" for it in items]
     if chapters:
         parts += ["", "⏱️ Chapters:"] + chapters
-    parts += ["", "🌐 Website: https://urontobangla.pages.dev",
+    parts += ["", "🌐 সব খবর পড়ুন: https://urontobangla.pages.dev",
+              "▶️ YouTube: https://www.youtube.com/@UrontoBanglaNews",
               "📲 Telegram: https://t.me/urontobangla",
               "📲 BS Deals India: https://t.me/bsdealsindia", "",
               affiliate_block(items), "",
@@ -204,3 +212,19 @@ def tags(items, mode):
             continue
         seen.add(t.lower()); out.append(t); total += len(t) + 1
     return out[:30]
+
+def engagement_comment(items, mode):
+    """First comment posted automatically: question drives replies,
+    links drive cross-traffic (website/Telegram/YouTube)."""
+    lead = re.sub(r"\s+", " ", items[0]["title"]).strip() if items else ""
+    return (f"👉 {lead}\nএই খবর নিয়ে আপনার মতামত কী? Comment এ লিখুন।\n"
+            "🌐 সব খবর: https://urontobangla.pages.dev\n"
+            "📲 Telegram: https://t.me/urontobangla\n"
+            "▶️ YouTube: https://www.youtube.com/@UrontoBanglaNews")
+
+def card_caption(items, mode, now):
+    """Short shareable caption for cards (full description kills reach)."""
+    lead = re.sub(r"\s+", " ", items[0]["title"]).strip() if items else ""
+    return (f"🔴 {lead}\n👉 আপনার মতামত Comment এ লিখুন, Share করুন।\n"
+            "🌐 https://urontobangla.pages.dev | 📲 https://t.me/urontobangla\n"
+            + hashtag_set(items, mode))
