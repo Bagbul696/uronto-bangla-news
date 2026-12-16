@@ -1,0 +1,52 @@
+name: Uronto Bangla YouTube Live
+# Automatic 24/7 live, no agent: one session streams fresh-news
+# segments for 5h45m (GitHub job limit 6h), the next scheduled
+# session takes over on the same persistent stream key.
+# Backup trigger (+20 min) queues behind the running session via
+# the concurrency group, so a missed/delayed schedule still gets
+# covered and the handover gap stays small.
+on:
+  schedule:
+    - cron: "0 0,6,12,18 * * *"    # 05:30 / 11:30 / 17:30 / 23:30 IST
+    - cron: "20 0,6,12,18 * * *"   # backup, queues behind primary
+  workflow_dispatch:
+    inputs:
+      max_minutes:
+        description: "session minutes (max 345)"
+        default: "345"
+permissions:
+  contents: write
+concurrency:
+  group: uronto-live
+  cancel-in-progress: false
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install ffmpeg + Bengali fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-dejavu-core
+      - name: Install Python deps
+        run: pip install -q -r requirements.txt
+      - name: Stream fresh news to YouTube Live
+        env:
+          YOUTUBE_STREAM_KEY: ${{ secrets.YOUTUBE_STREAM_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+        run: |
+          MIN="${{ inputs.max_minutes }}"
+          python3 src/live.py --max-minutes "${MIN:-345}" --max-items 6
+      - name: Commit live dedupe state
+        if: always()
+        run: |
+          git config user.name "uronto-bot"
+          git config user.email "bot@urontobangla.local"
+          git add state/live_used.json state/alerts.jsonl || true
+          git diff --cached --quiet || git commit -m "state: live $(date -u +%FT%TZ)"
+          git push || true
