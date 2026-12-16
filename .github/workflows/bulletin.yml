@@ -6,6 +6,12 @@ on:
     - cron: "30 7 * * *"    # 13:00 IST desher
     - cron: "30 14 * * *"   # 20:00 IST world
     - cron: "30 16 * * *"   # 22:00 IST desher
+    # Backup triggers (+25 min): primary miss/delay hole slot puron hobe,
+    # slot_guard dubar post atkabe (state/slots.json)
+    - cron: "55 2 * * *"
+    - cron: "55 7 * * *"
+    - cron: "55 14 * * *"
+    - cron: "55 16 * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -13,11 +19,14 @@ on:
         default: "world"
       max_items:
         description: "max news items"
-        default: "3"
+        default: "8"
   repository_dispatch:
     types: [bulletin]
 permissions:
   contents: write
+concurrency:
+  group: uronto-bulletin
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -33,31 +42,35 @@ jobs:
           fc-list | grep -i bengali | head -3 || true
       - name: Install Python deps
         run: pip install -q -r requirements.txt
-      - name: Decide mode
+      - name: Slot guard + decide mode (schedule theke, delay-proof)
         id: mode
         run: |
+          python3 src/slot_guard.py check --schedule "${{ github.event.schedule }}" > /tmp/slot.env
+          cat /tmp/slot.env
+          RUN=$(grep '^run=' /tmp/slot.env | cut -d= -f2)
+          MODE=$(grep '^mode=' /tmp/slot.env | cut -d= -f2)
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "mode=${{ inputs.mode }}" >> $GITHUB_OUTPUT
-            echo "max=${{ inputs.max_items }}" >> $GITHUB_OUTPUT
+            MODE="${{ inputs.mode }}"; MAX="${{ inputs.max_items }}"; RUN=true
           elif [ "${{ github.event_name }}" = "repository_dispatch" ]; then
-            echo "mode=${{ github.event.client_payload.mode }}" >> $GITHUB_OUTPUT
-            echo "max=8" >> $GITHUB_OUTPUT
+            MODE="${{ github.event.client_payload.mode }}"; MAX="${{ github.event.client_payload.max }}"; MAX=${MAX:-8}; RUN=true
           else
-            H=$(date -u +%H)
-            if [ "$H" = "07" ] || [ "$H" = "16" ]; then echo "mode=desher" >> $GITHUB_OUTPUT;
-            else echo "mode=world" >> $GITHUB_OUTPUT; fi
-            echo "max=8" >> $GITHUB_OUTPUT
+            MAX=8
           fi
+          echo "run=$RUN" >> $GITHUB_OUTPUT
+          echo "mode=$MODE" >> $GITHUB_OUTPUT
+          echo "max=$MAX" >> $GITHUB_OUTPUT
       - name: Build bulletin video (fail hole ekbar retry)
         id: build1
+        if: steps.mode.outputs.run == 'true'
         continue-on-error: true
         run: python3 src/main.py --mode ${{ steps.mode.outputs.mode }} --max-items ${{ steps.mode.outputs.max }} --out out
       - name: Build retry (backup)
-        if: steps.build1.outcome == 'failure'
+        if: steps.mode.outputs.run == 'true' && steps.build1.outcome == 'failure'
         run: |
           sleep 60
           python3 src/main.py --mode ${{ steps.mode.outputs.mode }} --max-items ${{ steps.mode.outputs.max }} --out out
       - name: Post (skips cleanly without secrets)
+        if: steps.mode.outputs.run == 'true'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
@@ -67,7 +80,7 @@ jobs:
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
         run: python3 src/post.py out
       - name: Upload video artifact
-        if: always()
+        if: always() && steps.mode.outputs.run == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: uronto-${{ steps.mode.outputs.mode }}-${{ github.run_number }}
@@ -77,11 +90,15 @@ jobs:
             out/card-*.png
             out/result.json
           retention-days: 14
+      - name: Mark slot done (backup skip korbe)
+        if: steps.mode.outputs.run == 'true'
+        run: python3 src/slot_guard.py mark --schedule "${{ github.event.schedule }}"
       - name: Commit dedupe state
+        if: steps.mode.outputs.run == 'true'
         run: |
           git config user.name "uronto-bot"
           git config user.email "bot@urontobangla.local"
-          git add state/used.json state/retry_queue.json state/alerts.jsonl state/performance.jsonl state/feed_cache.json data/news.json || true
+          git add state/slots.json state/used.json state/retry_queue.json state/alerts.jsonl state/performance.jsonl state/feed_cache.json data/news.json || true
           git diff --cached --quiet || git commit -m "state: bulletin $(date -u +%FT%TZ)"
           git push || true
       - name: Alert on failure (backup)

@@ -1,10 +1,14 @@
 name: Uronto Bangla Shorts
 on:
   schedule:
-    - cron: "15 * * * *"   # hourly breaking check
+    - cron: "15 * * * *"        # hourly regular Short
+    - cron: "0,30,45 * * * *"   # breaking check: sotti breaking holei instant Short
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: uronto-shorts
+  cancel-in-progress: false
 jobs:
   shorts:
     runs-on: ubuntu-latest
@@ -24,21 +28,27 @@ jobs:
           TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
         run: python3 src/post.py --retry || true
+      - name: Breaking check (15 min por por, spam na)
+        id: gate
+        run: python3 src/breaking.py --schedule "${{ github.event.schedule }}"
       - name: Build short (fail hole ekbar retry)
         id: build1
+        if: steps.gate.outputs.run == 'true'
         continue-on-error: true
         run: python3 src/main.py --mode shorts --max-items 1 --out out
-      - if: steps.build1.outcome == 'failure'
+      - if: steps.gate.outputs.run == 'true' && steps.build1.outcome == 'failure'
         run: |
           sleep 60
           python3 src/main.py --mode shorts --max-items 1 --out out
       - name: Post (skips cleanly without secrets)
+        if: steps.gate.outputs.run == 'true'
         env:
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
         run: python3 src/post.py out
-      - if: always()
+      - if: always() && steps.gate.outputs.run == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: uronto-short-${{ github.run_number }}
@@ -49,9 +59,10 @@ jobs:
             out/result.json
           retention-days: 7
       - name: Commit dedupe state
+        if: steps.gate.outputs.run == 'true'
         run: |
           git config user.name "uronto-bot"
           git config user.email "bot@urontobangla.local"
-          git add state/used.json state/retry_queue.json state/alerts.jsonl state/performance.jsonl state/feed_cache.json data/news.json || true
+          git add state/breaking.json state/used.json state/retry_queue.json state/alerts.jsonl state/performance.jsonl state/feed_cache.json data/news.json || true
           git diff --cached --quiet || git commit -m "state: short $(date -u +%FT%TZ)"
           git push || true
