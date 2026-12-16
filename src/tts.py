@@ -59,15 +59,59 @@ def _num_words(n):
     out = _num_words(cr) + " কোটি"
     return out + (" " + _num_words(r) if r else "")
 
+# English/proper names in WB news: dropping them (old behaviour) broke
+# sentences ("IPL Mini Auction" vanished, Bagbul: "kotha thik moto bolte
+# parche na"). Say them in Bangla phonetics instead; unknown ALL-CAPS
+# acronyms are spelled letter by letter, other unknown English is dropped.
+_EN_BN = {
+    "ipl": "আইপিএল", "csk": "সিএসকে", "kkr": "কেকেআর", "rcb": "আরসিবি",
+    "bcci": "বিসিসিআই", "icc": "আইসিসি", "fifa": "ফিফা", "bjp": "বিজেপি",
+    "tmc": "তৃণমূল", "cpm": "সিপিএম", "congress": "কংগ্রেস",
+    "mini": "মিনি", "auction": "অকশন", "blast": "বিস্ফোরণ",
+    "mine": "খনি", "kulti": "কুলটি", "kolkata": "কলকাতা",
+    "india": "ভারত", "indian": "ভারতীয়", "cricket": "ক্রিকেট",
+    "football": "ফুটবল", "match": "ম্যাচ", "live": "লাইভ",
+    "breaking": "ব্রেকিং", "news": "নিউজ", "update": "আপডেট",
+    "youtube": "ইউটিউব", "facebook": "ফেসবুক", "telegram": "টেলিগ্রাম",
+    "whatsapp": "হোয়াটসঅ্যাপ", "online": "অনলাইন", "video": "ভিডিও",
+    "police": "পুলিশ", "hospital": "হাসপাতাল", "train": "ট্রেন",
+    "metro": "মেট্রো", "airport": "বিমানবন্দর", "school": "স্কুল",
+    "college": "কলেজ", "university": "বিশ্ববিদ্যালয়",
+    "covid": "কোভিড", "dengue": "ডেঙ্গু", "ai": "এআই",
+    "mobile": "মোবাইল", "internet": "ইন্টারনেট", "bank": "ব্যাংক",
+    "atm": "এটিএম", "upi": "ইউপিআই", "gst": "জিএসটি",
+    "pm": "প্রধানমন্ত্রী", "cm": "মুখ্যমন্ত্রী", "mla": "বিধায়ক",
+    "mp": "সাংসদ", "dm": "জেলাশাসক", "sp": "পুলিশ সুপার",
+}
+_LETTER_BN = dict(zip("abcdefghijklmnopqrstuvwxyz",
+    "এ বি সি ডি ই এফ জি এইচ আই জে কে এল এম এন ও পি কিউ আর এস টি ইউ ভি ডব্লিউ এক্স ওয়াই জেড".split()))
+
+def _en_word(m):
+    w = m.group(0)
+    low = w.lower().strip(".-")
+    if low in _EN_BN:
+        return " " + _EN_BN[low] + " "
+    if w.isupper() and 2 <= len(w) <= 6:  # acronym: spell it out
+        return " " + " ".join(_LETTER_BN[c] for c in low if c in _LETTER_BN) + " "
+    return " "
+
 def normalize_text(text):
     """Clean bulletin text so Piper pronounces every word clearly.
-    English words/hashtags/URLs make Piper mumble — drop them.
-    Numbers become Bengali words (১৮ -> আঠারো), symbols become words,
+    English names become Bangla phonetics, numbers become Bengali words
+    (১৮ -> আঠারো, ৩.৫ -> তিন দশমিক পাঁচ), symbols become words,
     brackets/quotes/colons that break prosody are removed."""
     t = re.sub(r"https?://\S+", " ", text)
     t = re.sub(r"#\S+", " ", t)
-    t = re.sub(r"[A-Za-z][A-Za-z0-9_.-]*", " ", t)
+    t = t.replace("°C", " ডিগ্রি সেলসিয়াস ").replace("°", " ডিগ্রি ")
+    t = re.sub(r"[A-Za-z][A-Za-z0-9_.-]*", _en_word, t)
     t = t.replace("₹", " টাকা ").replace("%", " শতাংশ ")
+    # decimals first: ৩.৫ must not collapse into ৩৫
+    def _dec(m):
+        a, b = m.group(1), m.group(2)
+        tr = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
+        return (_num_words(int(a.translate(tr))) + " দশমিক " +
+                " ".join(_ONES[int(c)] for c in b.translate(tr)))
+    t = re.sub(r"([০-৯0-9]+)[.]([০-৯0-9]+)", _dec, t)
     t = re.sub(r"[০-৯0-9]+(?:[.,][০-৯0-9]+)?",
                lambda m: _num_words(int(re.sub(r"[^0-9]",
                    "", m.group(0).translate(
