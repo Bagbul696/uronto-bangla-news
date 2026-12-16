@@ -391,20 +391,20 @@ def build(outdir, story_id=None, sample=False, mark=True, web=True):
     labels.append("[vmain]")
     sting_i, whoosh_i, bed_i = (base_idx + len(voices), base_idx + len(voices) + 1,
                                 base_idx + len(voices) + 2)
-    fc.append(f"[{sting_i}:a]apad,atrim=0:{total:.2f},volume=1.0[sting]")
+    fc.append(f"[{sting_i}:a]apad,atrim=0:{total:.2f},volume=0.5[sting]")
     labels.append("[sting]")
     t0 = durs[0]
     for i in range(1, len(durs)):
         fc.append(f"[{whoosh_i}:a]adelay={int((t0-0.35)*1000)}|{int((t0-0.35)*1000)},"
-                  f"apad,atrim=0:{total:.2f},volume=0.7[w{i}]")
+                  f"apad,atrim=0:{total:.2f},volume=0.30[w{i}]")
         labels.append(f"[w{i}]"); t0 += durs[i]
     # soft story bed, ducked under voice (no breaking alert in story mode)
-    fc.append(f"[{bed_i}:a]atrim=0:{total:.2f},volume=0.42,"
+    fc.append(f"[{bed_i}:a]atrim=0:{total:.2f},highpass=f=160,lowpass=f=6000,volume=0.18,"
               f"afade=t=in:st=0:d=1.2,afade=t=out:st={total-2:.2f}:d=2[bedraw]")
-    fc.append("[bedraw][vkey]sidechaincompress=threshold=0.015:ratio=8:attack=15:release=350[bed]")
+    fc.append("[bedraw][vkey]sidechaincompress=threshold=0.01:ratio=12:attack=10:release=250[bed]")
     labels.append("[bed]")
     fc.append("".join(labels) + f"amix=inputs={len(labels)}:duration=first:normalize=0,"
-              "alimiter=limit=0.95[aout]")
+              "loudnorm=I=-14:TP=-1.5,alimiter=limit=0.95[aout]")
     stamp = now.strftime("%Y%m%d-%H%M")
     video = os.path.join(outdir, f"uronto-sunday-{stamp}.mp4")
     subprocess.run(["ffmpeg", "-y", "-v", "error"] + inputs + [
