@@ -98,6 +98,7 @@ def card_caption(item, mode, now):
               "🌐 পুরো খবর: https://urontobangla.pages.dev",
               "📲 Telegram: https://t.me/urontobangla",
               "▶️ YouTube: https://www.youtube.com/@UrontoBanglaNews",
+              f"👍 Facebook Follow: {seo.FACEBOOK_URL}",
               "",
               seo.hashtag_set([item], mode)]
     return "\n".join(parts)

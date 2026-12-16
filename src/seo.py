@@ -12,6 +12,7 @@ pool lives in data/affiliate_pool.json (no invented links)."""
 import json, os, re
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
+FACEBOOK_URL = "https://www.facebook.com/1482340651635075"  # Uronto Bangla Page (100-follower live goal)
 
 BN_DIGITS = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
 BN_MONTHS = ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন",
@@ -182,13 +183,15 @@ def description(items, mode, now, chapters=None):
     parts = [f"🔴 {lead}",
              f"{label}, {bdate} | International News | ajker khobor | Uronto Bangla News",
              "👉 এই খবর নিয়ে আপনার মতামত কী? Comment এ লিখুন।",
-             "প্রতিদিনের সব খবর সবার আগে পেতে Subscribe/Follow করে পাশে থাকুন, ভিডিওটি Share করুন।",
+             "প্রতিদিনের সব খবর সবার আগে পেতে Facebook পেজটি Follow করুন, YouTube Subscribe করুন, ভিডিওটি Share করুন।",
+             f"👍 Facebook Follow: {FACEBOOK_URL}",
              "", "📌 আজকের খবর:"]
     parts += [f"• {it['title']}" for it in items]
     if chapters:
         parts += ["", "⏱️ Chapters:"] + chapters
     parts += ["", "🌐 সব খবর পড়ুন: https://urontobangla.pages.dev",
               "▶️ YouTube: https://www.youtube.com/@UrontoBanglaNews",
+              f"👍 Facebook: {FACEBOOK_URL}",
               "📲 Telegram: https://t.me/urontobangla",
               "📲 BS Deals India: https://t.me/bsdealsindia", "",
               affiliate_block(items), "",
@@ -220,11 +223,13 @@ def engagement_comment(items, mode):
     return (f"👉 {lead}\nএই খবর নিয়ে আপনার মতামত কী? Comment এ লিখুন।\n"
             "🌐 সব খবর: https://urontobangla.pages.dev\n"
             "📲 Telegram: https://t.me/urontobangla\n"
-            "▶️ YouTube: https://www.youtube.com/@UrontoBanglaNews")
+            "▶️ YouTube: https://www.youtube.com/@UrontoBanglaNews\n"
+            f"👍 Facebook পেজ Follow করুন: {FACEBOOK_URL}")
 
 def card_caption(items, mode, now):
     """Short shareable caption for cards (full description kills reach)."""
     lead = re.sub(r"\s+", " ", items[0]["title"]).strip() if items else ""
     return (f"🔴 {lead}\n👉 আপনার মতামত Comment এ লিখুন, Share করুন।\n"
             "🌐 https://urontobangla.pages.dev | 📲 https://t.me/urontobangla\n"
+            f"👍 Facebook Follow: {FACEBOOK_URL}\n"
             + hashtag_set(items, mode))

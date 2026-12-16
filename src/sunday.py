@@ -197,6 +197,7 @@ def description(story, now, chapters_ts):
              "অনুপ্রেরণার কাহিনি পেতে চ্যানেলটি Subscribe করে পাশে থাকুন।",
              "", "🌐 Website: https://urontobangla.pages.dev",
              "📲 Telegram: https://t.me/urontobangla",
+             f"👍 Facebook Follow: {seo.FACEBOOK_URL}",
              "📲 BS Deals India: https://t.me/bsdealsindia", "",
              seo.affiliate_block([{"title": story["title"], "summary": ""}]), "",
              "Keywords: bangla story, sunday special, robar er golpo, "

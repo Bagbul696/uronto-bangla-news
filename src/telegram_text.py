@@ -43,6 +43,7 @@ def article_html(items, mode, now, video_title=""):
               "📺 <b>ভিডিও বুলেটিন দেখুন</b> নিচের বোতামে 👇",
               "🌐 <b>Website:</b> https://urontobangla.pages.dev",
               "📲 প্রতিদিনের খবর পেতে চ্যানেলটি Follow করুন।",
+              f"👍 <b>Facebook পেজ Follow করুন:</b> {FACEBOOK_URL}",
               "",
               seo.hashtag_set(items, mode)]
     return "\n".join(parts)
