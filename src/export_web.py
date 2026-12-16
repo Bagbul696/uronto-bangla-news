@@ -33,16 +33,23 @@ def export(max_items=40):
     items = feeds.verify(feeds.fetch_all())
     bn = [i for i in items if i["lang"] == "bn" and i["verified"]
           and feeds.category(i) != "drop"]  # Bangladesh-topic bad
-    # Fresh news first (Bagbul 2026-12-15: eki khobor thakche) — recency primary,
-    # trend secondary; 36h er purono bad.
+    # Trending first (Bagbul 2026-12-16): trend_score already carries
+    # recency decay + real trending-match boost + low-value penalty, so
+    # sorting by it puts hot fresh news on top and horoscope/filler last.
+    # 24h er purono bad (Sunday article alada preserve hoy niche).
     now_ts = datetime.now(timezone.utc).timestamp()
-    bn = [i for i in bn if not i.get("published_ts") or now_ts - i["published_ts"] < 36 * 3600]
-    bn.sort(key=lambda i: (0 if feeds.is_india(i) else 1,
-                           -(i.get("published_ts") or 0) / 3600 - feeds.trend_score(i) * 0.5))
+    bn = [i for i in bn if not i.get("published_ts") or now_ts - i["published_ts"] < 24 * 3600]
+    bn.sort(key=lambda i: -feeds.trend_score(i))
+    # dedupe BEFORE quota slice, else duplicates eat the quota (15-item bug)
+    deduped = []
+    for it in bn:
+        if any(feeds.match_score(it, s)[0] >= 6 for s in deduped):
+            continue
+        deduped.append(it)
     # India/WB dominate (Bagbul 2026-12-15), World section alada choto
-    desher = [i for i in bn if feeds.category(i) == "desher"][:28]
-    world = [i for i in bn if feeds.category(i) == "world"][:12]
-    bn = desher + world
+    desher = [i for i in deduped if feeds.category(i) == "desher"][:28]
+    world = [i for i in deduped if feeds.category(i) == "world"][:12]
+    bn = sorted(desher + world, key=lambda i: -feeds.trend_score(i))
     seen, out = [], []
     for it in bn:
         if any(feeds.match_score(it, s)[0] >= 6 for s in seen):

@@ -9,7 +9,7 @@ INDIA_SOURCES = {"Bartaman", "Ei Samay", "Sangbad Pratidin", "ABP Ananda",
 # outlets (BBC Bangla/Prothom Alo/JagoNews24/Daily Star) REMOVED entirely.
 # News18 Bangla/Anandabazar direct RSS 403 -> Google News RSS (IN edition).
 # Zee 24 Ghanta: no usable feed (403 / keyword junk) -> skipped.
-_GN = "https://news.google.com/rss/search?q=site%3A{}&hl=bn&gl=IN&ceid=IN%3Abn"
+_GN = "https://news.google.com/rss/search?q=site%3A{}+when%3A1d&hl=bn&gl=IN&ceid=IN%3Abn"
 FEEDS = [  # (name, [primary, backup...], lang) — Desher = India/West Bengal
     ("Ei Samay", ["https://eisamay.com/feed", _GN.format("eisamay.com")], "bn"),
     ("Sangbad Pratidin", ["https://www.sangbadpratidin.in/feed", _GN.format("sangbadpratidin.in")], "bn"),
@@ -198,20 +198,80 @@ def is_india(item):
 
 HEAT_KEYS = ["ব্রেকিং", "হামলা", "নিহত", "মৃত্যু", "বিস্ফোরণ", "আগুন", "ঝড়",
              "বৃষ্টি", "ভূমিকম্প", "গ্রেফতার", "জয়", "রেকর্ড", "সেঞ্চুরি",
-             "নির্বাচন", "যুদ্ধ", "দুর্ঘটনা", "ভাইরাল", "বড়", "জরুরি"]
+             "নির্বাচন", "যুদ্ধ", "দুর্ঘটনা", "ভাইরাল", "বড়", "জরুরি",
+             "উদ্ধার", "ধস", "বন্যা", "খুন", "ধর্ষণ", "ইস্তফা", "নিষেধাজ্ঞা"]
+# Evergreen filler is NOT trending news (Bagbul 2026-12-16: trending post
+# hocche na — horoscope was ranking #1 via false multi-source matches).
+LOW_KEYS = ["রাশিফল", "জ্যোতিষ", "কুণ্ডলী", "বাস্তু", "সংখ্যাতত্ত্ব",
+            "আজকের দিন", "শুভ সময়", "রাহুকাল", "কুইজ", "ধাঁধা", "রাশির",
+            "জাতক", "ভাগ্য ফিরবে", "ট্যারো",
+            "horoscope", "astrology"]
+def is_low_value(item):
+    t = (item.get("title") or "").lower()
+    return any(k in t for k in LOW_KEYS)
+
+# Real trending signal: Google News Top Stories (Bangla, India) + Google
+# Trends India. Used ONLY as a ranking boost (titles matched by tokens);
+# source names/links from there are never shown (Bagbul rule).
+_TREND_URLS = ["https://news.google.com/rss?hl=bn&gl=IN&ceid=IN:bn",
+               "https://news.google.com/rss/headlines/section/topic/NATION?hl=bn&gl=IN&ceid=IN:bn",
+               "https://trends.google.com/trending/rss?geo=IN"]
+_trend_cache = {"ts": 0, "titles": []}
+def trending_titles():
+    if time.time() - _trend_cache["ts"] < 1800 and _trend_cache["titles"]:
+        return _trend_cache["titles"]
+    titles = []
+    for url in _TREND_URLS:
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            root = ET.fromstring(urllib.request.urlopen(req, timeout=15).read())
+            for it in list(root.iter("item"))[:40]:
+                t = clean(it.findtext("title") or "")
+                t = re.sub(r"\s+-\s+[^-]{2,40}$", "", t).strip()
+                if t:
+                    titles.append(t)
+        except Exception as e:
+            print("[trend] signal fetch fail (ranking cholbe):", e)
+    if titles:
+        _trend_cache.update(ts=time.time(), titles=titles)
+        print(f"[trend] {len(titles)} trending signal titles")
+    return titles
+
+def trend_boost(item, titles):
+    """+boost if this story matches a currently-trending headline/keyword."""
+    if not titles or is_low_value(item):
+        return 0
+    mine = tokens(item["title"])
+    best = 0
+    for t in titles:
+        shared = mine & tokens(t)
+        if len(shared) >= 3:
+            best = max(best, 22)
+        elif len(shared) == 2 and any(any(c.isdigit() for c in w) or len(w) > 5 for w in shared):
+            best = max(best, 12)
+    return best
+
 def trend_score(item, now=None):
-    """Trending rank: recency + multi-source + keyword heat (Bagbul)."""
+    """Trending rank: real trending match + multi-source + heat + recency.
+    Recency fades in ~11h so yesterday's story cannot stay on top."""
     now = now or datetime.now(timezone.utc)
-    score = len(item.get("sources", [item.get("source")])) * 10
+    score = min(len(item.get("sources", [item.get("source")])), 3) * 8
     t = item["title"] + " " + item.get("summary", "")
-    score += sum(4 for k in HEAT_KEYS if k in t)
-    score += 6 if any(c.isdigit() for c in item["title"]) else 0
+    score += min(sum(4 for k in HEAT_KEYS if k in t), 16)
+    score += 4 if any(c.isdigit() for c in item["title"]) else 0
     ts = item.get("published_ts")
     if ts:
         age_h = max(0.0, (now.timestamp() - ts) / 3600)
-        score += max(0.0, 30 - age_h * 2)  # freshest ~30, fades in 15h
+        score += max(0.0, 32 - age_h * 3)
+        if age_h > 24:
+            score -= 25
+    else:
+        score += 8  # unknown date: neutral, not freshest
     if item.get("image"):
         score += 3
+    score += item.get("trend_boost", 0)
+    if is_low_value(item):
+        score -= 60
     return score
 
 def match_score(a, b):
@@ -229,12 +289,15 @@ def verify(items):
             if other["id"] == it["id"] or other["source"] == it["source"]:
                 continue
             score, shared = match_score(it, other)
-            if score >= 4 and len(shared) >= 3:
+            if score >= 5 and len(shared) >= 3:
                 srcs.add(other["source"])
         it["sources"] = sorted(srcs)
         it["verified"] = len(srcs) >= 2 or it["source"] in INDIA_SOURCES
         it["verify_note"] = ("2-source: " + ", ".join(it["sources"])) if len(srcs) >= 2 \
             else "India outlet lane"
+    titles = trending_titles()
+    for it in items:
+        it["trend_boost"] = trend_boost(it, titles)
     return items
 
 def load_state(path):
@@ -269,25 +332,36 @@ def select(mode, max_items, state):
     used = set(state["used_ids"])
     bn = [i for i in items if i["lang"] == "bn" and i["verified"]
           and category(i) != "drop"]
-    fresh=[i for i in bn if i["id"] not in used]
+    now_ts = datetime.now(timezone.utc).timestamp()
+    def recent(i):
+        ts = i.get("published_ts")
+        return not ts or now_ts - ts < 24 * 3600
+    fresh=[i for i in bn if i["id"] not in used and recent(i)
+           and not is_low_value(i)]
     if mode == "desher":
         pools=[[i for i in fresh if category(i)=="desher"],
                [i for i in fresh if category(i)=="world"],
-               [i for i in bn if category(i)=="desher"]]
+               [i for i in bn if category(i)=="desher" and recent(i)
+                and not is_low_value(i)]]
     elif mode == "world":
         pools=[[i for i in fresh if category(i)=="world"],
                [i for i in fresh if category(i)=="desher"],
-               [i for i in bn if category(i)=="world"]]
-    else:
-        pools=[fresh]
+               [i for i in bn if category(i)=="world" and recent(i)
+                and not is_low_value(i)]]
+    else:  # shorts/breaking: single most-trending fresh story first
+        pools=[fresh, [i for i in bn if recent(i) and not is_low_value(i)]]
     picked=[]
     for pool in pools:
-        pool.sort(key=lambda i:(0 if category(i)=="desher" else 1,-trend_score(i)))
+        pool.sort(key=lambda i:-trend_score(i))
         for it in pool:
             if any(it["id"]==p["id"] or match_score(it,p)[0]>=6 for p in picked):
                 continue
             picked.append(it)
             if len(picked)>=max_items: break
         if len(picked)>=max_items: break
+    picked.sort(key=lambda i:-trend_score(i))  # trending first: video+cards
+    for it in picked:
+        print(f"[trend] {trend_score(it):.0f} boost={it.get('trend_boost',0)}"
+              f" src={len(it.get('sources',[]))} {it['title'][:60]}")
     print(f"[select] {mode}: {len(picked)}/{max_items} items")
     return [_enrich(i) for i in picked]
