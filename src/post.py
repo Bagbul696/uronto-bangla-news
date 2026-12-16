@@ -17,6 +17,31 @@ from datetime import datetime, timezone, timedelta
 FB_PAGE_ID = "1482340651635075"  # Uronto Bangla
 
 
+def clip_credits(meta):
+    """Credit lines for raw/stock clips used in the video (Bagbul
+    2026-12-16: jar video use hobe, take credit dite hobe)."""
+    out = []
+    for c in meta.get("clip_credits") or []:
+        c = str(c).strip()
+        if c and c not in out:
+            out.append(c if c.lower().startswith("video credit")
+                       else "Video credit: " + c)
+    if not out:  # older meta: credits already in description footer
+        for line in (meta.get("description") or "").splitlines():
+            line = line.strip().lstrip("•🎥 ").strip()
+            if line.lower().startswith("video credit") and line not in out:
+                out.append(line)
+    return out
+
+
+def description_with_credits(meta):
+    desc = meta.get("description", "") or ""
+    missing = [c for c in clip_credits(meta) if c not in desc]
+    if missing:
+        desc += "\n\n🎥 " + "\n".join(missing)
+    return desc
+
+
 def _curl(args):
     r = subprocess.run(["curl", "-s"] + args, capture_output=True, text=True, timeout=600)
     return r.stdout
@@ -26,8 +51,13 @@ def telegram(meta, video_path):
     tok = os.environ.get("TELEGRAM_BOT_TOKEN")
     if not tok:
         print("[post] Telegram skipped: secret not set"); return "skipped"
+    credits = clip_credits(meta)
+    tail = ("\n🎥 " + "\n".join(credits) if credits else "") + \
+        "\n🌐 https://urontobangla.pages.dev\nhttps://t.me/urontobangla"
+    # Telegram caption cap 1024: title choto hobe, credit bad jabe na
+    caption = meta["title"][:max(0, 1024 - len(tail))] + tail
     out = _curl(["-F", "chat_id=@urontobangla", "-F", f"video=@{video_path}",
-                 "-F", f"caption={meta['title']}\n🌐 https://urontobangla.pages.dev\nhttps://t.me/urontobangla",
+                 "-F", f"caption={caption}",
                  f"https://api.telegram.org/bot{tok}/sendVideo"])
     print("[post] Telegram:", out[:200])
     d = json.loads(out or "{}")
@@ -70,7 +100,7 @@ def facebook(meta, video_path):
     out = _curl(["-F", "upload_phase=finish",
                  "-F", f"upload_session_id={sid}",
                  "-F", f"title={meta['title'][:255]}",
-                 "-F", f"description={meta.get('description','')}",
+                 "-F", f"description={description_with_credits(meta)}",
                  "-F", "published=true",
                  "-F", f"access_token={tok}", base])
     print("[post] Facebook finish:", out[:200], "video_id:", vid)
@@ -135,7 +165,7 @@ def youtube(meta, video_path):
         "https://oauth2.googleapis.com/token", data=data, timeout=60).read())
     access = tok["access_token"]
     body = {"snippet": {"title": meta["title"][:100],
-                        "description": meta.get("description", "")[:4900],
+                        "description": description_with_credits(meta)[:4900],
                         "tags": meta.get("tags", [])[:30],
                         "categoryId": "25", "defaultLanguage": "bn"},
             "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False}}
@@ -306,6 +336,7 @@ def retry_due():
                          f"GitHub Actions artifact theke download kore manual post koro.")
             continue
         meta = {"title": e["title"], "description": e.get("description", ""),
+                "clip_credits": e.get("clip_credits", []),
                 "video": e["video"], "mode": e.get("mode", "world"),
                 "items": e.get("items", [])}
         try:

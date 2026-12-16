@@ -172,16 +172,18 @@ def build(mode, max_items, outdir, state_path, dry_items=None):
         tacc += durs[i] if i == 0 else durs[i]
         mm, ss = divmod(int(tacc), 60)
         chapters.append(f"{mm:02d}:{ss:02d} {it['title'][:60]}")
-    # CC BY/BY-SA clip credits: description footer only, never on video
+    # Clip credits (Bagbul: jar video use hobe, take credit dite hobe):
+    # description/caption footer only, never burned on the video.
     clip_credits = []
     for i in sorted(brolls):
         cf = brolls[i][0] + ".credit.txt"
         if os.path.exists(cf):
-            clip_credits.append(open(cf).read().strip())
+            c = open(cf).read().strip()
+            if c and c not in clip_credits:
+                clip_credits.append(c)
     description = seo.description(items, mode, now, chapters)
     if clip_credits:
-        description += "\n\nFootage credits:\n" + "\n".join(
-            "• " + c for c in clip_credits)
+        description += "\n\n🎥 " + "\n".join(clip_credits)
     meta = {
         "built": True, "mode": mode, "video": os.path.basename(video),
         "clip_credits": clip_credits,

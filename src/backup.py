@@ -90,6 +90,7 @@ def enqueue(platform, meta, error, video_path=None):
         "video_path": video_path or "",
         "title": meta.get("title", ""),
         "description": meta.get("description", ""),
+        "clip_credits": meta.get("clip_credits", []),
         "thumbnail": meta.get("thumbnail", ""),
         "mode": meta.get("mode", ""),
         "items": meta.get("items", []),

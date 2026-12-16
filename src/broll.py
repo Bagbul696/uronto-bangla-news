@@ -124,12 +124,15 @@ def licence_ok(text):
 
 
 def _credit(dest, title, artist, licence, url):
-    """Sidecar credit file; main.py puts these in the description footer."""
+    """Sidecar credit file; main.py/post.py put these in the video
+    description/caption (Bagbul 2026-12-16: jar video use hobe, take
+    credit dite hobe -- every clip, not only CC BY)."""
     try:
-        line = " — ".join(x for x in [title.replace("File:", "").strip(),
+        line = " — ".join(x for x in [(title or "").replace("File:", "").strip(),
                                        (artist or "").strip(),
                                        (licence or "").strip(), url] if x)
-        open(dest + ".credit.txt", "w").write(line)
+        if line:
+            open(dest + ".credit.txt", "w").write("Video credit: " + line)
     except Exception:
         pass
 
@@ -144,7 +147,12 @@ def direct_raw(item, dest):
     if host not in _FREE_HOSTS and not licence_free(item.get("video_licence", "")):
         print(f"[broll] direct clip host {host} not free/public -> skip (copyright)")
         return None
-    return _download(url, dest)
+    if _download(url, dest):
+        _credit(dest, item.get("video_title") or item["title"],
+                item.get("video_credit") or item.get("video_artist") or host,
+                item.get("video_licence", ""), url)
+        return dest
+    return None
 
 
 def _commons_videos(search, limit=8):
@@ -242,7 +250,11 @@ def pexels(query, dest):
         files = sorted(v["video_files"], key=lambda f: abs((f.get("width") or 0) - 1280))
         for f in files:
             if f["file_type"] == "video/mp4" and (f.get("width") or 0) >= 640:
-                return _download(f["link"], dest)
+                if _download(f["link"], dest):
+                    _credit(dest, query, v.get("user", {}).get("name", ""),
+                            "Pexels", v.get("url", ""))
+                    return dest
+                return None
     return None
 
 
@@ -318,6 +330,10 @@ def fetch(item, workdir, idx, size=(1920, 1080)):
                ("stock-pexels", lambda: pexels(q, raw_path)),
                ("stock-wikimedia", lambda: wikimedia(q, raw_path))]
     for name, fn in sources:
+        # stale sidecar from a previous source/run must not credit wrong clip
+        for p in (raw_path + ".credit.txt", dest + ".credit.txt"):
+            if os.path.exists(p):
+                os.remove(p)
         try:
             if not fn():
                 continue

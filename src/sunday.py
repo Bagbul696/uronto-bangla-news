@@ -279,6 +279,8 @@ def build(outdir, story_id=None, sample=False, mark=True, web=True):
         dest = os.path.join(work, f"broll{i}.mp4")
         clip = None
         for fn in (broll.pexels, broll.wikimedia):
+            if os.path.exists(dest + ".credit.txt"):
+                os.remove(dest + ".credit.txt")  # stale credit na
             try:
                 if fn(story.get("image_query", "nature landscape"), dest):
                     clip = dest; break
@@ -402,6 +404,13 @@ def build(outdir, story_id=None, sample=False, mark=True, web=True):
             mm, ss = divmod(int(tacc), 60)
             chapters_ts.append(f"{mm:02d}:{ss:02d} {g['heading']}")
         tacc += durs[i]
+    clip_credits = []
+    for i in sorted(brolls):
+        cf = brolls[i][0] + ".credit.txt"
+        if os.path.exists(cf):
+            c = open(cf).read().strip()
+            if c and c not in clip_credits:
+                clip_credits.append(c)
     meta = {
         "built": True, "mode": "sunday", "story_id": story["id"],
         "video": os.path.basename(video),
@@ -410,7 +419,9 @@ def build(outdir, story_id=None, sample=False, mark=True, web=True):
         "title": viral_title(story, now),
         "thumbnail_text": story["thumbnail_text"],
         "topics": [story["category"], story["theme"]],
-        "description": description(story, now, chapters_ts),
+        "clip_credits": clip_credits,
+        "description": description(story, now, chapters_ts) + (
+            "\n\n🎥 " + "\n".join(clip_credits) if clip_credits else ""),
         "tags": (["Uronto Bangla", "sunday special", "bangla story",
                   "রবিবারের গল্প", "inspirational story bangla",
                   "true story bangla", "bangla golpo"] +
