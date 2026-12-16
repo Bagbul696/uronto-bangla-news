@@ -15,9 +15,13 @@ VOICE_A = {
     # same approved Voice A speaker, slower than the 1.02 Somoy pace
     # (fast pace was swallowing words), longer sentence pauses,
     # lower duration-noise so words do not rush/clip.
-    "length_scale": 1.12, "sentence_silence": 0.40,
-    "noise_scale": 0.60, "noise_w_scale": 0.65,
-    "label": "Voice A piper speaker 0 clear-slow (clarity pass 2026-12-16)",
+    "length_scale": 1.12, "sentence_silence": 0.05,
+    # Pace pass 2026-12-16 (Bagbul: "kothao jore, kothao aste"):
+    # measured sentence pace varied 6.2-7.9 units/sec. Lower duration
+    # noise + per-sentence tempo normalization to a fixed pace below.
+    "noise_scale": 0.60, "noise_w_scale": 0.50,
+    "target_units_per_sec": 7.4, "pause_sec": 0.35,
+    "label": "Voice A piper speaker 0 clear-even-pace (pace pass 2026-12-16)",
 }
 
 def run(cmd, **kw):
@@ -140,6 +144,55 @@ def split_sentences(text):
             out.append(sent)
     return out or [text]
 
+def _speech_units(sent):
+    """Syllable-ish count: Bengali letters without vowel signs/marks.
+    Raw char count overweights matra-heavy words and skews pace math."""
+    import unicodedata
+    return max(1, sum(1 for c in sent
+                      if unicodedata.category(c) not in ("Mn", "Mc", "Me")
+                      and not c.isspace() and c not in "।,!?"))
+
+def _even_pace(chunk, sent):
+    """Natural anchor pace (Bagbul 2026-12-16, ref ABP Suman De):
+    jore jaygay jore, aste jaygay aste - NOT robotic even pace.
+    Short punchy/headline sentences run faster, long explanatory ones
+    slower; only extreme rush/drag is pulled back (60% toward target,
+    so natural variation survives). Trim Piper's variable edge silence
+    first so pauses are controlled, not random."""
+    units = _speech_units(sent)
+    if units <= 22:
+        target = 7.9   # headline/punch line: energetic, faster
+    elif units >= 45:
+        target = 7.0   # long explanation: measured, slower
+    else:
+        target = VOICE_A["target_units_per_sec"]
+    out = chunk + ".pace.wav"
+    trim = ("silenceremove=start_periods=1:start_threshold=-45dB,"
+            "areverse,silenceremove=start_periods=1:start_threshold=-45dB,"
+            "areverse")
+    r = run(["ffmpeg", "-y", "-v", "error", "-i", chunk, "-af", trim, out])
+    if r.returncode != 0 or not os.path.exists(out) or os.path.getsize(out) < 2000:
+        return chunk
+    try:
+        dur = duration(out)
+    except Exception:
+        return out
+    if dur < 0.4:
+        return out
+    actual = units / dur
+    # partial correction only: keep 40% of natural deviation
+    factor = (target / actual) ** 0.6
+    factor = max(0.85, min(1.18, factor))
+    print(f"[tts] pace {actual:.2f} units/s target {target} -> factor {factor:.2f}")
+    if abs(factor - 1.0) < 0.03:
+        return out
+    out2 = chunk + ".pace2.wav"
+    r = run(["ffmpeg", "-y", "-v", "error", "-i", out,
+             "-af", f"atempo={factor:.3f}", out2])
+    if r.returncode == 0 and os.path.exists(out2) and os.path.getsize(out2) > 2000:
+        return out2
+    return out
+
 def edge_tts(text, out_mp3):
     r = run([sys.executable, "-m", "edge_tts", "--voice", "bn-BD-PradeepNeural",
              "--rate=-5%", "--pitch=-10Hz", "--text", text, "--write-media", out_mp3])
@@ -185,25 +238,29 @@ def piper_tts(text, out_wav, workdir):
                             "--output_file", cp],
                            input=sent.encode(), capture_output=True)
         if r.returncode == 0 and os.path.exists(cp) and os.path.getsize(cp) > 2000:
-            chunks.append(cp)
+            chunks.append((_even_pace(cp, sent), sent))
         else:
             print("[tts] chunk failed, skipped:", sent[:50])
     if not chunks:
         print("[tts] piper FAILED all chunks")
         return False
     if len(chunks) == 1:
-        import shutil; shutil.copy(chunks[0], raw)
+        import shutil; shutil.copy(chunks[0][0], raw)
     else:
-        # explicit 0.30s pause between sentences (concat copy of
-        # piper chunks alone gives uneven, rushed joins)
-        sil = out_wav + ".sil.wav"
-        run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi",
-             "-i", "anullsrc=r=22050:cl=mono", "-t", "0.30", sil])
+        # Anchor-style pauses: longer breath after a short punchy line
+        # (let it land), shorter inside flowing explanation.
         lst = out_wav + ".concat.txt"
         with open(lst, "w") as f:
-            for i, c in enumerate(chunks):
-                if i and os.path.exists(sil):
-                    f.write(f"file '{os.path.abspath(sil)}'\n")
+            for i, (c, sent) in enumerate(chunks):
+                if i:
+                    prev = chunks[i - 1][1]
+                    pause = 0.50 if _speech_units(prev) <= 22 else VOICE_A["pause_sec"]
+                    sil = f"{out_wav}.sil{i}.wav"
+                    run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi",
+                         "-i", "anullsrc=r=22050:cl=mono", "-t",
+                         str(pause), sil])
+                    if os.path.exists(sil):
+                        f.write(f"file '{os.path.abspath(sil)}'\n")
                 f.write(f"file '{os.path.abspath(c)}'\n")
         r = run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0",
                  "-i", lst, "-c", "copy", raw])
