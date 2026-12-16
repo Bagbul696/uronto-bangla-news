@@ -6,6 +6,10 @@ import argparse, json, os, re, subprocess, sys
 from datetime import datetime, timezone, timedelta
 sys.path.insert(0, os.path.dirname(__file__))
 import feeds, render, tts, audio, broll, seo, selfimprove, backup, rewrite, card, export_web
+try:
+    import control
+except Exception:
+    control=None
 
 IST = timezone(timedelta(hours=5, minutes=30))
 ROOT = os.path.join(os.path.dirname(__file__), "..")
@@ -60,11 +64,12 @@ def _shorts_scene(W,H,it,datebar,i,total):
     img.alpha_composite(render.headline_top_overlay(W,H,it,datebar,i,total))
     return img.convert("RGB")
 
-def build(mode, max_items, outdir, state_path, dry_items=None):
+def build(mode, max_items, outdir, state_path, dry_items=None, light=False):
     os.makedirs(outdir, exist_ok=True)
     work = os.path.join(outdir, "work"); os.makedirs(work, exist_ok=True)
     try:
-        export_web.export()
+        if not light:
+            export_web.export()
     except Exception as e:
         print("[web] export failed (video cholbe):", e)
     state = feeds.load_state(state_path)
@@ -211,10 +216,11 @@ def build(mode, max_items, outdir, state_path, dry_items=None):
         "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", video]
     subprocess.run(cmd, check=True)
     thumb = os.path.join(outdir, f"uronto-{mode}-{stamp}-thumb.jpg")
-    render.thumbnail(items[0], datebar, mode).save(thumb, quality=90)
+    if not light:
+        render.thumbnail(items[0], datebar, mode).save(thumb, quality=90)
     # viral news cards (1080x1080 + 1080x1350) for top stories
     try:
-        cards = card.make_cards(items, mode, now, datebar, outdir, stamp)
+        cards = [] if light else card.make_cards(items, mode, now, datebar, outdir, stamp)
     except Exception as e:
         print("[card] failed, video unaffected:", e); cards = []
     # chapters from scene durations (intro = scene 0)
@@ -252,7 +258,8 @@ def build(mode, max_items, outdir, state_path, dry_items=None):
         "created_ist": now.isoformat(),
     }
     json.dump(meta, open(os.path.join(outdir, "result.json"), "w"), ensure_ascii=False, indent=1)
-    try: selfimprove.log_build(meta, items)
+    try:
+        if not light: selfimprove.log_build(meta, items)
     except Exception as e: print("[selfimprove] log failed", e)
     state["used_ids"] += [it["id"] for it in items]
     feeds.save_state(state_path, state)
@@ -266,6 +273,10 @@ if __name__ == "__main__":
     ap.add_argument("--out", default="out")
     ap.add_argument("--state", default=os.path.join(ROOT, "state", "used.json"))
     a = ap.parse_args()
+    if control and os.environ.get("GITHUB_EVENT_NAME")=="schedule":
+        _slot="slot_"+datetime.now(IST).strftime("%H")
+        if not control.on("schedule") or not control.on(_slot):
+            print("[control] Admin panel schedule OFF — ei slot skip"); sys.exit(0)
     if backup.kill_switch_on():
         print("[backup] KILL SWITCH on — build bondho (BACKUP.md dekho)")
         os.makedirs(a.out, exist_ok=True)

@@ -11,7 +11,11 @@ YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET, YOUTUBE_REFRESH_TOKEN.
 Optional: TELEGRAM_ALERT_CHAT_ID (alert message pete)."""
 import json, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(__file__))
-import backup, telegram_text
+import backup
+try:
+    import control
+except Exception:
+    control=None, telegram_text
 from datetime import datetime, timezone, timedelta
 
 FB_PAGE_ID = "1482340651635075"  # Uronto Bangla
@@ -308,6 +312,8 @@ CARD_PLATFORMS = {"telegram_card": telegram_card, "facebook_card": facebook_card
 
 
 def post_all(meta, outdir):
+    if control and not control.on("posting"):
+        print("[post] Admin panel: posting OFF"); return {"panel_off": True}
     if backup.kill_switch_on():
         print("[post] KILL SWITCH on — post bondho")
         return {"kill_switch": True}
@@ -315,6 +321,8 @@ def post_all(meta, outdir):
     video_path = os.path.join(outdir, meta["video"])
     results = {}
     for name, fn in PLATFORMS.items():
+        if control and not control.on(name):
+            results[name]="panel_off"; continue
         try:
             results[name] = fn(meta, video_path)
         except Exception as e:

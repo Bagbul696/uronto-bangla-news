@@ -8,6 +8,10 @@ when BOTH URONTO_EDGE_VOICE=1 and URONTO_EDGE_APPROVED=1 are set, so an
 accidental env var can never silently replace the chosen voice.
 """
 import os, re, subprocess, sys
+try:
+    import control as _ctl
+except Exception:
+    _ctl=None
 
 VOICE_A = {
     "engine": "piper", "model": "bn_BD-google-medium", "speaker": 0,
@@ -23,6 +27,15 @@ VOICE_A = {
     "target_units_per_sec": 7.4, "pause_sec": 0.35,
     "label": "Voice A piper speaker 0 clear-even-pace (pace pass 2026-12-16)",
 }
+# Admin panel voice control (Bagbul panel theke speaker/pace bodlabe)
+if _ctl:
+    try:
+        _sp=_ctl.val("voice_speaker")
+        if _sp is not None: VOICE_A["speaker"]=int(_sp)
+        _pace=str(_ctl.val("voice_pace","anchor"))
+        if _pace=="slow": VOICE_A.update(length_scale=1.22,target_units_per_sec=6.8,pause_sec=0.45)
+        elif _pace=="fast": VOICE_A.update(length_scale=1.02,target_units_per_sec=8.0,pause_sec=0.25)
+    except Exception as e: print("[control] voice setting skip:",e)
 
 def run(cmd, **kw):
     print("+", " ".join(cmd[:6]), "...")
