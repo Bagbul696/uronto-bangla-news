@@ -54,14 +54,17 @@ def build(mode, max_items, outdir, state_path, dry_items=None):
     scene_files = []
     for i, img in enumerate(scenes):
         p = os.path.join(work, f"scene{i}.png"); img.save(p); scene_files.append(p)
-    # stock B-roll per story (free, no press clips); overlay PNG over clip
+    # Raw news clip 3-4s halka-edit (legal/public source only) else stock;
+    # clip plays first seconds, then story photo Ken Burns under overlay.
     brolls = {}
     for i, it in enumerate(items, 1):
-        clip = broll.fetch(it, work, i)
+        clip = broll.fetch(it, work, i, size=(W, H))
         if clip:
             ov = os.path.join(work, f"overlay{i}.png")
             render.story_overlay(W, H, it, datebar, i, len(items)).save(ov)
-            brolls[i] = (clip, ov)
+            still = os.path.join(work, f"still{i}.png")
+            render.photo_base(W, H, it).save(still)
+            brolls[i] = (clip, ov, still)
     tick, tick_w = render.ticker_strip([it["title"] for it in items])
     tick_path = os.path.join(work, "ticker.png"); tick.save(tick_path)
     # voice per part
@@ -78,7 +81,8 @@ def build(mode, max_items, outdir, state_path, dry_items=None):
     for i, p in enumerate(scene_files):
         if i in brolls:
             scene_input_idx[i] = len([x for x in inputs if x == "-i"])
-            inputs += ["-stream_loop", "-1", "-i", brolls[i][0], "-loop", "1", "-i", brolls[i][1]]
+            inputs += ["-i", brolls[i][0], "-loop", "1", "-i", brolls[i][1],
+                       "-loop", "1", "-i", brolls[i][2]]
         else:
             scene_input_idx[i] = len([x for x in inputs if x == "-i"])
             inputs += ["-loop", "1", "-i", p]
@@ -92,9 +96,22 @@ def build(mode, max_items, outdir, state_path, dry_items=None):
     for i, d in enumerate(durs):
         ii = scene_input_idx[i]
         if i in brolls:
-            fc.append(f"[{ii}:v]scale={W}:{H}:force_original_aspect_ratio=increase,"
-                      f"crop={W}:{H},fps=24,trim=duration={d:.2f},setpts=PTS-STARTPTS,"
-                      f"eq=brightness=-0.18:saturation=0.9,setsar=1[bg{i}]")
+            # raw/stock clip first 3-4s (muted in broll.py), then photo
+            seg = min(broll.RAW_SECONDS, d)
+            fc.append(f"[{ii}:v]scale={W}:{H},fps=24,trim=duration={seg:.2f},"
+                      f"setpts=PTS-STARTPTS,eq=brightness=-0.08:saturation=1.0,"
+                      f"setsar=1[clip{i}]")
+            if d - seg > 0.6:
+                rest = d - seg + 0.5
+                fc.append(f"[{ii+2}:v]scale={int(W*1.08)}:{int(H*1.08)},"
+                          f"crop={W}:{H}:x='(in_w-out_w)*min(t/{rest:.2f}\\,1)'"
+                          f":y='(in_h-out_h)/2',fps=24,trim=duration={rest:.2f},"
+                          f"setpts=PTS-STARTPTS,setsar=1[still{i}]")
+                fc.append(f"[clip{i}][still{i}]xfade=transition=fade:duration=0.5"
+                          f":offset={seg-0.5:.2f},trim=duration={d:.2f},"
+                          f"setpts=PTS-STARTPTS[bg{i}]")
+            else:
+                fc.append(f"[clip{i}]trim=duration={d:.2f},setpts=PTS-STARTPTS[bg{i}]")
             fc.append(f"[bg{i}][{ii+1}:v]overlay=0:0,setsar=1[v{i}]")
         else:
             fc.append(f"[{ii}:v]scale={int(W*1.08)}:{int(H*1.08)},"
@@ -155,14 +172,25 @@ def build(mode, max_items, outdir, state_path, dry_items=None):
         tacc += durs[i] if i == 0 else durs[i]
         mm, ss = divmod(int(tacc), 60)
         chapters.append(f"{mm:02d}:{ss:02d} {it['title'][:60]}")
+    # CC BY/BY-SA clip credits: description footer only, never on video
+    clip_credits = []
+    for i in sorted(brolls):
+        cf = brolls[i][0] + ".credit.txt"
+        if os.path.exists(cf):
+            clip_credits.append(open(cf).read().strip())
+    description = seo.description(items, mode, now, chapters)
+    if clip_credits:
+        description += "\n\nFootage credits:\n" + "\n".join(
+            "• " + c for c in clip_credits)
     meta = {
         "built": True, "mode": mode, "video": os.path.basename(video),
+        "clip_credits": clip_credits,
         "thumbnail": os.path.basename(thumb), "duration_sec": round(total, 1),
         "voice": voice_names[0],
         "title": seo.viral_title(items, mode, now),
         "thumbnail_text": seo.thumbnail_text(items, mode),
         "topics": seo.topics_of(items),
-        "description": seo.description(items, mode, now, chapters),
+        "description": description,
         "tags": seo.tags(items, mode),
         "cards": cards,
         "items": [{"title": it["title"], "summary": it.get("summary", "")} for it in items],
