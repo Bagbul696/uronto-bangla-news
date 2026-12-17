@@ -112,3 +112,4 @@
 {"ts": "2026-12-17T09:30:18.457636+00:00", "kind": "retry-no-video", "message": "facebook_card retry: card-desher-20261215-1611-1-1080x1350.png file nai. GitHub Actions artifact theke download kore manual post koro."}
 {"ts": "2026-12-17T09:30:18.457662+00:00", "kind": "retry-no-video", "message": "facebook_card retry: card-desher-20261215-1611-2-1080x1350.png file nai. GitHub Actions artifact theke download kore manual post koro."}
 {"ts": "2026-12-17T09:30:18.457692+00:00", "kind": "retry-no-video", "message": "facebook_card retry: card-desher-20261215-1611-3-1080x1350.png file nai. GitHub Actions artifact theke download kore manual post koro."}
+{"ts": "2026-12-17T09:37:40.801261+00:00", "kind": "live-failed", "message": "YouTube live session fail: [Errno 32] Broken pipe"}
