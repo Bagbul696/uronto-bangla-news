@@ -49,4 +49,11 @@ jobs:
           git config user.email "bot@urontobangla.local"
           git add state/live_used.json state/alerts.jsonl || true
           git diff --cached --quiet || git commit -m "state: live $(date -u +%FT%TZ)"
-          git push || true
+          # Session ran up to 5h45m; bulletin workflows may have pushed
+          # meanwhile, so a plain push is rejected non-fast-forward and
+          # the dedupe state was silently lost (`|| true`) — next
+          # session then repeated old stories (Bagbul, 2026-12-17).
+          # Rebase onto latest main and retry instead of dropping it.
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && break || sleep 10
+          done
