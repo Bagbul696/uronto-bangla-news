@@ -1,412 +1,506 @@
 {
- "updated": "2026-12-16T07:51:46.261115+05:30",
+ "updated": "2026-12-17T13:08:00.426353+05:30",
  "items": [
   {
-   "id": "08cb2ae22ab8582e",
-   "title": "IPL Auction 2027 LIVE Updates: বেলা ১১ টায় শুরু আইপিএল নিলাম, কোথায় নজর রাখবেন লাইভ আপডেটের জন্য",
-   "summary": "",
+   "id": "921e2ba362d43036",
+   "title": "স্ট্র্যান্ড রোডে শিপিং কর্পোরেশন অফ ইন্ডিয়া ভবনে ভয়াবহ আগুন, আটকে বহু! ঘটনাস্থলে দমকলের একাধিক ইঞ্জিন",
+   "summary": "কলকাতার স্ট্র্যান্ড রোডে শিপিং কর্পোরেশন অফ ইন্ডিয়ার ভবনে ভয়াবহ আগুন। বহু ব্যক্তি আটকে, দমকলের উদ্ধার অভিযান চলছে। বিস্তারিত পড়ুন।",
    "category": "desher",
-   "image": "",
-   "trend": 65.0,
+   "image": "https://cdn.bartamanpatrika.com/images/2026/12/17/v6nyWykBTv2pN81E_og.png",
+   "trend": 89.9,
    "tags": [
-    "khela",
+    "kolkata",
     "desh"
    ],
-   "published": "2026-12-16T02:01:10+00:00"
+   "published": "2026-12-17T05:35:46+00:00"
   },
   {
-   "id": "f4fc457a992c75f1",
-   "title": "আরও কমল তাপমাত্রা, এক রাতেই কলকাতার পারদ নামল ৬ ডিগ্রি, ঠান্ডায় কালিম্পংকে টপকে গেল সিউড়ি",
-   "summary": "",
+   "id": "fc15971336fc4ecb",
+   "title": "স্ট্র্যান্ড রোডে নির্বাচন কমিশনের অফিসে বিধ্বংসী আগুন! অকুস্থলে দমকল ও কেন্দ্রীয় বাহিনী",
+   "summary": "কলকাতা: বৃহস্পতিবার সকালেই বড়সড় অগ্নিকাণ্ডের ঘটনায় চাঞ্চল্য ছড়াল কলকাতার অফিসপাড়ায়। ১৩ নম্বর স্ট্র্যান্ড রোডের একটি বহুতলে আগুন লাগাকে কেন্দ্র করে আতঙ্ক ছড়ায়। এই ভবনেই রয়েছে নির্বাচন কমিশনের দফতর।…।",
    "category": "desher",
-   "image": "https://cf-images.assettype.com/eisamay/2026-12-15/flhuflai/iStock-1195423447-4.jpg",
-   "trend": 61.5,
+   "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/kolkata-fire.jpg",
+   "trend": 84.3,
+   "tags": [
+    "kolkata",
+    "rajneeti",
+    "desh"
+   ],
+   "published": "2026-12-17T05:04:04+00:00"
+  },
+  {
+   "id": "f5a37df63117f8c7",
+   "title": "চিনাকুড়ি কয়লাখনি বিপর্যয়ে আরও ১৫ দেহের সন্ধান! বিষাক্ত গ্যাসে থমকে উদ্ধারকাজ",
+   "summary": "আসানসোল: আসানসোলের চিনাকুড়ি কয়লাখনি বিপর্যয়ে মৃতের সংখ্যা আরও বাড়ার আশঙ্কা। বৃহস্পতিবার, ১৭ ডিসেম্বর খনির ভিতরে নতুন করে ১৫টি দেহের সন্ধান মিলেছে। রবিবারের বিস্ফোরণের পর থেকে ভূগর্ভে আটকে পড়া…।",
+   "category": "desher",
+   "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/kulti3.jpg",
+   "trend": 77.6,
+   "tags": [
+    "desh"
+   ],
+   "published": "2026-12-17T06:09:08+00:00"
+  },
+  {
+   "id": "5d68e69021d75c87",
+   "title": "সাতসকালে কলকাতায় নির্বাচন কমিশনের দপ্তরের বহুতলে আগুন, আটকে একাধিক",
+   "summary": "আগুন নেভাতে দমকলের একাধিক ইঞ্জিন কাজ করছে।",
+   "category": "desher",
+   "image": "https://www.sangbadpratidin.in/wp-content/uploads/2026/12/fire-3-118x66.jpg",
+   "trend": 75.4,
+   "tags": [
+    "kolkata",
+    "rajneeti",
+    "desh"
+   ],
+   "published": "2026-12-17T04:45:22+00:00"
+  },
+  {
+   "id": "e69cc734fd1db96d",
+   "title": "চিনাকুড়ি খনি বিপর্যয়ে ধৃত আরও এক, গ্রেপ্তার ম্যানেজার রাকেশ গড়াই",
+   "summary": "",
+   "category": "world",
+   "image": "https://cf-images.assettype.com/eisamay/2026-12-17/9cj152i3/Asansol-Mine-Blast",
+   "trend": 72.5,
+   "tags": [
+    "bidesh"
+   ],
+   "published": "2026-12-17T04:48:26+00:00"
+  },
+  {
+   "id": "f5c5f5dbc3b4682f",
+   "title": "Meta AI : Meta আনল আপনার ব্যক্তিগত এজেন্ট, এক চ্যাটেই ফ্লাইট বুকিং থেকে খাবার অর্ডার করে দেবে Muse AI",
+   "summary": "Meta আনল আপনার ব্যক্তিগত এজেন্ট, এক চ্যাটেই ফ্লাইট বুকিং থেকে খাবার অর্ডার করে দেবে Muse AI।",
+   "category": "desher",
+   "image": "https://feeds.abplive.com/onecms/images/uploaded-images/2026/12/17/052306acf7bad86238d4b0591009553d1797485755818223_original.png",
+   "trend": 69.9,
+   "tags": [
+    "desh"
+   ],
+   "published": "2026-12-17T05:36:28+00:00"
+  },
+  {
+   "id": "28cb1a7e756933ce",
+   "title": "মরশুমের শীতলতম দিন কলকাতায়, ১২ ডিগ্রির ঘরে নামল পারদ, তুষারপাতের সম্ভাবনা দার্জিলিংয়ে",
+   "summary": "আগামী কয়েকদিন শহরে শীতের এরকমই দাপট থাকবে বলে জানিয়েছে আলিপুর আবহাওয়া দপ্তর।",
+   "category": "desher",
+   "image": "",
+   "trend": 68.6,
    "tags": [
     "kolkata",
     "abhawa",
     "desh"
    ],
-   "published": "2026-12-15T23:51:29+00:00"
+   "published": "2026-12-17T04:49:07+00:00"
   },
   {
-   "id": "91ffa72485e09179",
-   "title": "বড়দিনের আগেই শূন্য ডিগ্রিতে নামল দার্জিলিংয়ের পারদ, ঠান্ডায় কাঁপছে পাহাড় থেকে সমতল",
-   "summary": "",
+   "id": "4eaf30b9aba8d434",
+   "title": "স্ট্র্যান্ড রোডের বহুতলে এখনও জ্বলছে আগুন, প্রাণের ঝুঁকি নিয়ে উদ্ধারকাজ দমকলকর্মীদের",
+   "summary": "ইতিমধ্যেই ঘটনাস্থলে পৌঁছেছে দমকল প্রতিমন্ত্রী কৌশিক চৌধুরী।",
    "category": "desher",
-   "image": "https://cf-images.assettype.com/eisamay/2026-12-16/ltz6o5j4/iStock-2155250305.jpg",
-   "trend": 60.7,
+   "image": "https://www.sangbadpratidin.in/wp-content/uploads/2026/12/inside-4-118x66.jpg",
+   "trend": 67.4,
    "tags": [
+    "rajneeti",
     "desh"
    ],
-   "published": "2026-12-16T00:56:16+00:00"
+   "published": "2026-12-17T05:26:04+00:00"
   },
   {
-   "id": "1f8e703f3ee15f28",
-   "title": "পর পর সাতটি দেহ উদ্ধার কুলটির খনি থেকে! চেনার মতো অবস্থায় নেই, বাইরে স্বজনদের বিক্ষোভ, পুলিশের সঙ্গে ধস্তাধস্তি",
-   "summary": "",
-   "category": "desher",
-   "image": "",
-   "trend": 46.3,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-16T01:47:45+00:00"
-  },
-  {
-   "id": "2ed7ebb56d284e9d",
-   "title": "Chinakuri Mine Tragedy: চিনাকুড়ির অভিশপ্ত খনি থেকে উদ্ধার আরও দেহ, মৃত বেড়ে ৭, শনাক্ত করাও যাচ্ছে না হতভাগ্য শ্রমিকদের",
-   "summary": "",
-   "category": "world",
-   "image": "",
-   "trend": 45.7,
-   "tags": [
-    "bidesh"
-   ],
-   "published": "2026-12-16T01:35:00+00:00"
-  },
-  {
-   "id": "3604c6b4410e88e8",
-   "title": "অপেক্ষা, হাহাকার, অপেক্ষা, সুড়ঙ্গ পথে পদে পদে বাধার মুখে উদ্ধারকাজ",
-   "summary": "",
-   "category": "desher",
-   "image": "https://cf-images.assettype.com/eisamay/2026-12-14/sr8bl2tf/COAL-BLUST.webp",
-   "trend": 43.4,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-16T01:09:05+00:00"
-  },
-  {
-   "id": "36a456ac94298a7f",
-   "title": "উস্কানিমূলক পোস্টার- প্রচার নয়, রাতে বহিরাগতদের প্রবেশেও নিষেধাজ্ঞা! যাদবপুরে শান্তি-শৃঙ্খলা বজায় রাখতে কড়া নির্দেশিকা",
+   "id": "00de05242a4c3aef",
+   "title": "CEO দফতরেও ছড়াল আগুন, মই দিয়ে আটকদের উদ্ধার, স্ট্র্যান্ড রোডে দমকলকে সাহায্য কেন্দ্রীয় বাহিনীর",
    "summary": "",
    "category": "desher",
    "image": "",
-   "trend": 41.3,
+   "trend": 66.6,
    "tags": [
     "desh"
    ],
-   "published": "2026-12-16T01:27:00+00:00"
+   "published": "2026-12-17T06:31:00+00:00"
   },
   {
-   "id": "20892889bea7141a",
-   "title": "আজকের পঞ্জিকা: শুক্লা সপ্তমীতে বজ্র যোগের প্রভাব, কখন থাকবে সবচেয়ে শুভ সময়?",
-   "summary": "",
-   "category": "desher",
-   "image": "https://cf-images.assettype.com/eisamay/2026-12-15/rm5fvj9z/Today-Panchang.webp",
-   "trend": 41.2,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-16T01:45:00+00:00"
-  },
-  {
-   "id": "730ada7d63cc0202",
-   "title": "চুল কেনার নাম করে ডেকে এনে প্রতারণা, গ্রেপ্তার এক",
-   "summary": "",
-   "category": "desher",
-   "image": "https://cf-images.assettype.com/eisamay/2026-09-17/384j7xq2/Arrest",
-   "trend": 40.8,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-16T01:37:36+00:00"
-  },
-  {
-   "id": "f249b89651fbf01a",
-   "title": "কলকাতায় সলমন-রজনীকান্ত, চলচ্চিত্র উৎসব শুরুর আগের রাতেই পৌঁছলেন শহরে",
-   "summary": "কী পরেছিলেন ভাইজান ও থালাইভা?।",
-   "category": "desher",
-   "image": "https://www.sangbadpratidin.in/wp-content/uploads/2026/12/salman-inside-118x66.jpg",
-   "trend": 40.5,
-   "tags": [
-    "kolkata",
-    "desh"
-   ],
-   "published": "2026-12-15T18:11:03+00:00"
-  },
-  {
-   "id": "5f29ac2f4d81f8e8",
-   "title": "মুনাফাই মোক্ষ, সব তাই ডোন্ট কেয়ার! কোথায় সুরক্ষা?",
-   "summary": "",
-   "category": "desher",
-   "image": "https://cf-images.assettype.com/eisamay/2026-12-16/3ojmwglg/20261214093L.jpg",
-   "trend": 39.9,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-16T01:19:31+00:00"
-  },
-  {
-   "id": "12462e8ce10b854f",
-   "title": "Schools | Biometric attendance means surveillance",
-   "summary": "",
+   "id": "d457970a1574d488",
+   "title": "কোনও লিগেই খেলতে পারবেন না আইপিএল থেকে নাম তোলা ক্রিকেটাররা! বিরাট পদক্ষেপ বিসিসিআইয়ের",
+   "summary": "আইপিএল থেকে সরে দাঁড়ানো ক্রিকেটারদের বিরুদ্ধে কড়া অবস্থান পদক্ষেপ করার কথা ঘোষণা করলেন ভারতীয় বোর্ড সচিব দেবজিৎ সইকিয়া।",
    "category": "desher",
    "image": "",
-   "trend": 38.9,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-16T02:00:19+00:00"
-  },
-  {
-   "id": "b6d15a804ad366bd",
-   "title": "RCB-র মালিকানায় TVS Motor-এর বিনিয়োগ, IPL-এ নতুন ইনিংস শুরু সংস্থার",
-   "summary": "নয়াদিল্লি: ইন্ডিয়ান প্রিমিয়ার লিগে (IPL) প্রথমবারের মতো বিনিয়োগ করতে চলেছে TVS Motor Company। তবে সরাসরি কোনও ক্রিকেট দল কিনছে না দেশের অন্যতম বড় এই টু-হুইলার ও থ্রি-হুইলার নির্মাতা…।",
-   "category": "desher",
-   "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/tvs-motor-investment-rcb-ownership-times-cricket-ipl.jpg",
-   "trend": 38.4,
+   "trend": 66.6,
    "tags": [
     "desh",
     "khela"
    ],
-   "published": "2026-12-15T23:30:07+00:00"
+   "published": "2026-12-17T06:50:49+00:00"
   },
   {
-   "id": "c688715fa7914dad",
-   "title": "ঘুষ নিতে গিয়ে গ্রেপ্তার, শিলিগুড়িতে নির্মাণ সহায়কের দুর্নীতি",
-   "summary": "",
+   "id": "fb3521a392007534",
+   "title": "ভারত-ইইউ চুক্তিতে চাপে পাকিস্তান-বাংলাদেশ, ইউরোপের বাজারে বাড়বে ভারতের দাপট?",
+   "summary": "ব্রাসেলস: ব্রাসেলসে বুধবার (১৬ ডিসেম্বর) স্বাক্ষরিত হল বহু প্রতীক্ষিত ভারত-ইউরোপীয় ইউনিয়ন (ইইউ) মুক্ত বাণিজ্য চুক্তি (এফটিএ)। আন্তর্জাতিক বাণিজ্য মহলে ‘মাদার অফ অল ডিলস’ নামে পরিচিত এই ঐতিহাসিক চুক্তির…।",
    "category": "desher",
-   "image": "https://cf-images.assettype.com/eisamay/2025-10-30/8dyfxcns/arrest",
-   "trend": 38.3,
-   "tags": [
-    "rajya"
-   ],
-   "published": "2026-12-16T00:47:53+00:00"
-  },
-  {
-   "id": "ddff2301bf787ee5",
-   "title": "Modi Melody Selfie Time: জি২০ শীর্ষ সম্মেলন থেকে এল ‘মেলোডি মোমেন্ট’- মোদির সঙ্গে মেলোনির দারুণ সেলফি, ভাইরাল",
-   "summary": "",
-   "category": "desher",
-   "image": "",
-   "trend": 38.0,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-15T14:15:00+00:00"
-  },
-  {
-   "id": "518afe7bbdc13391",
-   "title": "পরীক্ষা",
-   "summary": "",
-   "category": "desher",
-   "image": "",
-   "trend": 38.0,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-16T01:40:50+00:00"
-  },
-  {
-   "id": "549722e3398e0eff",
-   "title": "হকি স্টিকে দারিদ্রকে ডজ করে জাতীয় ক্যাম্পে পড়ুয়া দেবাশিস",
-   "summary": "",
-   "category": "desher",
-   "image": "https://cf-images.assettype.com/eisamay/2026-12-16/yqn9m4jp/North-Bengal-News",
-   "trend": 37.9,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-16T00:40:19+00:00"
-  },
-  {
-   "id": "85983ca3c547663e",
-   "title": "Incognito Mode-এ ইন্টারনেট ব্যবহার করলে কি সত্যিই লুকনো থাকে আপনার অ্যাক্টিভিটি? জেনে নিন আপনি কতটা নিরাপদ!",
-   "summary": "",
-   "category": "desher",
-   "image": "",
-   "trend": 37.5,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-16T01:31:00+00:00"
-  },
-  {
-   "id": "7b940e101f47bf88",
-   "title": "২০২৭ সালে ভারতে আসছে ১২টি প্রিমিয়াম গাড়ি! তালিকায় Honda Prelude, Toyota FJ",
-   "summary": "নয়াদিল্লি: ২০২৭ সালে ভারতের গাড়ির বাজারে প্রিমিয়াম সেগমেন্টে একাধিক নতুন মডেল নিয়ে আসার প্রস্তুতি নিচ্ছে বিভিন্ন সংস্থা। ইলেকট্রিক এসইউভি, প্লাগ-ইন হাইব্রিড, শক্তিশালী হাইব্রিড এমপিভি থেকে শুরু করে স্পোর্টস…।",
-   "category": "desher",
-   "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/upcoming-premium-cars-suvs-india-2027-honda-prelude-toyota-land-cruiser-fj.jpg",
-   "trend": 37.0,
+   "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/India-EU.jpg",
+   "trend": 63.9,
    "tags": [
     "desh",
     "byabsa"
    ],
-   "published": "2026-12-15T15:30:06+00:00"
+   "published": "2026-12-17T05:35:48+00:00"
   },
   {
-   "id": "d8b47d8ced58bc18",
-   "title": "১২.৯০ কোটির Mercedes S 680 Guard! স্নাইপার বুলেটও আটকাবে",
-   "summary": "নয়াদিল্লি: ভারতে নতুন Mercedes-Benz S 680 Guard 4Matic লঞ্চ করল জার্মান বিলাসবহুল গাড়ি নির্মাতা সংস্থা। দাম ১২.৯০ কোটি টাকা (এক্স-শোরুম)। এটি দেশের সবচেয়ে দামি সিরিজ-প্রোডাকশন আর্মার্ড লাক্সারি সেডান।…।",
+   "id": "9fd4cd3deba875ec",
+   "title": "'অখণ্ড বাংলার' দাবি, বিতর্কে এনসিপি-র নেতারা",
+   "summary": "",
    "category": "desher",
-   "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/mercedes-benz-s680-guard-india-launch-price-vr10-armour-v12.jpg",
-   "trend": 36.9,
-   "tags": [
-    "desh",
-    "byabsa"
-   ],
-   "published": "2026-12-15T23:00:46+00:00"
-  },
-  {
-   "id": "a9cc8bb4c8ec28d9",
-   "title": "২০২৮ থেকে ১০০-১২৫ সিসি বাইকেও ABS বাধ্যতামূলক করার প্রস্তাব কেন্দ্রের",
-   "summary": "নয়াদিল্লি: দেশের দু’চাকার গাড়ির নিরাপত্তা আরও বাড়াতে বড় পদক্ষেপের প্রস্তাব দিল কেন্দ্রীয় সরকার। ২০২৮ সালের ১ এপ্রিল থেকে তৈরি হওয়া সমস্ত L2 ক্যাটাগরির মোটরসাইকেল ও স্কুটারে অ্যান্টি-লক ব্রেকিং…।",
-   "category": "desher",
-   "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/india-abs-mandatory-100-125cc-bikes-scooters-from-april-2028.jpg",
-   "trend": 35.9,
+   "image": "https://cf-images.assettype.com/eisamay/2026-12-17/xdp63ubo/BANGLADESH-.webp",
+   "trend": 60.5,
    "tags": [
     "desh"
    ],
-   "published": "2026-12-15T20:00:06+00:00"
+   "published": "2026-12-17T06:07:21+00:00"
   },
   {
-   "id": "62576aa50819dbc5",
-   "title": "কুলটির কয়লাখনিতে উদ্ধারকাজে নামল ভারতীয় সেনা",
-   "summary": "আসানসোল: পশ্চিম বর্ধমানের কুলটির চিনাকুড়ি নম্বর ৩ কয়লাখনিতে (Chinakuri Coal Mine) বিস্ফোরণের পর উদ্ধারকাজে আরও গতি আনতে এবার ঘটনাস্থলে পৌঁছল ভারতীয় সেনার দল। বুধবার খনির বাইরে সেনার জওয়ানদের…।",
+   "id": "de4bb2921deae829",
+   "title": "প্রকাশ্যে আর দেখা যাবে না তামাক-মদের বিজ্ঞাপন? দেশজুড়ে কড়া পদক্ষেপের ইঙ্গিত",
+   "summary": "নয়াদিল্লি: তামাকজাত পণ্য ও মদের প্রচার নিয়ে এ বার দেশজুড়ে কড়া বিধিনিষেধ আনার উদ্যোগ। প্রকাশ্য জায়গায় হোর্ডিং কিংবা অন্য কোনও প্রচারমাধ্যমে এই ধরনের পণ্যের বিজ্ঞাপন আর দেখতে পাওয়া…।",
    "category": "desher",
-   "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/Chinakuri-Coal-Mine-Blast.jpg",
-   "trend": 34.7,
+   "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/tamak.jpg",
+   "trend": 56.9,
    "tags": [
     "desh"
    ],
-   "published": "2026-12-15T20:56:11+00:00"
+   "published": "2026-12-17T07:16:42+00:00"
   },
   {
-   "id": "bf3bbb24e90f4069",
-   "title": "Calcutta High Court: ‘আপনার হাতে ৭ দিন রইল’, প্রশান্তকে পাকড়াও করতে CID-কে ‘ডেডলাইন’ আদালতের! ‘প্রয়োজনে DGP-কে সরিয়ে...’, কড়া বার্তা প্রধান বিচারপতির",
+   "id": "6196b3805f2744af",
+   "title": "দাউ দাউ করে জ্বলছে স্ট্র্যান্ড রোডের CEO দপ্তর, মই এনে জানলা দিয়ে নীচে নামানো হলো ভিতরে আটকে থাকা কর্মীদের",
+   "summary": "",
+   "category": "desher",
+   "image": "https://cf-images.assettype.com/eisamay/2026-12-17/kqig64n5/d6ef465b-050d-4a80-8142-f1b0875f0db8.png",
+   "trend": 56.0,
+   "tags": [
+    "desh"
+   ],
+   "published": "2026-12-17T04:37:42+00:00"
+  },
+  {
+   "id": "9cd3b8ca09676310",
+   "title": "এখনই বাড়তি নিরাপত্তা পাচ্ছেন না অভিষেক, মামলা হাই কোর্টে ফেরাল শীর্ষ আদালত",
+   "summary": "আগামী সোমবার কলকাতা হাই কোর্টে এই মামলার শুনানি রয়েছে।",
+   "category": "desher",
+   "image": "",
+   "trend": 53.6,
+   "tags": [
+    "kolkata",
+    "desh"
+   ],
+   "published": "2026-12-17T07:09:12+00:00"
+  },
+  {
+   "id": "077d642fd422942f",
+   "title": "কলকাতায় চাগিয়ে খেলছে শীত, চার দিনে ১০ ডিগ্রি কমল সর্বনিম্ন তাপমাত্রা",
+   "summary": "",
+   "category": "desher",
+   "image": "https://cf-images.assettype.com/eisamay/2026-12-17/y4h98ur8/weather",
+   "trend": 52.9,
+   "tags": [
+    "kolkata",
+    "abhawa",
+    "desh"
+   ],
+   "published": "2026-12-17T05:36:26+00:00"
+  },
+  {
+   "id": "f726731470aad749",
+   "title": "কল্যাণী এইমসে চালু ৯৬০টি বেড, বিভাগে মিলবে ক্যানসার ও রক্তরোগের চিকিৎসা",
+   "summary": "",
+   "category": "desher",
+   "image": "https://cf-images.assettype.com/eisamay/2026-12-17/eytt051s/Kalyani-AIIMS",
+   "trend": 52.7,
+   "tags": [
+    "desh"
+   ],
+   "published": "2026-12-17T06:51:59+00:00"
+  },
+  {
+   "id": "551789963f20bf85",
+   "title": "Bigg Boss Bangla: বিগ বসের ঘরে স্বামীর খেয়াল রেখেছিলেন, এবার কীভাবে নিজের বাড়িতে তনুশ্রীর খেয়াল রাখলেন ভরত পত্নী জয়শ্রী? খাওয়ালেন কোন পদ?",
    "summary": "",
    "category": "desher",
    "image": "",
-   "trend": 34.0,
+   "trend": 52.3,
    "tags": [
     "desh"
    ],
-   "published": "2026-12-15T10:31:00+00:00"
+   "published": "2026-12-17T06:25:00+00:00"
   },
   {
-   "id": "2f31a579254064fe",
-   "title": "Santiniketan Hotel Booking: বড়দিন-বর্ষবরণে শান্তিনিকেতন যাওয়ার প্ল্যান? হোটেল ভাড়ায় পকেটে চাপ পড়বে কতটা? জেনে নিন আগেই",
+   "id": "ffc0cc9e6ca9c273",
+   "title": "মৃত্যুপুরী চিনাকুড়িতে রাতভর উদ্ধারকাজ, মিলল আরো ১৫টি দেহের হদিশ",
    "summary": "",
-   "category": "desher",
-   "image": "",
-   "trend": 34.0,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-15T14:41:00+00:00"
-  },
-  {
-   "id": "3424308573ce928d",
-   "title": "নতুন Nissan Skyline-এ ৩.০ লিটারের V6 ইঞ্জিন! ফিরছে ম্যানুয়াল গিয়ারবক্স",
-   "summary": "নয়াদিল্লি: প্রায় ৭০ বছরের ঐতিহ্য ধরে রেখে নতুন Skyline প্রকাশ করল Nissan। ১৯৫৭ সালে প্রথম আত্মপ্রকাশ করেছিল এই নাম। নতুন প্রজন্মের সেডানেও সেই স্পোর্টি চরিত্র বজায় রেখেছে সংস্থা।…।",
-   "category": "desher",
-   "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/new-nissan-skyline-2027-twin-turbo-v6-manual-gearbox-design.jpg",
-   "trend": 33.9,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-15T22:00:22+00:00"
-  },
-  {
-   "id": "c8d26b403f1fee64",
-   "title": "খনির ২৮তম লেভেলে আরও ৪ দেহ: শুভেন্দু",
-   "summary": "কুলটির চিনাকুড়ি খনির ২৮তম লেভেলে আরও ৪ দেহ উদ্ধার করেছে এনডিআরএফ। বিশেষজ্ঞ প্রফেসর আর্নল্ড ডিক্স আসছেন উদ্ধারকাজে। বিস্তারিত পড়ুন।",
-   "category": "desher",
-   "image": "https://cdn.bartamanpatrika.com/images/2026/11/30/hvs1z5Fe8WNbNUTG_og.png",
-   "trend": 32.6,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-15T20:13:03+00:00"
-  },
-  {
-   "id": "20af05652b6c9c3a",
-   "title": "৫২ টাকা থেকেই Vi-র আনলিমিটেড উইকেন্ড ডেটা! নতুন ৩টি প্যাক",
-   "summary": "নয়াদিল্লি: প্রিপেড গ্রাহকদের জন্য নতুন Weekend এবং Night Data Add-on Pack চালু করল Vodafone Idea (Vi)। মঙ্গলবার সংস্থার তরফে এই তিনটি নতুন প্যাকের ঘোষণা করা হয়েছে। এর মধ্যে…।",
-   "category": "desher",
-   "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/vi-new-weekend-night-data-add-on-packs-52-97-51-rupees.jpg",
-   "trend": 32.4,
-   "tags": [
-    "desh",
-    "byabsa"
-   ],
-   "published": "2026-12-15T21:30:12+00:00"
-  },
-  {
-   "id": "0391f0d14df6fbc1",
-   "title": "Brazil News in Bengali, Videos and Photos about Brazil",
-   "summary": "",
-   "category": "desher",
-   "image": "",
-   "trend": 32.0,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-15T23:42:43+00:00"
-  },
-  {
-   "id": "5784d14c27dee4fc",
-   "title": "WhatsApp-এ আসছে Call Screening! কল ধরার আগেই জানা যাবে কারণ",
-   "summary": "নয়াদিল্লি: অচেনা নম্বর থেকে WhatsApp-এ বারবার ফোন আসায় বিরক্ত? এবার সেই সমস্যা কমাতে নতুন Call Screening ফিচার আনতে পারে WhatsApp। এই ফিচারের সাহায্যে অজানা নম্বর থেকে ফোন এলে…।",
-   "category": "desher",
-   "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/whatsapp-call-screening-feature-android-beta-unknown-caller.jpg",
-   "trend": 31.4,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-15T22:30:28+00:00"
-  },
-  {
-   "id": "eda8e216bacb1a16",
-   "title": "৯২ কোটির টোপেও ব্রুককে পেল না পিএসএল",
-   "summary": "পিএসএলে ৯২ কোটি টাকার প্রস্তাবেও ব্রুককে সই করাতে পারল না পাকিস্তান ক্রিকেট বোর্ড। ইসিবির সিদ্ধান্তের প্রভাব নিয়ে বিস্তারিত জানুন।",
    "category": "world",
-   "image": "https://cdn.bartamanpatrika.com/images/2026/10/10/md6Rk1fg5s5nAyq0_og.png",
-   "trend": 22.5,
+   "image": "https://cdn.bartamanpatrika.com/images/2026/12/14/xYa3hosdLwkE4pQA_og.png",
+   "trend": 50.9,
    "tags": [
-    "khela",
+    "bidesh"
+   ],
+   "published": "2026-12-17T03:36:47+00:00"
+  },
+  {
+   "id": "95a40726fe0cde3e",
+   "title": "একাদশ-দ্বাদশে শিক্ষক নিয়োগের কাউন্সেলিং স্থগিত, হঠাৎ সিদ্ধান্ত এসএসসির! অনিশ্চয়তায় চাকরিপ্রার্থীরা",
+   "summary": "",
+   "category": "desher",
+   "image": "",
+   "trend": 50.6,
+   "tags": [
+    "desh"
+   ],
+   "published": "2026-12-17T07:11:00+00:00"
+  },
+  {
+   "id": "f731a24cf4788fe3",
+   "title": "Asansol Update: চুনাকুড়ি কয়লাখনি থেকে আরও ১৫টি দেহ উদ্ধার, এবার দেহগুলি বের করার চেষ্টা হবে",
+   "summary": "",
+   "category": "desher",
+   "image": "",
+   "trend": 50.4,
+   "tags": [
+    "desh"
+   ],
+   "published": "2026-12-17T04:26:00+00:00"
+  },
+  {
+   "id": "be3939e6e00dddae",
+   "title": "ক্ষমতায় আসার ৭ মাসেই সব বিধায়ককে সরকারি টাকায় গাড়ি ‘উপহার’ বিজয়ের, প্রত্যাখ্যান বিরোধীদের",
+   "summary": "তবে এই প্রকল্পটি ঘিরে ইতিমধ্যেই বিতর্ক তৈরি হয়েছে। সরকারের এহেন ‘অপ্রয়োজনীয়’ ব্যয়ের যৌক্তিকতা নিয়ে প্রশ্ন তুলেছে ডিএমকে। বিশেষ করে যখন রাজ্য সরকার কাঁধে প্রায় ১০ লক্ষ কোটি টাকার ঋণের পাহাড়। প্রকল্পটির বিরোধিতা করেছে এডিএমকেও।",
+   "category": "desher",
+   "image": "",
+   "trend": 50.1,
+   "tags": [
     "byabsa",
-    "bidesh"
+    "desh"
    ],
-   "published": "2026-12-15T18:10:55+00:00"
+   "published": "2026-12-17T07:19:15+00:00"
   },
   {
-   "id": "4aa068a8ae8e6de9",
-   "title": "চিনাকুড়ির খনিগর্ভে মিলল ৪ শ্রমিকের দেহ, উদ্ধারকাজে সাহায্য সেনার! আসছেন ‘দ্য টানেল ম্যান’ ডিক্স",
-   "summary": "২৭ নম্বর পিলার পর্যন্ত অক্সিজেন সরবরাহ করা গিয়েছে। তারপর থেকে বিষাক্ত গ্যাসের জন্য উদ্ধারকাজে গতি কমছে।",
-   "category": "world",
-   "image": "",
-   "trend": 21.2,
-   "tags": [
-    "bidesh"
-   ],
-   "published": "2026-12-15T17:26:15+00:00"
-  },
-  {
-   "id": "f2a0a82ab4e0f532",
-   "title": "বাহিনীর নিরাপত্তা বলয়ের বাইরে ঠায় বসে নিখোঁজ শ্রমিকদের আত্মীয়রা",
-   "summary": "চিনাকুড়ি কোলিয়ারিতে নিখোঁজ শ্রমিকদের আত্মীয়দের উদ্বেগ বাড়ছে। নিরাপত্তা বলয় সত্ত্বেও উদ্ধার কাজের দিকে নজর। বিস্তারিত পড়ুন।",
-   "category": "world",
-   "image": "https://cdn.bartamanpatrika.com/images/2026/12/15/MJpP5yGFYkulxwo5_og.png",
-   "trend": 20.2,
-   "tags": [
-    "bidesh"
-   ],
-   "published": "2026-12-15T17:25:06+00:00"
-  },
-  {
-   "id": "10ed111f7167a3d8",
-   "title": "অভিনেত্রী অঞ্জলি বর্মার সঙ্গে পাক-যোগ! তাঁর বিরুদ্ধে হওয়া এফআইআরের কপি পাকিস্তানে পাঠান বোন, বড় ষড়যন্ত্রের ছক?",
-   "summary": "",
-   "category": "world",
-   "image": "",
-   "trend": 12.0,
+   "id": "355f65a1f917d79c",
+   "title": "এপি ধিলোঁকে চুমু খাওয়ায় জাহ্নবীর কটাক্ষ, ‘নিজের চরকায় তেল দে’, পালটা তারা সুতারিয়ার, বলিউডে ফের কেচ্ছা!",
+   "summary": "'দেওর' বীর পাহাড়িয়ার সঙ্গে প্রেম ভাঙায় তারাকে তুলোধোনা করেন জাহ্নবী! এবার পালটা পাটকেল ছুড়লেন 'টক্সিক' নায়িকা।",
+   "category": "desher",
+   "image": "https://www.sangbadpratidin.in/wp-content/uploads/2026/10/tara-jahnvi-cover-118x66.jpg",
+   "trend": 49.5,
    "tags": [
     "binodon",
+    "desh"
+   ],
+   "published": "2026-12-17T07:28:33+00:00"
+  },
+  {
+   "id": "95a4ae463c8d3e3e",
+   "title": "আরজেডি-কংগ্রেস বিচ্ছেদে টলমল হেমন্তের কুরসি! ঝাড়খণ্ড দখলে ‘খেলা’ শুরু বিজেপির?",
+   "summary": "আরও এক রাজ্যে পটপরিবর্তন?।",
+   "category": "desher",
+   "image": "",
+   "trend": 48.2,
+   "tags": [
+    "rajneeti",
+    "desh"
+   ],
+   "published": "2026-12-17T06:22:00+00:00"
+  },
+  {
+   "id": "55fefbb584cc0043",
+   "title": "দু'দিনে একই স্থানে দু'টি দুর্ঘটনা, আহত ৬",
+   "summary": "",
+   "category": "desher",
+   "image": "https://cf-images.assettype.com/eisamay/2026-04-12/353da274/Crime",
+   "trend": 47.8,
+   "tags": [
+    "desh"
+   ],
+   "published": "2026-12-17T06:34:08+00:00"
+  },
+  {
+   "id": "90ac07096d896df0",
+   "title": "স্ট্র্যান্ড রোডের আগুনে ক্ষতিগ্রস্ত কমিশনের অফিস, বঙ্গ নির্বাচনের নথিও পুড়েছে, আশঙ্কায় কর্তারা",
+   "summary": "কী বলছেন মন্ত্রী?।",
+   "category": "desher",
+   "image": "https://www.sangbadpratidin.in/wp-content/uploads/2026/12/fire-2-2-118x66.jpg",
+   "trend": 47.6,
+   "tags": [
+    "rajneeti",
+    "desh"
+   ],
+   "published": "2026-12-17T06:30:51+00:00"
+  },
+  {
+   "id": "685b67cac72a12e2",
+   "title": "সাইবার জালিয়াতির ৩৫ লাখ টাকায় সোনা কিনতে গিয়েই ব্যাঙ্কের ফোন! এরপর…",
+   "summary": "জানা যায়, পূর্ব কলকাতার এন্টালি এলাকার একটি সোনার গয়নার দোকানে যায় হুগলির বাঁশবেড়িয়া এলাকার এই ৬ বাসিন্দা।",
+   "category": "desher",
+   "image": "",
+   "trend": 47.1,
+   "tags": [
+    "kolkata",
+    "byabsa",
+    "desh"
+   ],
+   "published": "2026-12-17T06:19:03+00:00"
+  },
+  {
+   "id": "e92d86a7c730ebb4",
+   "title": "ডিজিটাল লাইফ সার্টিফিকেট চালুর পথে কলকাতা পুরসভায়, পেনশনারদের জন্য লাগবে কোন কোন নথি?",
+   "summary": "কলকাতা: কলকাতা পুরসভার অবসরপ্রাপ্ত কর্মীদের দীর্ঘদিনের দাবি মেনে ডিজিটাল লাইফ সার্টিফিকেট চালুর পথে এগোচ্ছে পুর কর্তৃপক্ষ। সেই প্রক্রিয়ার প্রাথমিক ধাপ হিসাবে পেনশনভোগীদের কাছ থেকে প্রয়োজনীয় তথ্য ও নথি…।",
+   "category": "desher",
+   "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/KMC.jpg",
+   "trend": 47.0,
+   "tags": [
+    "kolkata",
+    "desh"
+   ],
+   "published": "2026-12-17T06:38:39+00:00"
+  },
+  {
+   "id": "00dedeb9a66166b0",
+   "title": "৪০০ বছরের রীতিতে বদল! কোথায় হবে মিডনাইট মাস?",
+   "summary": "",
+   "category": "desher",
+   "image": "https://cf-images.assettype.com/eisamay/2026-12-17/cecwaf8k/Bandel-Church.jpeg",
+   "trend": 45.5,
+   "tags": [
+    "desh"
+   ],
+   "published": "2026-12-17T07:07:04+00:00"
+  },
+  {
+   "id": "8c1f8fce4e6fb5e0",
+   "title": "কার্ল মার্ক্স সরণি থেকে মনোহর পুকুর রোড! কলকাতার একের পর এক রাস্তার নাম বদলের প্রস্তাব",
+   "summary": "কলকাতার ২২টি রাস্তার নাম বদলের প্রস্তাব উঠেছে। কার্ল মার্ক্স সরণি থেকে মনোহর পুকুর রোডে পরিবর্তনের কারণ জানুন। বিস্তারিত পড়ুন।",
+   "category": "desher",
+   "image": "https://cdn.bartamanpatrika.com/images/2026/12/17/UyQ74kyBLme4pWXA_og.png",
+   "trend": 45.4,
+   "tags": [
+    "kolkata",
+    "desh"
+   ],
+   "published": "2026-12-17T06:06:22+00:00"
+  },
+  {
+   "id": "55b5fb187631c159",
+   "title": "Kulti Mine Blast: চিনাকুড়িতে আরও ১৫ দেহের খোঁজ, মৃত বেড়ে ৩৩",
+   "summary": "",
+   "category": "world",
+   "image": "https://cf-images.assettype.com/eisamay/2026-12-17/5x6ez9vz/chinakuri-coalmine",
+   "trend": 43.9,
+   "tags": [
     "bidesh"
    ],
-   "published": "2026-12-15T05:26:24+00:00"
+   "published": "2026-12-17T06:36:00+00:00"
+  },
+  {
+   "id": "76114c0d39f0fde4",
+   "title": "চিনাকুড়ির খনি বিস্ফোরণ নিয়ে কী বললেন Dilip Ghosh?",
+   "summary": "",
+   "category": "world",
+   "image": "https://cf-images.assettype.com/eisamay/2026-12-17/ugu0nrnj/Asansol-Mine-Blast",
+   "trend": 42.0,
+   "tags": [
+    "bidesh"
+   ],
+   "published": "2026-12-17T05:57:14+00:00"
+  },
+  {
+   "id": "9cca7635e093c20d",
+   "title": "চিনাকুড়ি খনিতে উদ্ধার অভিযানে যুদ্ধকালীন তৎপরতা, যোগ দিল সিঙ্গারেনির দুই বিশেষজ্ঞ দল",
+   "summary": "",
+   "category": "world",
+   "image": "",
+   "trend": 41.7,
+   "tags": [
+    "bidesh"
+   ],
+   "published": "2026-12-17T05:33:00+00:00"
+  },
+  {
+   "id": "7d15e082e2def674",
+   "title": "চিনাকুড়িতে DNA পরীক্ষার জন্য রক্তের নমুনা সংগ্রহ, বাড়ছে উদ্বেগ",
+   "summary": "",
+   "category": "world",
+   "image": "https://cf-images.assettype.com/eisamay/2026-12-17/fb72wicq/Asansol-Mine-Blast",
+   "trend": 39.9,
+   "tags": [
+    "bidesh"
+   ],
+   "published": "2026-12-17T06:36:32+00:00"
+  },
+  {
+   "id": "670249707673793a",
+   "title": "ব্যাটারি ও মোজার দাগে ভাই লখিন্দরের দেহ চিনলেন সুনীল মুর্মু",
+   "summary": "",
+   "category": "world",
+   "image": "https://cf-images.assettype.com/eisamay/2026-12-17/oqdemqf0/KULTI.webp",
+   "trend": 39.3,
+   "tags": [
+    "bidesh"
+   ],
+   "published": "2026-12-17T06:23:51+00:00"
+  },
+  {
+   "id": "71e3e37bad04b11e",
+   "title": "Asansol Update: ১৮০০ মিটার পর্যন্ত পৌঁছল ভেন্টিলেশন, চিনাকুড়ি কয়লাখনিতে রাতভর চলছে উদ্ধার অভিযান",
+   "summary": "",
+   "category": "world",
+   "image": "",
+   "trend": 35.4,
+   "tags": [
+    "bidesh"
+   ],
+   "published": "2026-12-17T03:27:00+00:00"
+  },
+  {
+   "id": "ff8e0ef2eb04f0d6",
+   "title": "IND vs SL 2nd ODI: রোহিতের রাজকীয় ব্যাটিং, সঙ্গ দিলেন গিল-ঈশান, শ্রীলঙ্কার সামনে টার্গেট ৩৯৮ রান",
+   "summary": "",
+   "category": "world",
+   "image": "",
+   "trend": 34.0,
+   "tags": [
+    "bidesh"
+   ],
+   "published": "2026-12-16T13:03:00+00:00"
+  },
+  {
+   "id": "6be162003d104ddc",
+   "title": "আর্নল্ড ডিক্সের পর আরও একজন, এবার চিনাকুড়ির উদ্ধারকাজে সহায়তা করতে আসছেন কে?",
+   "summary": "",
+   "category": "world",
+   "image": "",
+   "trend": 28.2,
+   "tags": [
+    "bidesh"
+   ],
+   "published": "2026-12-17T02:23:00+00:00"
+  },
+  {
+   "id": "5a39f0debc4836b3",
+   "title": "চিনাকুড়ি খনিতে উদ্ধারকাজে এবার AI প্রযুক্তির সাহায্য! বিশেষজ্ঞদের পরামর্শে তৎপরতা বাড়াচ্ছে কোল ইন্ডিয়া",
+   "summary": "",
+   "category": "world",
+   "image": "",
+   "trend": 24.0,
+   "tags": [
+    "bidesh"
+   ],
+   "published": "2026-12-16T15:23:00+00:00"
+  },
+  {
+   "id": "132d78e716682cd3",
+   "title": "প্রয়াত আমাজনের রক্ষাকর্তা রাওনি! চার দশকের লড়াইয়ের অবসান",
+   "summary": "ব্রাসিলিয়া: আমাজন অরণ্য এবং আদিবাসীদের ভূমির অধিকার রক্ষার আন্দোলনে আন্তর্জাতিক পরিচিত মুখ কায়াপো নেতা রাওনি মেতুক্তিরে (Raoni Metuktire) প্রয়াত। গত ১৪ ডিসেম্বর, সোমবার ব্রাজিলের মাতো গ্রোসো প্রদেশের পেইক্সোতো…।",
+   "category": "world",
+   "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/kayapo-leader-raoni-metuktire-amazon-indigenous-rights-activist-dies.jpg",
+   "trend": 20.4,
+   "tags": [
+    "bidesh"
+   ],
+   "published": "2026-12-16T21:45:11+00:00"
   }
  ]
 }
