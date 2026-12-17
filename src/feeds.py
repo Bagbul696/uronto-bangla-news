@@ -333,7 +333,7 @@ def _enrich(item):
         print("[enrich] fail",e)
     return item
 
-def select(mode, max_items, state):
+def select(mode, max_items, state, allow_used_fallback=True):
     items = verify(fetch_all())
     used = set(state["used_ids"])
     bn = [i for i in items if i["lang"] == "bn" and i["verified"]
@@ -344,16 +344,24 @@ def select(mode, max_items, state):
         return not ts or now_ts - ts < 24 * 3600
     fresh=[i for i in bn if i["id"] not in used and recent(i)
            and not is_low_value(i)]
+    # Live (allow_used_fallback=False): NEVER fall back to already-used
+    # stories. Bagbul heard the same khobor bar bar in live on
+    # 2026-12-17 — the old 3rd pool ignored used_ids, so once fresh
+    # items ran out it re-picked the same top stories every segment.
+    # With no fresh pool left, return fewer/none and let live.py wait
+    # for new feeds (standby slate covers the gap).
     if mode == "desher":
         pools=[[i for i in fresh if category(i)=="desher"],
-               [i for i in fresh if category(i)=="world"],
-               [i for i in bn if category(i)=="desher" and recent(i)
-                and not is_low_value(i)]]
+               [i for i in fresh if category(i)=="world"]]
+        if allow_used_fallback:
+            pools.append([i for i in bn if category(i)=="desher" and recent(i)
+                and not is_low_value(i)])
     elif mode == "world":
         pools=[[i for i in fresh if category(i)=="world"],
-               [i for i in fresh if category(i)=="desher"],
-               [i for i in bn if category(i)=="world" and recent(i)
-                and not is_low_value(i)]]
+               [i for i in fresh if category(i)=="desher"]]
+        if allow_used_fallback:
+            pools.append([i for i in bn if category(i)=="world" and recent(i)
+                and not is_low_value(i)])
     else:  # shorts/breaking: single most-trending fresh story first
         pools=[fresh, [i for i in bn if recent(i) and not is_low_value(i)]]
     picked=[]

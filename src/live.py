@@ -76,6 +76,53 @@ def standby_segment(workdir, seconds=45):
     return out
 
 
+# Self-promo slates (Bagbul 2026-12-17: "majhe majhe nijer channel er
+# ad dewa jay — Ata Set Koro"). Every PROMO_EVERY news segments, an
+# 18s promo slate rotates through the channel's own properties:
+# Facebook Page follow, Telegram news, website, BS Deals India.
+# No third-party ads, no invented links — only live URLs.
+PROMOS = [
+    ("ফেসবুকে ফলো করো", "Uronto Bangla Page — প্রতিদিনের খবর সবার আগে"),
+    ("টেলিগ্রামে যুক্ত হও", "t.me/urontobangla — প্রতিদিনের খবর"),
+    ("ওয়েবসাইটে সব খবর", "urontobangla.pages.dev — একসাথে সব আপডেট"),
+    ("সেরা ডিল ও অফার", "BS Deals India — t.me/bsdealsindia"),
+]
+PROMO_EVERY = int(os.environ.get("URONTO_PROMO_EVERY", "3"))  # 0 = off
+PROMO_SECONDS = 18
+
+
+def promo_segment(workdir, variant, seconds=PROMO_SECONDS):
+    """Own-channel promo slate with soft news bed (no copyright)."""
+    os.makedirs(workdir, exist_ok=True)
+    now = datetime.now(IST)
+    datebar = now.strftime("%d %B %Y  |  %I:%M %p IST")
+    head, sub = PROMOS[variant % len(PROMOS)]
+    img = render.studio_base(1920, 1080)
+    render.header(img, datebar)
+    x0, y0, x1, y1 = render.screen_box(1920, 1080)
+    d = render.ImageDraw.Draw(img, "RGBA")
+    u = 1920 / 1920
+    cy = (y0 + y1) // 2 - int(120 * u)
+    render.draw_lines(d, 1920, [["URONTO", "BANGLA", "NEWS"]],
+                      render.F(render.EN_BOLD, int(66 * u)), cy, int(88 * u))
+    render.draw_lines(d, 1920, [head.split()],
+                      render.F(render.BN_BLACK, int(64 * u)), cy + int(110 * u),
+                      int(84 * u), render.ORANGE)
+    render.lower_third(img, "URONTO BANGLA", head, sub)
+    png = os.path.join(workdir, f"promo{variant % len(PROMOS)}.png")
+    img.save(png)
+    out = os.path.join(workdir, f"promo{variant % len(PROMOS)}.mp4")
+    import audio
+    audio.make_assets(workdir, seconds=seconds + 5)
+    subprocess.run(
+        ["ffmpeg", "-y", "-v", "error", "-loop", "1", "-i", png,
+         "-i", os.path.join(workdir, "bed.wav"), "-t", str(seconds),
+         "-vf", "fps=24,format=yuv420p", "-c:v", "libx264",
+         "-preset", "ultrafast", "-crf", "23", "-c:a", "aac",
+         "-b:a", "160k", "-shortest", out], check=True)
+    return out
+
+
 def ensure_piper_model(workroot):
     """Download Piper model once per session; tts.py copies it into
     each segment instead of re-downloading ~60MB every segment."""
@@ -98,10 +145,12 @@ def ensure_piper_model(workroot):
 def build_segment(idx, workroot, max_items):
     """One fresh bulletin segment. Returns mp4 path or None."""
     import main as bulletin
-    mode = "desher" if idx % 2 == 0 else "world"
+    # Bagbul 2026-12-17: "Antorjatik Khobor Suru Koro" — live opens
+    # with world (antorjatik) news, then alternates desher/world.
+    mode = "world" if idx % 2 == 0 else "desher"
     outdir = os.path.join(workroot, f"seg{idx}")
     shutil.rmtree(outdir, ignore_errors=True)
-    meta = bulletin.build(mode, max_items, outdir, STATE, light=True)
+    meta = bulletin.build(mode, max_items, outdir, STATE, light=True, live_idx=idx)
     if not meta or not meta.get("built"):
         return None
     log(f"segment {idx} ready: {mode}, {meta['duration_sec']:.0f}s, "
@@ -188,15 +237,26 @@ def run(dest, max_minutes, max_items, workroot):
     enc = start_encoder(dest)
     log(f"streaming (session max {max_minutes} min)")
     played = 0
+    news_played = 0
+    promo_idx = 0
     try:
         while time.time() < stop_at:
             if enc.poll() is not None:
                 raise RuntimeError(f"encoder exited rc={enc.returncode}")
-            try:
-                seg = q.get(timeout=5)
-            except queue.Empty:
-                seg = standby_segment(os.path.join(workroot, "standby"))
-                log("gap: standby slate with latest headlines")
+            if PROMO_EVERY and news_played >= PROMO_EVERY:
+                # own-channel promo break; builder keeps filling the
+                # queue meanwhile, so the next khobor waits ready
+                seg = promo_segment(os.path.join(workroot, "promo"), promo_idx)
+                log("promo slate: " + PROMOS[promo_idx % len(PROMOS)][0])
+                promo_idx += 1
+                news_played = 0
+            else:
+                try:
+                    seg = q.get(timeout=5)
+                    news_played += 1
+                except queue.Empty:
+                    seg = standby_segment(os.path.join(workroot, "standby"))
+                    log("gap: standby slate with latest headlines")
             feed_segment(enc, seg)
             played += 1
             # free disk: drop played segment dirs except standby
