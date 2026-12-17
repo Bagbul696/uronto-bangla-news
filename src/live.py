@@ -178,10 +178,16 @@ def builder_thread(q, stop_at, workroot, max_items, first_idx=0):
             time.sleep(120)
 
 
+ENCODER_LOG = None  # opened in run(); encoder stderr goes here
+
+
 def start_encoder(dest):
     """Single RTMP encoder fed MPEG-TS over stdin, so segment
-    changes never drop the YouTube connection."""
-    cmd = ["ffmpeg", "-y", "-v", "error", "-fflags", "+genpts",
+    changes never drop the YouTube connection.
+    -v warning + stderr to encoder.log (2026-12-17 crash fix):
+    with -v error a dead RTMP/flv connection was invisible in the
+    job log until BrokenPipe killed the session."""
+    cmd = ["ffmpeg", "-y", "-v", "warning", "-fflags", "+genpts",
            "-f", "mpegts", "-i", "pipe:0",
            "-vf", "scale=1280:720,fps=24,format=yuv420p",
            "-c:v", "libx264", "-preset", "veryfast", "-b:v", "2500k",
@@ -190,7 +196,29 @@ def start_encoder(dest):
            "-c:a", "aac", "-b:a", "128k", "-ar", "44100",
            "-af", "aresample=async=1:first_pts=0",
            "-f", "flv", dest]
-    return subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    return subprocess.Popen(cmd, stdin=subprocess.PIPE,
+                            stderr=ENCODER_LOG)
+
+
+def start_encoder_retry(dest, attempts=5):
+    """Start encoder, retrying with backoff if it dies instantly
+    (e.g. RTMP refused). Returns a live proc or raises RuntimeError."""
+    last = None
+    for i in range(1, attempts + 1):
+        enc = start_encoder(dest)
+        time.sleep(2)
+        if enc.poll() is None:
+            if i > 1:
+                log(f"encoder restarted (attempt {i})")
+            return enc
+        last = enc.returncode
+        log(f"encoder died at start rc={last} (attempt {i}/{attempts})")
+        try:
+            enc.kill()
+        except Exception:
+            pass
+        time.sleep(min(30, 5 * i))
+    raise RuntimeError(f"encoder failed to start after {attempts} tries, rc={last}")
 
 
 def feed_segment(enc, path):
@@ -206,35 +234,74 @@ def feed_segment(enc, path):
                 break
             enc.stdin.write(chunk)
             enc.stdin.flush()
-    except BrokenPipeError:
-        p.kill()
-        raise
+    except (BrokenPipeError, OSError) as e:
+        # encoder side closed (dead RTMP / crashed ffmpeg): caller
+        # restarts the encoder and re-feeds this segment — never
+        # let one pipe break kill the whole session (2026-12-17 fix)
+        try:
+            p.kill()
+        except Exception:
+            pass
+        raise BrokenPipeError(f"encoder pipe broke feeding {path}: {e}")
     p.wait()
 
 
+def prebuild_slates(workroot):
+    """Prebuild standby + every promo variant BEFORE the encoder
+    starts (2026-12-17 crash fix). Building them inline during
+    streaming blocked the feed loop for minutes and starved the
+    encoder; a build error there also crashed the session.
+    Returns (standby_path_or_None, [promo_path, ...])."""
+    standby = None
+    try:
+        standby = standby_segment(os.path.join(workroot, "standby"))
+        log("prebuilt standby slate")
+    except Exception as e:
+        log("standby prebuild failed (will retry in loop):", e)
+    promos = []
+    for v in range(len(PROMOS)):
+        try:
+            promos.append(promo_segment(os.path.join(workroot, "promo"), v))
+        except Exception as e:
+            log(f"promo{v} prebuild failed:", e)
+            promos.append(None)
+    if any(promos):
+        log("prebuilt promo slates:", sum(1 for p in promos if p), "/", len(PROMOS))
+    return standby, promos
+
+
 def run(dest, max_minutes, max_items, workroot):
+    global ENCODER_LOG
     stop_at = time.time() + max_minutes * 60
     ensure_piper_model(workroot)
+    # encoder stderr -> workroot/encoder.log (kept in job artifacts/log)
+    ENCODER_LOG = open(os.path.join(workroot, "encoder.log"), "ab", buffering=0)
     q = queue.Queue()
-    # First segment built before encoder starts, so the live opens
-    # with real khobor, not a slate. Standby covers only later gaps.
-    log("building first fresh segment...")
-    first = None
-    for attempt in range(3):
-        try:
-            first = build_segment(0, workroot, max_items)
-        except Exception as e:
-            log("first build failed:", e)
-        if first:
-            break
-        time.sleep(60)
-    if first:
-        q.put(first)
+    # Seg0 + seg1 built BEFORE the encoder starts (2026-12-17 fix):
+    # live opens with real khobor and the second segment is already
+    # ready, so no build delay can starve the encoder at the start.
+    log("building first two fresh segments...")
+    next_idx = 0
+    for idx in (0, 1):
+        seg = None
+        for attempt in range(3 if idx == 0 else 1):
+            try:
+                seg = build_segment(idx, workroot, max_items)
+            except Exception as e:
+                log(f"segment {idx} build failed:", e)
+            if seg:
+                break
+            time.sleep(60)
+        if seg:
+            q.put(seg)
+            next_idx = idx + 1
+    # Standby + promos prebuilt before encoder too.
+    standby_path, promo_paths = prebuild_slates(workroot)
     t = threading.Thread(target=builder_thread,
-                         args=(q, stop_at, workroot, max_items, 1),
+                         args=(q, stop_at, workroot, max_items, next_idx),
                          daemon=True)
     t.start()
-    enc = start_encoder(dest)
+    enc = start_encoder_retry(dest)
     log(f"streaming (session max {max_minutes} min)")
     played = 0
     news_played = 0
@@ -242,12 +309,22 @@ def run(dest, max_minutes, max_items, workroot):
     try:
         while time.time() < stop_at:
             if enc.poll() is not None:
-                raise RuntimeError(f"encoder exited rc={enc.returncode}")
+                log(f"encoder exited rc={enc.returncode} — restarting")
+                enc = start_encoder_retry(dest)
             if PROMO_EVERY and news_played >= PROMO_EVERY:
-                # own-channel promo break; builder keeps filling the
-                # queue meanwhile, so the next khobor waits ready
-                seg = promo_segment(os.path.join(workroot, "promo"), promo_idx)
-                log("promo slate: " + PROMOS[promo_idx % len(PROMOS)][0])
+                # own-channel promo break (prebuilt file; builder
+                # keeps filling the queue meanwhile)
+                v = promo_idx % len(PROMOS)
+                seg = promo_paths[v] if v < len(promo_paths) else None
+                if not seg:
+                    try:
+                        seg = promo_segment(os.path.join(workroot, "promo"), v)
+                        promo_paths[v] = seg
+                    except Exception as e:
+                        log("promo build failed, skipping promo:", e)
+                        promo_idx += 1
+                        continue
+                log("promo slate: " + PROMOS[v][0])
                 promo_idx += 1
                 news_played = 0
             else:
@@ -255,11 +332,43 @@ def run(dest, max_minutes, max_items, workroot):
                     seg = q.get(timeout=5)
                     news_played += 1
                 except queue.Empty:
-                    seg = standby_segment(os.path.join(workroot, "standby"))
+                    seg = standby_path
+                    if not seg:
+                        try:
+                            seg = standby_segment(os.path.join(workroot, "standby"))
+                            standby_path = seg
+                        except Exception as e:
+                            log("standby build failed, waiting for builder:", e)
+                            time.sleep(20)
+                            continue
                     log("gap: standby slate with latest headlines")
-            feed_segment(enc, seg)
+            # Feed with encoder-restart retries: a BrokenPipe (dead
+            # RTMP/encoder) restarts the encoder and re-feeds the
+            # SAME segment instead of killing the session.
+            fed = False
+            for attempt in range(1, 6):
+                try:
+                    if enc.poll() is not None:
+                        log(f"encoder rc={enc.returncode} before feed — restarting")
+                        enc = start_encoder_retry(dest)
+                    feed_segment(enc, seg)
+                    fed = True
+                    break
+                except BrokenPipeError as e:
+                    log(f"pipe broke feeding {os.path.basename(seg)} "
+                        f"(attempt {attempt}/5): {e} — restarting encoder")
+                    try:
+                        enc.kill()
+                    except Exception:
+                        pass
+                    if attempt == 5:
+                        raise
+                    time.sleep(min(30, 5 * attempt))
+                    enc = start_encoder_retry(dest)
+            if not fed:
+                continue
             played += 1
-            # free disk: drop played segment dirs except standby
+            # free disk: drop played segment dirs except standby/promo
             parent = os.path.dirname(seg)
             if os.path.basename(parent).startswith("seg"):
                 shutil.rmtree(parent, ignore_errors=True)
@@ -272,6 +381,10 @@ def run(dest, max_minutes, max_items, workroot):
             enc.wait(timeout=30)
         except Exception:
             enc.kill()
+        try:
+            ENCODER_LOG.close()
+        except Exception:
+            pass
     log(f"session done, {played} segments streamed")
     return played
 
