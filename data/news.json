@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T18:29:18.077658+05:30",
+ "updated": "2026-12-17T19:05:43.200919+05:30",
  "items": [
   {
    "id": "813cb43d69542804",
@@ -7,7 +7,7 @@
    "summary": "কলকাতা: চিনাকুড়ি কয়লাখনি বিপর্যয়ে মৃত শ্রমিকদের দেহ উদ্ধারের কাজ এখনও শেষ হয়নি। এই পরিস্থিতিতে নিহত ও আহতদের পরিবারের সদস্যদের সঙ্গে দেখা করে তাঁদের পাশে থাকার আশ্বাস দিলেন মুখ্যমন্ত্রী…।",
    "category": "desher",
    "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/Suvendu-Adhikari.jpg",
-   "trend": 94.8,
+   "trend": 93.0,
    "tags": [
     "kolkata",
     "rajneeti",
@@ -21,7 +21,7 @@
    "summary": "কলকাতার স্ট্র্যান্ড রোডে শিপিং কর্পোরেশন অফ ইন্ডিয়ার ভবনে ভয়াবহ আগুন। বহু ব্যক্তি আটকে, দমকলের উদ্ধার অভিযান চলছে। বিস্তারিত পড়ুন।",
    "category": "desher",
    "image": "https://cdn.bartamanpatrika.com/images/2026/12/17/v6nyWykBTv2pN81E_og.png",
-   "trend": 77.8,
+   "trend": 76.0,
    "tags": [
     "kolkata",
     "desh"
@@ -29,12 +29,37 @@
    "published": "2026-12-17T05:35:46+00:00"
   },
   {
+   "id": "cb8974c0c3c4b882",
+   "title": "২০২৭-এ জোড়া কুম্ভের অমৃত যোগ, জেনে নিন কোথায়, কখন পূণ্যস্নানে ফল মিলবে",
+   "summary": "আগামী বছর পুণ্যার্থীদের জন্য বড় চমক অপেক্ষা করছে। ২০২৭ সালে এক বিরল মহাজাগতিক ও ধর্মীয় যোগ তৈরি হচ্ছে। একই বছরে দু’বার বসতে চলেছে কুম্ভমেলার আসর। কোথায়, কখন, কোন কুম্ভ?।",
+   "category": "desher",
+   "image": "https://www.sangbadpratidin.in/wp-content/uploads/2026/12/Haridwar-118x66.jpg",
+   "trend": 69.7,
+   "tags": [
+    "desh"
+   ],
+   "published": "2026-12-17T13:29:48+00:00"
+  },
+  {
+   "id": "373f09b8614f111a",
+   "title": "জয়দেব-কেন্দুলি মেলা ঘিরে সাজ সাজ রব, অজয় নদের পরিকাঠামো উন্নয়নে নজর",
+   "summary": "বিজেপির বোলপুর সাংগঠনিক জেলা সভাপতি শ্যামাপদ মণ্ডল বলেন, 'মুখ্যমন্ত্রী নিজে উদ্যোগ নিয়ে জয়দেব মেলার উন্নয়নের কাজ শুরু করেছেন।'।",
+   "category": "desher",
+   "image": "",
+   "trend": 68.3,
+   "tags": [
+    "rajneeti",
+    "desh"
+   ],
+   "published": "2026-12-17T12:01:06+00:00"
+  },
+  {
    "id": "cb0a36918fae1c60",
    "title": "'লিপস্টিক, পাউডারের জন্য আপনি দেশের সংসদকে নিলামে তুলেছিলেন', মহুয়া মৈত্রকে একহাত নিলেন কীর্তি আজাদ",
    "summary": "কীর্তি আজাদ মহুয়া মৈত্রকে আক্রমণ করে বলেন, 'লিপস্টিক, পাউডারের জন্য সংসদকে নিলামে তুলেছিলেন।' এই বিতর্কের গুরুত্ব জানুন।",
    "category": "desher",
    "image": "https://cdn.bartamanpatrika.com/images/2026/12/17/ZcqeKqaj3pPrANcp_original.webp",
-   "trend": 75.1,
+   "trend": 63.3,
    "tags": [
     "desh"
    ],
@@ -46,7 +71,7 @@
    "summary": "বৈঠকে ইউক্রেন যুদ্ধের শান্তিপূর্ণ সমাধানে অবদান রাখার বিষয়ে ভারতের অঙ্গীকার পুনর্ব্যক্ত করেন মোদি। চলতি বছরের সেপ্টেম্বরেই ভারত ইউক্রেনের জন্য তিন দফা শান্তি প্রস্তাব উত্থাপন করেছিল। এই তিন দফা শান্তি প্রস্তাবে তিনটি মূল বিষয়ের উপর গুরুত্ব দেওয়া হয়েছিল।",
    "category": "desher",
    "image": "",
-   "trend": 63.5,
+   "trend": 61.6,
    "tags": [
     "desh",
     "bidesh"
@@ -54,26 +79,12 @@
    "published": "2026-12-17T12:48:38+00:00"
   },
   {
-   "id": "79da60a4a1555c13",
-   "title": "‘মমতাকে মানসিক ভারসাম্যহীন বলেছিলেন মহুয়া’, হীরানন্দানি প্রসঙ্গ উসকে সাংসদকে বিঁধলেন কীর্তি",
-   "summary": "লোকসভায় মহিলা সংরক্ষণ ও আসন পুনর্বিন্যাস বিলে ক্রস ভোট করেছেন বর্ধমান-দুর্গাপুরের সাংসদ কীর্তি আজাদ।",
-   "category": "desher",
-   "image": "",
-   "trend": 63.1,
-   "tags": [
-    "rajya",
-    "desh",
-    "rajneeti"
-   ],
-   "published": "2026-12-17T11:00:21+00:00"
-  },
-  {
    "id": "4b1221cc1eaa12ee",
    "title": "পাকিস্তান বা বাংলাদেশ নয়, ভারত-ইইউ বাণিজ্য চুক্তিতে সবচেয়ে বেশি চাপে কোন দেশ?",
    "summary": "ভারত ও ইউরোপীয় ইউনিয়নের (ইইউ) মুক্ত বাণিজ্য চুক্তির প্রভাব শুধু দুই পক্ষের মধ্যেই সীমাবদ্ধ থাকছে না। এই সমঝোতার জেরে নতুন প্রতিযোগিতার মুখে পড়তে পারে তুরস্কও। এত দিন ইউরোপের…।",
    "category": "desher",
    "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/india-eu2.jpg",
-   "trend": 62.6,
+   "trend": 60.8,
    "tags": [
     "desh",
     "byabsa"
@@ -86,7 +97,7 @@
    "summary": "তৃণমূল সাংসদ অভিষেক বন্দ্যোপাধ্যায়ের (Abhishek Banerjee) নিরাপত্তা মামলা কলকাতা হাইকোর্টে ফেরাল সুপ্রিম কোর্ট। জেড প্লাস নিরাপত্তার আর্জি ফিরিয়ে দিয়ে সাংসদকে ফের হাইকোর্টের দ্বারস্থ হতে নির্দেশ দিলেন সুপ্রিম কোর্টের…।",
    "category": "desher",
    "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/Abhishek-Banerjee.jpg",
-   "trend": 62.0,
+   "trend": 60.2,
    "tags": [
     "kolkata",
     "rajneeti",
@@ -100,7 +111,7 @@
    "summary": "সিইও অফিসের আগুনে ষড়যন্ত্রের গন্ধ পেলেন প্রাক্তন মুখ্যমন্ত্রী মমতা বন্দ্যোপাধ্যায় (Mamata Banerjee)! তৃণমূল নেত্রী দাবি করলেন যে একের পর এক ঘটনায় মানুষের গণতান্ত্রিক অধিকার কেড়ে নেওয়া হচ্ছে। বুধবার…।",
    "category": "desher",
    "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/mamata.jpg",
-   "trend": 61.7,
+   "trend": 59.8,
    "tags": [
     "rajya",
     "rajneeti"
@@ -113,7 +124,7 @@
    "summary": "",
    "category": "desher",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-17/h58az88w/joon.webp",
-   "trend": 61.2,
+   "trend": 59.4,
    "tags": [
     "khela",
     "desh"
@@ -126,7 +137,7 @@
    "summary": "",
    "category": "world",
    "image": "",
-   "trend": 61.2,
+   "trend": 59.4,
    "tags": [
     "bidesh"
    ],
@@ -138,7 +149,7 @@
    "summary": "",
    "category": "desher",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-17/dpz8689g/LEAD-2-copy.webp",
-   "trend": 59.8,
+   "trend": 57.9,
    "tags": [
     "khela",
     "desh"
@@ -151,36 +162,11 @@
    "summary": "",
    "category": "world",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-17/rfg0of02/BMS.webp",
-   "trend": 58.0,
+   "trend": 56.2,
    "tags": [
     "bidesh"
    ],
    "published": "2026-12-17T12:39:57+00:00"
-  },
-  {
-   "id": "ec23f15f27e30b44",
-   "title": "বিদেশে বসেই আচমকা মিটিং ডাকলেন বস, ১০ মিনিটে কয়েকশো কর্মীকে ছাঁটাই করল IBM",
-   "summary": "",
-   "category": "desher",
-   "image": "https://cf-images.assettype.com/eisamay/2026-12-17/4uxaywkl/New-Project-5.webp",
-   "trend": 57.4,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-17T09:07:44+00:00"
-  },
-  {
-   "id": "5e4ffef4e1f420df",
-   "title": "IPL 2027-এর জন্য ক্যাপ্টেনের নাম ঘোষণা রাজস্থান রয়্যালসের, কপাল খুলল যশস্বীর?",
-   "summary": "",
-   "category": "desher",
-   "image": "https://cf-images.assettype.com/eisamay/2026-12-17/rwhapt9e/jaiswal.webp",
-   "trend": 57.3,
-   "tags": [
-    "khela",
-    "desh"
-   ],
-   "published": "2026-12-17T12:25:34+00:00"
   },
   {
    "id": "d0c144c17dcad17a",
@@ -188,7 +174,7 @@
    "summary": "উত্তরপ্রদেশের মৎস্যমন্ত্রী সঞ্জয় নিষাদ বিজেপির বিরুদ্ধে বিক্ষোভে নেমেছেন। সম্প্রদায়ের দাবি মেনে নেওয়ার আহ্বান। বিস্তারিত পড়ুন।",
    "category": "desher",
    "image": "https://cdn.bartamanpatrika.com/images/2026/12/17/U0qgJBQlUrMMIkD2_og.png",
-   "trend": 57.2,
+   "trend": 55.4,
    "tags": [
     "rajneeti",
     "desh"
@@ -201,7 +187,7 @@
    "summary": "",
    "category": "desher",
    "image": "",
-   "trend": 56.7,
+   "trend": 54.9,
    "tags": [
     "khela",
     "byabsa",
@@ -215,7 +201,7 @@
    "summary": "স্ট্র্যান্ড রোডের অগ্নিকাণ্ডে বিজেপিকে তীব্র আক্রমণ করেন মমতা বন্দ্যোপাধ্যায়। কুলটির খনি দুর্ঘটনারও কথা বলেন তিনি। বিস্তারিত পড়ুন।",
    "category": "desher",
    "image": "https://cdn.bartamanpatrika.com/images/2026/12/17/uIs9CTe9KP6laGv9_og.png",
-   "trend": 56.7,
+   "trend": 54.9,
    "tags": [
     "rajya",
     "rajneeti"
@@ -223,28 +209,56 @@
    "published": "2026-12-17T12:33:45+00:00"
   },
   {
-   "id": "41f32bd6e55827ee",
-   "title": "Kirti Azad: 'আমি গদ্দার হলে আপনি কী?' ব্যবসায়ী দর্শন হিরানন্দানির থেকে কী কী সুবিধা, মহুয়ার বিরুদ্ধে বিস্ফোরক কীর্তি",
-   "summary": "",
+   "id": "cb9e9e11533b0a4b",
+   "title": "নতুন বছরে একগুচ্ছ নিয়মে বদল, ১ জানুয়ারি থেকে কী কী অসুবিধায় পড়বেন গ্রাহকেরা?",
+   "summary": "কলকাতা: নতুন বছরের প্রথম দিন অর্থাৎ ২০২৭ সালের ১ জানুয়ারি থেকে আমজনতার দৈনন্দিন জীবনের সঙ্গে যুক্ত একাধিক গুরুত্বপূর্ণ নিয়মে বড়সড় পরিবর্তন আসতে চলেছে। ডিজিটাল জালিয়াতি রুখতে এবং গ্রাহকদের…।",
    "category": "desher",
-   "image": "",
-   "trend": 54.5,
+   "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/2027.jpg",
+   "trend": 53.8,
    "tags": [
+    "kolkata",
     "desh"
    ],
-   "published": "2026-12-17T10:29:00+00:00"
+   "published": "2026-12-17T10:50:48+00:00"
   },
   {
-   "id": "f5c5f5dbc3b4682f",
-   "title": "Meta AI : Meta আনল আপনার ব্যক্তিগত এজেন্ট, এক চ্যাটেই ফ্লাইট বুকিং থেকে খাবার অর্ডার করে দেবে Muse AI",
-   "summary": "Meta আনল আপনার ব্যক্তিগত এজেন্ট, এক চ্যাটেই ফ্লাইট বুকিং থেকে খাবার অর্ডার করে দেবে Muse AI।",
+   "id": "2f4f591759796e3a",
+   "title": "মরা জলহস্তীর মাংস দিয়ে ফিস্ট! কেনিয়ার ৫ জনের মৃত্যু, অসুস্থ দেড়শোরও বেশি",
+   "summary": "কেনিয়ার স্বাস্থ্য দপ্তর সূত্রে খবর, জলহস্তীটির মাংস পরীক্ষা করে জানা গিয়েছে, প্রাণীটি সংক্রামক মারণরোগ অ্যানথ্রাক্সে আক্রান্ত হয়ে মারা গিয়েছিল।",
    "category": "desher",
-   "image": "https://feeds.abplive.com/onecms/images/uploaded-images/2026/12/17/052306acf7bad86238d4b0591009553d1797485755818223_original.png",
-   "trend": 53.9,
+   "image": "",
+   "trend": 53.4,
    "tags": [
     "desh"
    ],
-   "published": "2026-12-17T05:36:28+00:00"
+   "published": "2026-12-17T13:04:09+00:00"
+  },
+  {
+   "id": "90ec71d154bc7157",
+   "title": "জঙ্গলে শুকনো কাঠ কুড়োতে যাওয়ায় আদিবাসী মহিলাদের কান ধরে ওঠবস নিয়ে কংগ্রেস বনাম বিজেপি",
+   "summary": "",
+   "category": "desher",
+   "image": "https://cf-images.assettype.com/eisamay/2026-12-17/rv0yeojk/Tribal-Women.png",
+   "trend": 52.9,
+   "tags": [
+    "rajneeti",
+    "desh"
+   ],
+   "published": "2026-12-17T12:53:29+00:00"
+  },
+  {
+   "id": "2702397dc65d3123",
+   "title": "প্রথমার্ধে ২-১ গোলে পিছিয়ে মোহনবাগান, আত্মঘাতী গোল মেহতাবের",
+   "summary": "সায়ন সেনগুপ্ত, কলকাতা: আজ বিকেলে মুম্বাই সিটি এফসির বিরুদ্ধে খেলতে নেমেছে মোহনবাগান (Mohun Bagan)। ইতিমধ্যেই শেষ হয়ে গিয়েছে ম্যাচের প্রথমার্ধ। যেখানে আপাতত ২-১ গোলের ব্যবধানে এগিয়ে রয়েছে মুম্বাই…।",
+   "category": "desher",
+   "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/mohun-bagan-trail-mumbai-city-fc-2-1-half-time-mehtab-singh-own-goal.jpg",
+   "trend": 52.7,
+   "tags": [
+    "kolkata",
+    "desh",
+    "khela"
+   ],
+   "published": "2026-12-17T13:09:07+00:00"
   },
   {
    "id": "964ce0bf4af5eb72",
@@ -252,7 +266,7 @@
    "summary": "",
    "category": "desher",
    "image": "https://cdn.bartamanpatrika.com/images/2026/12/17/E08n5A1Dz5FtOBCZ_og.png",
-   "trend": 53.2,
+   "trend": 51.4,
    "tags": [
     "desh"
    ],
@@ -264,7 +278,7 @@
    "summary": "নয়াদিল্লি: অষ্টম বেতন কমিশন কবে কার্যকর হবে, নতুন বেতন কাঠামোয় কতটা বাড়বে মাইনে, এই প্রশ্নের উত্তর এখনও মেলেনি। তার মধ্যেই কেন্দ্রীয় সরকারি কর্মচারী ও পেনশনভোগীদের জন্য দু’টি সম্ভাব্য…।",
    "category": "desher",
    "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/8th-pay-commission-new.jpg",
-   "trend": 53.0,
+   "trend": 51.2,
    "tags": [
     "desh"
    ],
@@ -276,7 +290,7 @@
    "summary": "ইসলামাবাদ যখন জে-৩৫ (J-35A) স্টিলথ যুদ্ধবিমান সংগ্রহের চেষ্টা চালাচ্ছে, তখন চিনা কমিউনিস্ট পার্টির মুখপত্র ‘গ্লোবাল টাইমস’ – ‘পাকিস্তানের শত্রুদের’ উদ্দেশ্যে একটি পরোক্ষ সতর্কবার্তা দিয়েছে। পাকিস্তানের এই যুদ্ধবিমানগুলো কেনার…।",
    "category": "desher",
    "image": "https://kolkata24x7.in/wp-content/uploads/2026/11/China-J-35A.jpg",
-   "trend": 52.6,
+   "trend": 50.8,
    "tags": [
     "desh"
    ],
@@ -288,7 +302,7 @@
    "summary": "দিনকয়েক আগে ভরা সভায় পাকিস্তানের প্রতিষ্ঠাতা মহম্মদ আলি জিন্নাকে প্রণাম জানান হাত শিবিরের এক নেতা।",
    "category": "world",
    "image": "",
-   "trend": 52.3,
+   "trend": 50.5,
    "tags": [
     "rajneeti",
     "bidesh"
@@ -301,7 +315,7 @@
    "summary": "বুধবার ব্রাসেলসে ইউরোপীয় কাউন্সিলের প্রেসিডেন্ট আন্তোনিও কোস্টা এবং ইউরোপীয় কমিশনের প্রেসিডেন্ট উরসুলা ফন ডের লেয়েনের উপস্থিতিতে ইউরোপীয় ইউনিয়নের সঙ্গে ঐতিহাসিক মুক্ত বাণিজ্য চুক্তি স্বাক্ষর করেন মোদি।",
    "category": "world",
    "image": "",
-   "trend": 52.0,
+   "trend": 50.2,
    "tags": [
     "byabsa",
     "bidesh"
@@ -314,11 +328,36 @@
    "summary": "বেজিং: চিনের এক প্রান্ত থেকে অন্য প্রান্তে যাওয়ার পথে ট্রেনের জানলা দিয়ে চোখে পড়তে পারে বিস্তীর্ণ জলাভূমি, শহর, চাষের জমি। অথচ গোটা পথেই রেললাইন ছেড়ে অন্য কোনও সেতুতে উঠতে…।",
    "category": "world",
    "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/china-bridge.jpg",
-   "trend": 51.6,
+   "trend": 49.8,
    "tags": [
     "bidesh"
    ],
    "published": "2026-12-17T12:12:02+00:00"
+  },
+  {
+   "id": "590d16493e4896fb",
+   "title": "পর্যটনে নয়া আকর্ষণ পুরুলিয়া! চারটি জলাশয়ে ভাসমান রেস্তরাঁ তৈরির পরিকল্পনা",
+   "summary": "পুরুলিয়া: পর্যটনের মানচিত্রে আরও আকর্ষণীয় করে তুলতে এবার একাধিক অভিনব (Floating Restaurants)পরিকল্পনা হাতে নিচ্ছে পুরুলিয়া জেলা প্রশাসন। পাহাড়, জঙ্গল, জলাশয় এবং প্রাকৃতিক সৌন্দর্যের জন্য এমনিতেই পর্যটকদের কাছে বিশেষ…।",
+   "category": "desher",
+   "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/purulia-1.jpg",
+   "trend": 49.2,
+   "tags": [
+    "desh"
+   ],
+   "published": "2026-12-17T13:20:23+00:00"
+  },
+  {
+   "id": "6d1ebd0cd73fe275",
+   "title": "পণের টাকা না মেলায় মহিলাকে খুনের অভিযোগ, দত্তপুকুরে চাঞ্চল্য",
+   "summary": "",
+   "category": "desher",
+   "image": "https://cf-images.assettype.com/eisamay/2026-12-17/qngcbo53/thumb-2026-12-17T153409.933.png",
+   "trend": 48.7,
+   "tags": [
+    "byabsa",
+    "desh"
+   ],
+   "published": "2026-12-17T10:10:37+00:00"
   },
   {
    "id": "14b2ce59060ec278",
@@ -326,7 +365,7 @@
    "summary": "চিনাকুড়ি খনি দুর্ঘটনায় মোদির ২ লক্ষ টাকা ক্ষতিপূরণের ঘোষণা। মৃতদের পরিবারের প্রতি শোক ও সমবেদনা। বিস্তারিত পড়ুন।",
    "category": "world",
    "image": "https://cdn.bartamanpatrika.com/images/2026/12/17/1fpLDJ8YnouDy8tX_og.png",
-   "trend": 50.3,
+   "trend": 48.5,
    "tags": [
     "byabsa",
     "rajneeti",
@@ -340,7 +379,7 @@
    "summary": "গুণমান পরীক্ষায় ব্যর্থ এমন মাউথওয়াশ (Mouthwash) ব্যবহার হচ্ছিল খোদ সরকারি হাসপাতালে! ল্যাবের পরীক্ষার ফলে জানা গিয়েছে ওই মাউথওয়াশ তৈরি হয়েছে অত্যন্ত ত্রুটিপূর্ণভাবে। মাউথওয়াশগুলি ব্যবহারযোগ্য নয়, ব্যবহার করলেই ক্ষতি…।",
    "category": "desher",
    "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/swastha-bhawan.jpg",
-   "trend": 49.9,
+   "trend": 48.1,
    "tags": [
     "desh"
    ],
@@ -352,7 +391,7 @@
    "summary": "২০ নভেম্বর প্রকাশ্যে এসেছিল ৩৭টি জেলার পঞ্চায়েত নির্বাচনের ফলাফল। সেখানেও ‘শোচনীয়’ ফল করে বিজেপি। অন্যদিকে উত্থান হয় কংগ্রেসের।",
    "category": "desher",
    "image": "",
-   "trend": 49.8,
+   "trend": 48.0,
    "tags": [
     "rajneeti",
     "desh"
@@ -365,7 +404,7 @@
    "summary": "কনকনে শীতের মধ্যেই এই দিন থেকে নামবে বৃষ্টি, হাড় কাঁপাবে ঠান্ডা, স্যাটেলাইটে ধরা পড়ল ছবি।",
    "category": "desher",
    "image": "https://feeds.abplive.com/onecms/images/uploaded-images/2026/12/17/26f87c727b5d36077f7eae3490cbbb68179748553737753_original.jpg",
-   "trend": 49.7,
+   "trend": 47.9,
    "tags": [
     "abhawa",
     "desh"
@@ -378,7 +417,7 @@
    "summary": "",
    "category": "desher",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-17/m0gwvmwg/thumb-2026-12-17T175753.556.png",
-   "trend": 49.7,
+   "trend": 47.9,
    "tags": [
     "desh"
    ],
@@ -390,73 +429,36 @@
    "summary": "",
    "category": "desher",
    "image": "",
-   "trend": 49.4,
+   "trend": 47.6,
    "tags": [
     "desh"
    ],
    "published": "2026-12-17T08:47:00+00:00"
   },
   {
-   "id": "a109a94259b2aa61",
-   "title": "২০২৭ সালে ধরাছোঁয়ার বাইরে যাবে সোনার দাম! ভয়ঙ্কর ভবিষ্যদ্বাণী বাবা ভাঙ্গার",
-   "summary": "আমজনতা থেকে শুরু করে লগ্নিকারী, সবার মনেই এখন একটাই প্রশ্ন। ২০২৭ সালে কী হবে?।",
-   "category": "desher",
-   "image": "https://www.sangbadpratidin.in/wp-content/uploads/2026/05/Gold-6-118x66.jpg",
-   "trend": 48.9,
-   "tags": [
-    "byabsa",
-    "desh"
-   ],
-   "published": "2026-12-17T12:37:46+00:00"
-  },
-  {
-   "id": "03e13f7a7bbb99f6",
-   "title": "উত্তর ও দক্ষিণ ভারতের আধ্যাত্মিক মেলবন্ধন, উত্তরাখণ্ডের কার্তিকস্বামী ধামে প্রথমবার জ্বলল ‘কার্তিক মহাদীপম’",
-   "summary": "উত্তরাখণ্ডের কার্তিকস্বামী ধামে প্রথমবার জ্বলল কার্তিক মহাদীপম। মুখ্যমন্ত্রী ধামি বললেন, এটি ভারতের সাংস্কৃতিক ঐক্যের প্রতীক। বিস্তারিত পড়ুন।",
-   "category": "desher",
-   "image": "https://cdn.bartamanpatrika.com/images/2026/12/17/ZIS6mnTKxqxhQ2QI_original.webp",
-   "trend": 48.9,
-   "tags": [
-    "desh",
-    "rajneeti"
-   ],
-   "published": "2026-12-17T12:37:08+00:00"
-  },
-  {
-   "id": "4b691ff827c13838",
-   "title": "‘লিপস্টিক-পাউডারে সংসদকে নিলামে তোলার’ অভিযোগ তুললেন কীর্তি, এবার পাল্টা বললেন মহুয়াও",
-   "summary": "",
-   "category": "desher",
-   "image": "",
-   "trend": 48.7,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-17T11:53:00+00:00"
-  },
-  {
-   "id": "9cca7635e093c20d",
-   "title": "চিনাকুড়ি খনিতে উদ্ধার অভিযানে যুদ্ধকালীন তৎপরতা, যোগ দিল সিঙ্গারেনির দুই বিশেষজ্ঞ দল",
+   "id": "463a6d639aeca739",
+   "title": "চিনাকুড়ি খনিতে আরও ১৭টি দেহ উদ্ধার! অভিযানে যোগ দিলেন সিল্কিয়ারার বিশেষজ্ঞ আর্নল্ড ডিক্স",
    "summary": "",
    "category": "world",
    "image": "",
-   "trend": 47.7,
+   "trend": 46.0,
    "tags": [
     "bidesh"
    ],
-   "published": "2026-12-17T05:33:00+00:00"
+   "published": "2026-12-16T15:14:00+00:00"
   },
   {
-   "id": "8c91c1fd6ee5d721",
-   "title": "সমুদ্রসৈকত নয়, রত্নের টানে শ্রীলঙ্কার এই শহরে ভিড় জমাচ্ছেন পর্যটকরা, ভ্রমণের খরচ কত?",
-   "summary": "যাঁরা বিয়ের আংটির জন্য একেবারে অন্য রকম, নিজস্ব নকশার রত্ন খুঁজছেন, তাঁদের কাছে এই শহর এখন স্বপ্নের ঠিকানা।",
+   "id": "a291d08929859813",
+   "title": "আমেরিকার বাজারে সুগন্ধ ছড়াচ্ছে বাংলার গোবিন্দভোগ ও তুলাইপাঞ্জি",
+   "summary": "",
    "category": "world",
-   "image": "https://www.sangbadpratidin.in/wp-content/uploads/2026/12/srilanka-1-118x66.jpg",
-   "trend": 44.4,
+   "image": "https://cf-images.assettype.com/eisamay/2026-12-17/p39vzndl/New-Project-5.webp",
+   "trend": 41.9,
    "tags": [
-    "bidesh"
+    "bidesh",
+    "byabsa"
    ],
-   "published": "2026-12-17T11:06:37+00:00"
+   "published": "2026-12-17T13:13:37+00:00"
   },
   {
    "id": "5554fc0388ec2593",
@@ -464,7 +466,7 @@
    "summary": "",
    "category": "world",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-17/5a3w9v93/Shakespeare-at-an-Debt-Hearing",
-   "trend": 43.4,
+   "trend": 41.6,
    "tags": [
     "byabsa",
     "bidesh"
@@ -477,7 +479,7 @@
    "summary": "",
    "category": "world",
    "image": "",
-   "trend": 41.7,
+   "trend": 39.9,
    "tags": [
     "rajneeti",
     "bidesh"
@@ -490,23 +492,23 @@
    "summary": "",
    "category": "world",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-17/xgoujicx/Coal-Mine.png",
-   "trend": 40.1,
+   "trend": 38.3,
    "tags": [
     "bidesh"
    ],
    "published": "2026-12-17T12:01:59+00:00"
   },
   {
-   "id": "02fcd33dbec9bf80",
-   "title": "চিনাকুড়ির ঘটনায় স্বতঃপ্রণোদিত মামলা নিতে প্রিন্সিপাল বেঞ্চের অনুমতি চাইল জাতীয় পরিবেশ আদালতের পূর্বাঞ্চল শাখা",
+   "id": "e872b27649a60bf2",
+   "title": "চিনাকুড়ি খনির উদ্ধারকাজ নিয়ে ডিজিপি-র সঙ্গে বৈঠক কিষান রেড্ডির, খতিয়ে দেখলেন অগ্রগতি",
    "summary": "",
    "category": "world",
-   "image": "https://cf-images.assettype.com/eisamay/2026-12-17/dkbbaeed/eisamay2026-12-16q9vdcxzz20261214089L-1.avif",
-   "trend": 31.4,
+   "image": "",
+   "trend": 28.9,
    "tags": [
     "bidesh"
    ],
-   "published": "2026-12-17T09:07:30+00:00"
+   "published": "2026-12-17T08:33:00+00:00"
   }
  ]
 }
