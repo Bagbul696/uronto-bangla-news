@@ -286,7 +286,10 @@ def piper_tts(text, out_wav, workdir):
           "equalizer=f=2800:width_type=o:width=1:g=4,"
           "equalizer=f=6000:width_type=o:width=1:g=2,"
           "acompressor=threshold=-20dB:ratio=2.5:attack=5:release=180,"
-          "loudnorm=I=-14:TP=-1.5")
+          # loudnorm upsamples to 192kHz; without this the voice wav
+          # (and every segment AAC, 96kHz) mismatches slate audio
+          # and live joins glitch/cut (Bagbul 2026-12-18)
+          "loudnorm=I=-14:TP=-1.5,aresample=48000")
     r = run(["ffmpeg", "-y", "-v", "error", "-i", raw, "-af", af, out_wav])
     if r.returncode != 0:  # last resort: raw piper voice, no processing
         r = run(["ffmpeg", "-y", "-v", "error", "-i", raw, out_wav])

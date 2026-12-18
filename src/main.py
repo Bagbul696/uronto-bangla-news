@@ -311,13 +311,17 @@ def build(mode, max_items, outdir, state_path, dry_items=None, light=False, live
     fc.append("[bedraw][vkey]sidechaincompress=threshold=0.01:ratio=12:attack=10:release=250[bed]")
     labels.append("[bed]")
     fc.append("".join(labels) + f"amix=inputs={len(labels)}:duration=first:normalize=0,"
-              "loudnorm=I=-14:TP=-1.5,alimiter=limit=0.95[aout]")
+              # aresample after loudnorm: loudnorm output is 192kHz,
+              # which made segment AAC 96kHz mono and cut live audio
+              # at segment joins (Bagbul 2026-12-18)
+              "loudnorm=I=-14:TP=-1.5,aresample=48000,alimiter=limit=0.95[aout]")
     stamp = now.strftime("%Y%m%d-%H%M")
     video = os.path.join(outdir, f"uronto-{mode}-{stamp}.mp4")
     cmd = ["ffmpeg", "-y", "-v", "error"] + inputs + [
         "-filter_complex", ";".join(fc), "-map", "[vout]", "-map", "[aout]",
         "-t", f"{_vtotal:.2f}", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "23",
-        "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", video]
+        "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-ac", "2",
+        "-movflags", "+faststart", video]
     subprocess.run(cmd, check=True)
     thumb = os.path.join(outdir, f"uronto-{mode}-{stamp}-thumb.jpg")
     if not light:

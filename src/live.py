@@ -72,7 +72,7 @@ def standby_segment(workdir, seconds=45):
          "-i", os.path.join(workdir, "bed.wav"), "-t", str(seconds),
          "-vf", "fps=24,format=yuv420p", "-c:v", "libx264",
          "-preset", "ultrafast", "-crf", "23", "-c:a", "aac",
-         "-b:a", "160k", "-shortest", out], check=True)
+         "-b:a", "160k", "-ar", "48000", "-ac", "2", "-shortest", out], check=True)
     return out
 
 
@@ -119,7 +119,7 @@ def promo_segment(workdir, variant, seconds=PROMO_SECONDS):
          "-i", os.path.join(workdir, "bed.wav"), "-t", str(seconds),
          "-vf", "fps=24,format=yuv420p", "-c:v", "libx264",
          "-preset", "ultrafast", "-crf", "23", "-c:a", "aac",
-         "-b:a", "160k", "-shortest", out], check=True)
+         "-b:a", "160k", "-ar", "48000", "-ac", "2", "-shortest", out], check=True)
     return out
 
 
@@ -182,20 +182,24 @@ ENCODER_LOG = None  # opened in run(); encoder stderr goes here
 
 
 def start_encoder(dest):
-    """Single RTMP encoder fed MPEG-TS over stdin, so segment
+    """Single RTMP connection fed MPEG-TS over stdin, so segment
     changes never drop the YouTube connection.
     -v warning + stderr to encoder.log (2026-12-17 crash fix):
     with -v error a dead RTMP/flv connection was invisible in the
-    job log until BrokenPipe killed the session."""
+    job log until BrokenPipe killed the session.
+    Stream-copy since 2026-12-18: the feeder now normalizes every
+    segment to identical 720p24 + AAC 48kHz stereo with continuous
+    timestamps. The old design (feeder -c copy of files whose PTS
+    restart at ~1.4s and whose audio flipped 96kHz mono <->
+    44.1kHz mono, re-encoded here) made this encoder clamp
+    non-monotonic DTS at every join — speech cut out / vanished
+    for whole segments (Bagbul: "NEWS LIVE A KOTHA BADCHE").
+    Reproduced locally: 25s seg + 18s promo + 25s seg gave 25s of
+    silence and audio timestamps running to 111s; the feeder-
+    normalize design gives a continuous 68s with no gaps."""
     cmd = ["ffmpeg", "-y", "-v", "warning", "-fflags", "+genpts",
            "-f", "mpegts", "-i", "pipe:0",
-           "-vf", "scale=1280:720,fps=24,format=yuv420p",
-           "-c:v", "libx264", "-preset", "veryfast", "-b:v", "2500k",
-           "-maxrate", "2500k", "-bufsize", "5000k", "-g", "48",
-           "-keyint_min", "48", "-sc_threshold", "0",
-           "-c:a", "aac", "-b:a", "128k", "-ar", "44100",
-           "-af", "aresample=async=1:first_pts=0",
-           "-f", "flv", dest]
+           "-c", "copy", "-f", "flv", dest]
     return subprocess.Popen(cmd, stdin=subprocess.PIPE,
                             stderr=ENCODER_LOG)
 
@@ -221,11 +225,43 @@ def start_encoder_retry(dest, attempts=5):
     raise RuntimeError(f"encoder failed to start after {attempts} tries, rc={last}")
 
 
-def feed_segment(enc, path):
-    """Play one segment in realtime into the encoder."""
+def segment_duration(path):
+    """Container/stream duration in seconds (0.0 if unprobeable)."""
+    try:
+        out = subprocess.check_output(
+            ["ffprobe", "-v", "error", "-show_entries",
+             "format=duration:stream=duration", "-of", "csv=p=0", path],
+            timeout=30).decode()
+        vals = [float(x) for x in out.replace(",", "\n").split()
+                if x not in ("", "N/A")]
+        return max(vals) if vals else 0.0
+    except Exception:
+        return 0.0
+
+
+def feed_segment(enc, path, ts_offset=0.0):
+    """Play one segment in realtime into the encoder, normalized.
+
+    Every segment (news/promo/standby, whatever its source format)
+    is decoded and re-encoded to the SAME stream shape — 720p24
+    H.264 + AAC 48kHz stereo — with timestamps rebased to zero
+    and then shifted by ts_offset (cumulative seconds already fed
+    on this RTMP connection). The encoder stream-copies, so joins
+    are seamless: no PTS resets, no sample-rate flips, no DTS
+    clamping (the 2026-12-18 audio-cutting root cause).
+    Returns the segment duration so the caller can advance
+    ts_offset after a successful feed."""
+    dur = segment_duration(path)
     p = subprocess.Popen(
         ["ffmpeg", "-v", "error", "-re", "-i", path,
-         "-c", "copy", "-f", "mpegts", "pipe:1"],
+         "-vf", "scale=1280:720,fps=24,format=yuv420p,setpts=N/(24*TB)",
+         "-af", "aresample=48000:async=1:first_pts=0,asetpts=N/SR/TB",
+         "-c:v", "libx264", "-preset", "ultrafast", "-b:v", "2500k",
+         "-maxrate", "2500k", "-bufsize", "5000k", "-g", "48",
+         "-keyint_min", "48", "-sc_threshold", "0",
+         "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2",
+         "-f", "mpegts", "-output_ts_offset", f"{ts_offset:.3f}",
+         "pipe:1"],
         stdout=subprocess.PIPE)
     try:
         while True:
@@ -244,6 +280,7 @@ def feed_segment(enc, path):
             pass
         raise BrokenPipeError(f"encoder pipe broke feeding {path}: {e}")
     p.wait()
+    return dur
 
 
 def prebuild_slates(workroot):
@@ -306,11 +343,13 @@ def run(dest, max_minutes, max_items, workroot):
     played = 0
     news_played = 0
     promo_idx = 0
+    ts_offset = 0.0  # cumulative seconds fed on this RTMP connection
     try:
         while time.time() < stop_at:
             if enc.poll() is not None:
                 log(f"encoder exited rc={enc.returncode} — restarting")
                 enc = start_encoder_retry(dest)
+                ts_offset = 0.0  # new RTMP connection: timestamps restart
             if PROMO_EVERY and news_played >= PROMO_EVERY:
                 # own-channel promo break (prebuilt file; builder
                 # keeps filling the queue meanwhile)
@@ -351,7 +390,12 @@ def run(dest, max_minutes, max_items, workroot):
                     if enc.poll() is not None:
                         log(f"encoder rc={enc.returncode} before feed — restarting")
                         enc = start_encoder_retry(dest)
-                    feed_segment(enc, seg)
+                        ts_offset = 0.0
+                    dur = feed_segment(enc, seg, ts_offset)
+                    # +0.04 guard: container duration can end a hair
+                    # before the last audio frame; a 40ms gap is
+                    # inaudible, an overlap clamps DTS
+                    ts_offset += dur + 0.04
                     fed = True
                     break
                 except BrokenPipeError as e:
@@ -365,6 +409,7 @@ def run(dest, max_minutes, max_items, workroot):
                         raise
                     time.sleep(min(30, 5 * attempt))
                     enc = start_encoder_retry(dest)
+                    ts_offset = 0.0  # new RTMP connection
             if not fed:
                 continue
             played += 1
