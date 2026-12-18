@@ -1,25 +1,13 @@
 {
- "updated": "2026-12-18T18:29:45.822886+05:30",
+ "updated": "2026-12-18T18:59:54.076309+05:30",
  "items": [
-  {
-   "id": "b647ec3f7c909364",
-   "title": "বিয়ের জন্য পাকিস্তানে গিয়েছিলেন ব্রিটিশ যুবক, বিয়ের দু’দিন পরেই মৃত্যু হল দুর্ঘটনায়! পারিবারিক বিবাদের জেরে খুন?",
-   "summary": "বিয়ের দু’দিন পর পাকিস্তানে দুর্ঘটনায় নিহত ব্রিটিশ যুবক মুসাইয়াব আব্বাস। পারিবারিক বিবাদের জেরে কি খুন? বিস্তারিত পড়ুন।",
-   "category": "world",
-   "image": "https://cdn.bartamanpatrika.com/images/2026/12/18/zS6pB0GQ3pdke8VC_og.png",
-   "trend": 85.3,
-   "tags": [
-    "bidesh"
-   ],
-   "published": "2026-12-18T12:05:04+00:00"
-  },
   {
    "id": "28bede9225870cad",
    "title": "সরকারি কর্মীদের বড় সুখবর! অষ্টম বেতন কমিশনে বেতন বাড়বে ১৫,৪০০ টাকা",
    "summary": "নয়াদিল্লি: দ্রব্যমূল্যের ঊর্ধ্বগতির এই বাজারে কেন্দ্রীয় সরকারি কর্মচারী এবং পেনশনভোগীদের জন্য (8th Pay Commission)এক আশার আলো দেখাল আন্তর্জাতিক আর্থিক ও বিনিয়োগ সংস্থা জেপি মরগান (JPMorgan)। অষ্টম বেতন কমিশনের…।",
    "category": "desher",
    "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/pay-commission.jpg",
-   "trend": 79.7,
+   "trend": 78.2,
    "tags": [
     "desh",
     "byabsa"
@@ -32,7 +20,7 @@
    "summary": "",
    "category": "desher",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-18/poo4a000/Su-9.webp",
-   "trend": 73.1,
+   "trend": 71.6,
    "tags": [
     "rajya"
    ],
@@ -44,7 +32,7 @@
    "summary": "কলকাতা: রাজ্যের শিল্পায়নকে কলকাতা ও তার আশপাশের কয়েকটি নির্দিষ্ট অঞ্চলের (Investment Policy)মধ্যে সীমাবদ্ধ না রেখে এবার জেলা ও মহকুমা স্তরেও ছড়িয়ে দিতে উদ্যোগী পশ্চিমবঙ্গ সরকার। শিল্পে বিনিয়োগ বাড়ানো,…।",
    "category": "desher",
    "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/bengal-industry-1.jpg",
-   "trend": 72.3,
+   "trend": 70.8,
    "tags": [
     "kolkata",
     "rajya"
@@ -57,7 +45,7 @@
    "summary": "রাজ্য আদানির থেকে ২৫ বছরের জন্য ২,৫০০ মেগাওয়াট পরিবেশবান্ধব বিদ্যুৎ কিনবে। মুখ্যমন্ত্রীর উপস্থিতিতে স্বাক্ষরিত চুক্তি। বিস্তারিত পড়ুন।",
    "category": "desher",
    "image": "https://cdn.bartamanpatrika.com/images/2026/12/18/Tm8V1jmANeXhZzov_og.png",
-   "trend": 71.9,
+   "trend": 70.4,
    "tags": [
     "rajneeti",
     "desh"
@@ -70,11 +58,23 @@
    "summary": "",
    "category": "desher",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-18/vu0euosf/Adani-Group",
-   "trend": 67.8,
+   "trend": 66.3,
    "tags": [
     "desh"
    ],
    "published": "2026-12-18T11:15:22+00:00"
+  },
+  {
+   "id": "bcb062b4cfabc369",
+   "title": "২০ বছরের তরুণীর প্রেমে পড়লেন গুকেশ? ইনস্টাগ্রাম পোস্টে ভারতীয় দাবাড়ুর সঙ্গে কে?",
+   "summary": "",
+   "category": "desher",
+   "image": "https://cf-images.assettype.com/eisamay/2026-12-18/3wlr0r2v/gukesh-kata.webp",
+   "trend": 63.4,
+   "tags": [
+    "desh"
+   ],
+   "published": "2026-12-18T11:38:47+00:00"
   },
   {
    "id": "aa7d543b08df0250",
@@ -82,7 +82,7 @@
    "summary": "",
    "category": "desher",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-18/cqi4556q/BLRO-Office.webp",
-   "trend": 64.9,
+   "trend": 63.4,
    "tags": [
     "byabsa",
     "desh"
@@ -90,65 +90,67 @@
    "published": "2026-12-18T11:37:17+00:00"
   },
   {
-   "id": "b1191aca120f8f5b",
-   "title": "Murder Plan: প্রেমিকের সঙ্গে মিলে স্বামীকে বিদ্যুৎপৃষ্ট করে খুনের ‘নিখুঁত প্ল্যান’! আচমকা ‘পাওয়ার কাট’, কীভাবে ভেস্তে গেল হত্যার ছক?",
-   "summary": "",
-   "category": "desher",
-   "image": "",
-   "trend": 64.4,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-18T12:28:00+00:00"
-  },
-  {
    "id": "e189941d3d31c3f8",
    "title": "Chinakuri: বিকল হতেই বন্ধ হয়ে পড়ে উদ্ধারকাজ! ১২ ঘণ্টা পর চালু চিনাকুড়ি কোলিয়ারির পাখা, ১৫ দিনের মধ্যে...তদন্তেও বড় নির্দেশ",
    "summary": "",
    "category": "world",
    "image": "",
-   "trend": 63.7,
+   "trend": 62.2,
    "tags": [
     "bidesh"
    ],
    "published": "2026-12-18T12:53:00+00:00"
   },
   {
-   "id": "62473d19fa73ca23",
-   "title": "Bangla News: অগ্নিকাণ্ড মোকাবিলায় বড় পদক্ষেপ! রাজ্যজুড়ে নতুন-নতুন দমকল কেন্দ্র গড়ার প্ল্যান শুভেন্দু-সরকারের, তালিকায় টাকিও",
+   "id": "b647ec3f7c909364",
+   "title": "বিয়ের জন্য পাকিস্তানে গিয়েছিলেন ব্রিটিশ যুবক, বিয়ের দু’দিন পরেই মৃত্যু হল দুর্ঘটনায়! পারিবারিক বিবাদের জেরে খুন?",
+   "summary": "বিয়ের দু’দিন পর পাকিস্তানে দুর্ঘটনায় নিহত ব্রিটিশ যুবক মুসাইয়াব আব্বাস। পারিবারিক বিবাদের জেরে কি খুন? বিস্তারিত পড়ুন।",
+   "category": "world",
+   "image": "https://cdn.bartamanpatrika.com/images/2026/12/18/zS6pB0GQ3pdke8VC_og.png",
+   "trend": 61.8,
+   "tags": [
+    "bidesh"
+   ],
+   "published": "2026-12-18T12:05:04+00:00"
+  },
+  {
+   "id": "836a2346a0b0be33",
+   "title": "পুরোনো যুগ অতীত! এবার ট্যাব,সৌর বিদ্যুৎ থেকে আধুনিক ল্যাবে সাজবে পশ্চিমবঙ্গের স্মার্ট ক্লাসরুম",
+   "summary": "কলকাতা: রাজ্যের সরকারি ও সরকারি সাহায্যপ্রাপ্ত স্কুলগুলিতে পঠনপাঠনের পরিকাঠামো আরও (Smart Classroom)আধুনিক করতে একাধিক পরিকল্পনা নিয়ে ভাবনাচিন্তা শুরু করেছে পশ্চিমবঙ্গ সরকার। পড়ুয়াদের আর্থিক সহায়তা দেওয়ার প্রচলিত ব্যবস্থায় পরিবর্তন…।",
+   "category": "desher",
+   "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/smart-clasroom.jpg",
+   "trend": 61.5,
+   "tags": [
+    "kolkata",
+    "rajya"
+   ],
+   "published": "2026-12-18T13:20:18+00:00"
+  },
+  {
+   "id": "6ae16f74f98400d4",
+   "title": "Boro Maa Temple Naihati: মায়ের গয়না তছরুপ, ভক্তদের দানের টাকা বে-হিসাব! বড়মার মন্দিরে আর্থিক কেলেঙ্কারি কাণ্ডে এবার প্রধান পুরোহিতকে জিজ্ঞাসাবাদ",
    "summary": "",
    "category": "desher",
    "image": "",
-   "trend": 63.2,
+   "trend": 59.7,
    "tags": [
+    "byabsa",
     "desh"
    ],
-   "published": "2026-12-18T12:04:00+00:00"
+   "published": "2026-12-18T11:24:00+00:00"
   },
   {
-   "id": "e565a9394ace2fdb",
-   "title": "IPL-এর সঙ্গে রেষারেষির মাঝেই বিপাকে PSL, যৌন হেনস্থার অভিযোগ করাচি কিংসের মালিকের বিরুদ্ধে",
-   "summary": "",
+   "id": "e1fc74114fb423a8",
+   "title": "‘অনুপ্রবেশকারীদের ছাড় নয়’, ফের হুঁশিয়ারি মুখ্যমন্ত্রীর, উত্তরের সীমান্ত সুরক্ষায় পুলিশকে সরঞ্জাম প্রদান",
+   "summary": "শুক্রবার শিলিগুড়ির কাওয়াখালি ময়দানে পুলিশের আধুনিক প্রযুক্তি প্রকল্প কর্মসূচি ছিল মুখ্যমন্ত্রীর।",
    "category": "desher",
-   "image": "https://cf-images.assettype.com/eisamay/2026-12-18/2j1nf6i5/Karachi-Kings-owner-Salman-Iqbal",
-   "trend": 61.0,
+   "image": "",
+   "trend": 59.5,
    "tags": [
-    "khela",
-    "desh"
+    "rajya",
+    "rajneeti"
    ],
-   "published": "2026-12-18T08:59:31+00:00"
-  },
-  {
-   "id": "bcb062b4cfabc369",
-   "title": "প্রেমে পড়লেন গুকেশ? ইনস্টাগ্রাম পোস্টে ভারতীয় দাবাড়ুর সঙ্গে কে ওই তরুণী?",
-   "summary": "",
-   "category": "desher",
-   "image": "https://cf-images.assettype.com/eisamay/2026-12-18/3wlr0r2v/gukesh-kata.webp",
-   "trend": 61.0,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-18T11:38:47+00:00"
+   "published": "2026-12-18T11:39:47+00:00"
   },
   {
    "id": "14cace8161750697",
@@ -156,7 +158,7 @@
    "summary": "মুম্বই: বক্স অফিসে ‘অ্যাভেঞ্জার্স: ডুমসডে’-র সঙ্গে ‘কিং’-এর লড়াই নিয়ে কি চিন্তায় শাহরুখ খান? প্রশ্নটা সরাসরিই ছুড়ে দিয়েছিলেন এক অনুরাগী। কিন্তু প্রতিদ্বন্দ্বী ছবির নাম শুনে বিন্দুমাত্র বিচলিত হওয়ার ইঙ্গিত দিলেন…।",
    "category": "world",
    "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/SRK-avengers.jpg",
-   "trend": 60.6,
+   "trend": 59.1,
    "tags": [
     "bidesh"
    ],
@@ -168,23 +170,11 @@
    "summary": "",
    "category": "desher",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-18/9kbmohyv/SRK-King.webp",
-   "trend": 60.6,
+   "trend": 59.1,
    "tags": [
     "desh"
    ],
    "published": "2026-12-18T11:31:03+00:00"
-  },
-  {
-   "id": "10c6194ce6b2e348",
-   "title": "'SIR-এ নাম বাদ যাওয়া ব্যক্তিরা যেন সরকারি পরিষেবা থেকে বঞ্চিত না হন...', বিহার এসআইআর নির্দেশ স্মরণ করিয়ে পর্যবেক্ষণ বিচারপতি সূর্য কান্তের",
-   "summary": "",
-   "category": "desher",
-   "image": "",
-   "trend": 59.2,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-18T12:03:00+00:00"
   },
   {
    "id": "aeb0a2926bfb2b44",
@@ -192,7 +182,7 @@
    "summary": "দিল্লিতে ৬ নাবালকের ছুরিকাঘাতে আহত ক্যাব চালক রাকেশ। ভাড়া চাইতেই ঘটে এই ঘটনা। দ্রুত গ্রেফতার করা হয় অভিযুক্তদের। বিস্তারিত পড়ুন।",
    "category": "desher",
    "image": "https://cdn.bartamanpatrika.com/images/2026/12/18/lxb8FLf4qHLDsfpF_og.png",
-   "trend": 56.9,
+   "trend": 55.4,
    "tags": [
     "desh"
    ],
@@ -204,7 +194,7 @@
    "summary": "",
    "category": "world",
    "image": "",
-   "trend": 56.8,
+   "trend": 55.3,
    "tags": [
     "bidesh"
    ],
@@ -216,7 +206,7 @@
    "summary": "কলকাতা: পশ্চিমবঙ্গের বিদ্যুৎ ক্ষেত্রে আদানি গোষ্ঠীর সঙ্গে দীর্ঘমেয়াদি সমঝোতা রাজ্য সরকারের। ২৫ বছর ধরে ওই সংস্থার কাছ থেকে বিদ্যুৎ কিনবে রাজ্য। প্রতি ইউনিটের জন্য খরচ পড়বে ৫.৬৫ টাকা।…।",
    "category": "desher",
    "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/adani-1.jpg",
-   "trend": 56.7,
+   "trend": 55.2,
    "tags": [
     "kolkata",
     "rajya",
@@ -230,7 +220,7 @@
    "summary": "কলকাতা: সীমান্তমুখী গরু পাচারের ছক ভেস্তে দিল পুলিশ। উত্তর ২৪ পরগনার গোপালনগরে অভিযান চালিয়ে একটি গাড়ি থেকে ৯টি গরু উদ্ধার করলেন তদন্তকারীরা। ওই গাড়ি থেকেই মিলেছে একটি আগ্নেয়াস্ত্র…।",
    "category": "desher",
    "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/cow3.jpg",
-   "trend": 56.6,
+   "trend": 55.1,
    "tags": [
     "kolkata",
     "desh"
@@ -243,7 +233,7 @@
    "summary": "",
    "category": "desher",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-18/lf2s0dhl/ipl-trophy.webp",
-   "trend": 56.6,
+   "trend": 55.1,
    "tags": [
     "khela",
     "desh"
@@ -256,7 +246,7 @@
    "summary": "কমিটির তৃতীয় বৈঠকে চূড়ান্ত নামের তালিকায় সিলমোহর পড়লেই মহম্মদ আলি পার্কের নাম পরিবর্তন হবে, তা নিশ্চিতভাবে বলা যেতে পারে।",
    "category": "desher",
    "image": "",
-   "trend": 56.4,
+   "trend": 54.9,
    "tags": [
     "kolkata",
     "desh"
@@ -269,7 +259,7 @@
    "summary": "শিলিগুড়ি: উত্তরবঙ্গের পর্যটন ও যোগাযোগ ব্যবস্থায় নতুন মাত্রা যোগ করতে কার্শিয়াং থেকে দার্জিলিং পর্যন্ত রোপওয়ে চালুর পরিকল্পনা করছে রাজ্য সরকার। শুক্রবার শিলিগুড়ির এক সরকারি অনুষ্ঠানে এই উদ্যোগের কথা…।",
    "category": "desher",
    "image": "https://kolkata24x7.in/wp-content/uploads/2026/11/suvendu-7.jpg",
-   "trend": 55.8,
+   "trend": 54.3,
    "tags": [
     "rajya",
     "rajneeti"
@@ -282,7 +272,7 @@
    "summary": "সম্প্রতি আইপিএল থেকে অনেক ক্রিকেটার সরে পাক লিগে চলে গিয়েছে। তা নিয়ে বিতর্কও কম নয়।",
    "category": "desher",
    "image": "",
-   "trend": 55.8,
+   "trend": 54.3,
    "tags": [
     "khela",
     "desh"
@@ -290,12 +280,24 @@
    "published": "2026-12-18T11:56:25+00:00"
   },
   {
+   "id": "b2359e5c626bf892",
+   "title": "‘সাধারণ সর্দি-কাশিতে তো আর কেমোথেরাপি হয় না...’, NSA অ্যাক্ট প্রয়োগ নিয়ে তীব্র ভর্ৎসনা, কড়া নির্দেশ আদালতের",
+   "summary": "",
+   "category": "desher",
+   "image": "https://cf-images.assettype.com/eisamay/2026-12-18/ea8bqewx/allahabad-high-court.webp",
+   "trend": 54.1,
+   "tags": [
+    "desh"
+   ],
+   "published": "2026-12-18T13:12:10+00:00"
+  },
+  {
    "id": "987cc4fa0fc7eb26",
    "title": "রাজস্থানের UCC আইনের বিরুদ্ধে সুপ্রিম কোর্টে যাওয়ার সিদ্ধান্ত মুসলিম পার্সোনাল ল’ বোর্ডের!",
    "summary": "জয়পুর: অভিন্ন দেওয়ানি বিধি বা ইউনিফর্ম সিভিল কোড (UCC) ঘিরে দেশের রাজনীতিতে নতুন করে শুরু হল বিতর্ক (Rajasthan UCC)। রাজস্থানের বিধানসভায় UCC বিল পাশ হওয়ার পর এবার সরাসরি…।",
    "category": "desher",
    "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/UCC.jpg",
-   "trend": 55.6,
+   "trend": 54.1,
    "tags": [
     "rajya"
    ],
@@ -307,7 +309,7 @@
    "summary": "পাঞ্জাব ন্যাশনাল ব্যাঙ্কের প্রায় ১৩ হাজার ৮৫০ কোটি টাকার ঋণ খেলাপি মামলায় অভিযুক্ত গীতাঞ্জলি গোষ্ঠীর প্রাক্তন কর্ণধার চোকসি।",
    "category": "desher",
    "image": "",
-   "trend": 55.3,
+   "trend": 53.8,
    "tags": [
     "byabsa",
     "desh"
@@ -320,7 +322,7 @@
    "summary": "নয়াদিল্লি: ভারতের দেশীয় প্রযুক্তিতে তৈরি যুদ্ধবিমান তেজস এমকে-১এ এখন আনুষ্ঠানিকভাবে (Tejas Mk-1A)ভারতীয় বিমানবাহিনীর (আইএএফ) বহরে যোগ দিতে চলেছে। শুক্রবার প্রতিরক্ষা সূত্রগুলো জানিয়েছে, আইএএফ তেজস এমকে-১এ-কে ইনডাকশনের জন্য ক্লিয়ারেন্স…।",
    "category": "desher",
    "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/tejas-1.jpg",
-   "trend": 55.1,
+   "trend": 53.6,
    "tags": [
     "desh"
    ],
@@ -332,11 +334,36 @@
    "summary": "দেশীয় প্রযুক্তিতে নির্মিত আরও একটি শক্তিশালী যুদ্ধজাহাজ ভারতীয় নৌবাহিনীর বহরে যুক্ত হতে চলেছে। জলের নিচের কার্যকলাপের ওপর নজর রাখতে এবং শত্রু সাবমেরিনের গতিবিধির ওপর কড়া নজরদারি চালানোর উদ্দেশ্যে…।",
    "category": "desher",
    "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/INS-Amini.jpg",
-   "trend": 52.4,
+   "trend": 50.9,
    "tags": [
     "desh"
    ],
    "published": "2026-12-18T12:27:51+00:00"
+  },
+  {
+   "id": "bc1ce1ce995e9967",
+   "title": "চটি ছাড়া ঠান্ডায় পা ফেলা যায় না, বাড়ির এই ৫ স্থানে জুতো পরে গেলেই কপালে দুর্ভোগ!",
+   "summary": "ঘরের পরিবেশে শুভ শক্তির ভারসাম্য নষ্ট হলে জীবনে বাধা আসতে থাকে। আর তার প্রভাব পড়ে ভাগ্যে। কী বলছে বাস্তুশাস্ত্র?।",
+   "category": "desher",
+   "image": "",
+   "trend": 50.6,
+   "tags": [
+    "desh"
+   ],
+   "published": "2026-12-18T13:22:39+00:00"
+  },
+  {
+   "id": "2c5b62218976125d",
+   "title": "Adani WBSEDCL Agreement: ইউনিট প্রতি ৫.৬৫ টাকায় রাজ্যকে ২৪ ঘণ্টা সবুজ বিদ্যুৎ দেবে আদানিরা, নিন্দুকদের জবাব দিয়ে জানালেন শুভেন্দু",
+   "summary": "",
+   "category": "desher",
+   "image": "",
+   "trend": 50.4,
+   "tags": [
+    "byabsa",
+    "desh"
+   ],
+   "published": "2026-12-18T11:37:00+00:00"
   },
   {
    "id": "0a7733f9eef8dfe9",
@@ -344,7 +371,7 @@
    "summary": "আসানসোল: আসানসোলের কয়লাখনি বিপর্যয়ে মৃতের সংখ্যা বেড়েই চলেছে। শুক্রবার সকালে উদ্ধারকাজ চালানোর সময় ভূগর্ভস্থ খনির ভিতর থেকে আরও ছ’টি দেহ উদ্ধার করেন কর্মীরা। এর ফলে এই দুর্ঘটনায় মৃতের…।",
    "category": "desher",
    "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/kulti4.jpg",
-   "trend": 51.7,
+   "trend": 50.2,
    "tags": [
     "desh"
    ],
@@ -356,7 +383,7 @@
    "summary": "বিহারে বন্দে ভারত এক্সপ্রেসে ৯৬টি মদের বোতলসহ ১৯ বছরের যুবক গ্রেপ্তার। মদের বাজারমূল্য ১৩,৭৬০ টাকা। বিস্তারিত পড়ুন।",
    "category": "desher",
    "image": "https://cdn.bartamanpatrika.com/images/2026/12/18/34heyZ6dT90oYRwC_og.png",
-   "trend": 51.7,
+   "trend": 50.2,
    "tags": [
     "desh",
     "byabsa"
@@ -369,7 +396,7 @@
    "summary": "ইসলামাবাদ: অর্থনৈতিক সঙ্কটের ধাক্কায় পাকিস্তানে গত সাত বছরে দারিদ্রের হার বেড়েছে সাত শতাংশেরও বেশি। নতুন করে দারিদ্রসীমার নীচে চলে গিয়েছেন প্রায় ৭ কোটি ২২ লক্ষ মানুষ। পাকিস্তান পরিসংখ্যান…।",
    "category": "world",
    "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/pakistan2.jpg",
-   "trend": 51.4,
+   "trend": 49.9,
    "tags": [
     "bidesh"
    ],
@@ -381,23 +408,11 @@
    "summary": "",
    "category": "desher",
    "image": "",
-   "trend": 51.4,
+   "trend": 49.9,
    "tags": [
     "desh"
    ],
    "published": "2026-12-18T12:47:00+00:00"
-  },
-  {
-   "id": "b6f0a58b0c28f5c2",
-   "title": "বর্ধমান মহিলা কলেজের অধ্যক্ষাকে ভাঙড়ে বদলি নয়, উচ্চশিক্ষা দপ্তরের নির্দেশে স্থগিতাদেশ হাই কোর্টের",
-   "summary": "আগামী কাল কলেজে যাবেন অধ্যক্ষা আসরফি খাতুন।",
-   "category": "desher",
-   "image": "",
-   "trend": 50.2,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-18T11:23:24+00:00"
   },
   {
    "id": "f77fa568f7fc4b0a",
@@ -405,23 +420,11 @@
    "summary": "লন্ডন: ব্রিটেনে শিশু ও কিশোরীদের উপর যৌন নির্যাতন এবং পাচারের অভিযোগ ঘিরে চলা গ্রুমিং গ্যাং (Grooming Gang)তদন্তে সামনে এল একের পর এক ভয়াবহ অভিজ্ঞতার কথা। জাতীয় তদন্ত কমিশনের…।",
    "category": "world",
    "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/grooming-gang.jpg",
-   "trend": 49.5,
+   "trend": 48.0,
    "tags": [
     "bidesh"
    ],
    "published": "2026-12-18T11:29:14+00:00"
-  },
-  {
-   "id": "e92d322c7947a9c3",
-   "title": "পথ দুর্ঘটনায় চিকিৎসকের মৃত্যু জলপাইগুড়িতে, প্রাণ গেল ডাক্তারি পড়ুয়ারও",
-   "summary": "",
-   "category": "desher",
-   "image": "https://cf-images.assettype.com/eisamay/2026-12-18/x3yyhrkz/7609dc62-899d-411f-8fcf-1d82a36582b7.png",
-   "trend": 48.7,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-18T12:14:44+00:00"
   },
   {
    "id": "a5297a22a93c0e8d",
@@ -429,7 +432,7 @@
    "summary": "মার্কিন বিজনেস ফোরামে ভাষণ দেওয়ার সময় তিনি এই মন্তব্য করবেন তিনি।",
    "category": "world",
    "image": "",
-   "trend": 47.7,
+   "trend": 46.2,
    "tags": [
     "bidesh",
     "rajneeti"
@@ -442,7 +445,7 @@
    "summary": "S-400 Air Defence System: পাকিস্তানের ফিল্ড মার্শাল আসিম মুনির গত ৩০ নভেম্বর রাশিয়া সফর করেন। তাঁর এই সফরের সময় প্রধানমন্ত্রী শাহবাজ শরিফও রাশিয়ায় ছিলেন। এই সফরে আসিম মুনির…।",
    "category": "world",
    "image": "https://kolkata24x7.in/wp-content/uploads/2026/11/S-400.jpg",
-   "trend": 47.6,
+   "trend": 46.1,
    "tags": [
     "rajneeti",
     "bidesh"
@@ -455,7 +458,7 @@
    "summary": "পাকিস্তান তাদের বিমান শক্তি জোরদার করার লক্ষ্যে চিন থেকে জে-৩৫ (J-35) যুদ্ধবিমান কেনার ঘোষণা করেছে। পাকিস্তানের প্রতিরক্ষামন্ত্রী খাজা আসিফ জানিয়েছেন যে, চিনের পরবর্তী প্রজন্মের জে-৩৫ যুদ্ধবিমান নিশ্চিতভাবেই পাকিস্তানের…।",
    "category": "world",
    "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/J35.jpg",
-   "trend": 46.9,
+   "trend": 45.4,
    "tags": [
     "rajneeti",
     "bidesh"
@@ -468,7 +471,7 @@
    "summary": "",
    "category": "world",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-18/3u43pzp9/Kulti-Blast.webp",
-   "trend": 45.7,
+   "trend": 44.2,
    "tags": [
     "bidesh"
    ],
@@ -480,24 +483,23 @@
    "summary": "কেন্দ্রের সহযোগী সমীক্ষক সংস্থা ইতিমধ্যে সমীক্ষার রিপোর্ট জমা দিয়েছে ইসিএলের কাছে।",
    "category": "world",
    "image": "",
-   "trend": 45.6,
+   "trend": 44.1,
    "tags": [
     "bidesh"
    ],
    "published": "2026-12-18T12:32:38+00:00"
   },
   {
-   "id": "61ff61b7739c3c50",
-   "title": "IPL 2027: যোগ্য জবাব পাবে পাকিস্তান? আইপিএল নিলামের নিয়মে আসছে বড় বদল! রিপোর্ট",
+   "id": "d6bdbce732547095",
+   "title": "ট্রাম্পের মন্তব্যের সপাট জবাব দিলেন, কে এই মেক্সিকোর প্রেসিডেন্ট?",
    "summary": "",
    "category": "world",
-   "image": "",
+   "image": "https://cf-images.assettype.com/eisamay/2026-12-18/ktv7oyu5/Claudia-Sheinbaum.png",
    "trend": 41.1,
    "tags": [
-    "khela",
     "bidesh"
    ],
-   "published": "2026-12-18T10:42:00+00:00"
+   "published": "2026-12-18T12:52:43+00:00"
   }
  ]
 }
