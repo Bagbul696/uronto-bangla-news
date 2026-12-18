@@ -118,7 +118,7 @@ def script_and_items(items, mode, live=False, live_idx=0):
                 sents.append(sent if sent.endswith(("।", "!", "?")) else sent + "।")
                 # Shorts must stay <=60s WITH voice (Bagbul 2026-12-18:
                 # voice-less Shorts were a mistake, never again).
-                if sum(len(x) for x in sents) > (300 if mode == "shorts" else 650):
+                if sum(len(x) for x in sents) > (150 if mode == "shorts" else 650):
                     break
         if not sents:
             continue  # duplicate story: skip entirely, no scene, no transition
