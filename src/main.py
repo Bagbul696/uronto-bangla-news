@@ -116,7 +116,9 @@ def script_and_items(items, mode, live=False, live_idx=0):
                     continue
                 seen.add(key)
                 sents.append(sent if sent.endswith(("।", "!", "?")) else sent + "।")
-                if sum(len(x) for x in sents) > 650:
+                # Shorts must stay <=60s WITH voice (Bagbul 2026-12-18:
+                # voice-less Shorts were a mistake, never again).
+                if sum(len(x) for x in sents) > (300 if mode == "shorts" else 650):
                     break
         if not sents:
             continue  # duplicate story: skip entirely, no scene, no transition
@@ -127,9 +129,22 @@ def script_and_items(items, mode, live=False, live_idx=0):
             kept.append(it)
     if live:
         parts.append(LIVE_OUTROS[live_idx % len(LIVE_OUTROS)])
+    elif mode == "shorts":
+        parts.append("আরও খবরের জন্য সঙ্গেই থাকুন।")
     else:
         parts.append("আজকের সংবাদ এই পর্যন্তই। ধন্যবাদ।")
     return parts, kept
+
+def _assert_audible(path):
+    """Guard (Bagbul 2026-12-18 'abar theke jano vul na hoi'): a voice
+    track that is silent must FAIL the build, never post voice-less."""
+    r = subprocess.run(["ffmpeg", "-i", path, "-af", "volumedetect",
+                        "-f", "null", "-"], capture_output=True, text=True)
+    m = re.search(r"mean_volume:\s*(-?[\d.]+) dB", r.stderr)
+    if not m or float(m.group(1)) < -50:
+        raise RuntimeError(f"Voice track silent/unreadable: {path} "
+                           f"mean_volume={m.group(1) if m else 'unknown'}")
+    print(f"[voice-guard] {os.path.basename(path)} mean_volume={m.group(1)} dB OK")
 
 def script_for(items, mode):
     return script_and_items(items, mode)[0]
@@ -197,22 +212,20 @@ def build(mode, max_items, outdir, state_path, dry_items=None, light=False, live
             brolls[i] = (clip, ov, still)
     tick, tick_w = render.ticker_strip([it["title"] for it in items])
     tick_path = os.path.join(work, "ticker.png"); tick.save(tick_path)
-    # voice per part
+    # voice per part — EVERY format incl. vertical Shorts gets Bangla
+    # Voice A TTS. Bagbul 2026-12-18 rejected voice-less Shorts
+    # ("Sort Video Cherecho Kintu Kono Kotha Nai", "Abar Theke Jano
+    # Vul Na Hoi"): the 2026-12-16 silent anullsrc branch is removed
+    # for good. TTS failure raises -> build fails, nothing posts.
     voices, durs, voice_names = [], [], []
     for i, text in enumerate(parts):
         vp = os.path.join(work, f"voice{i}.wav")
-        if vertical:
-            # Bagbul 2026-12-16: Shorts/breaking = NO voiceover, raw clip
-            # + headline on top (reference reel format), music only.
-            dur = 2.0 if i in (0, len(parts)-1) else 15.0
-            subprocess.run(["ffmpeg","-y","-v","error","-f","lavfi",
-                            "-i","anullsrc=r=48000:cl=stereo","-t",str(dur),vp],check=True)
-            voice_names.append("no voiceover - headline-top raw clip format")
-            voices.append(vp); durs.append(dur)
-        else:
-            voice_names.append(tts.synth(text, vp, work))
-            voices.append(vp); durs.append(tts.duration(vp) + 0.7)
+        voice_names.append(tts.synth(text, vp, work))
+        _assert_audible(vp)
+        voices.append(vp); durs.append(tts.duration(vp) + 0.7)
     print("Voice used:", voice_names[0])
+    if vertical and sum(durs) > 59:
+        raise RuntimeError(f"Shorts with voice too long: {sum(durs):.1f}s > 59s")
     bed = audio.make_assets(work, seconds=int(sum(durs)) + 10)
     total = sum(durs)
     # ffmpeg filtergraph
@@ -292,7 +305,7 @@ def build(mode, max_items, outdir, state_path, dry_items=None, light=False, live
         labels.append(f"[w{i}]")
     fc.append(f"[{alert_i}:a]apad,atrim=0:{total:.2f},volume=0.22[al0]")
     labels.append("[al0]")
-    fc.append(f"[{bed_i}:a]atrim=0:{total:.2f},highpass=f=160,lowpass=f=6000,volume={0.55 if vertical else 0.11},"
+    fc.append(f"[{bed_i}:a]atrim=0:{total:.2f},highpass=f=160,lowpass=f=6000,volume=0.11,"
               f"afade=t=in:st=0:d=0.8,afade=t=out:st={total-1.5:.2f}:d=1.5[bedraw]")
     # sidechain duck: voice bolle bed neme jay, pause e bed shona jay
     fc.append("[bedraw][vkey]sidechaincompress=threshold=0.01:ratio=12:attack=10:release=250[bed]")
