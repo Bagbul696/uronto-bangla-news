@@ -1,26 +1,13 @@
 {
- "updated": "2026-12-18T10:46:29.969889+05:30",
+ "updated": "2026-12-18T11:20:15.820166+05:30",
  "items": [
-  {
-   "id": "a526bf110a96fad4",
-   "title": "বিদেশ থেকে ফিরেই খনি বিপর্যয় নিয়ে বৈঠকে মোদি-শাহ, ভারচুয়ালি যোগ মুখ্যমন্ত্রীর",
-   "summary": "সূত্রের খবর, উদ্ধারকাজ নিয়ে পর্যালোচনা বৈঠক হয় তাঁদের।",
-   "category": "desher",
-   "image": "",
-   "trend": 82.9,
-   "tags": [
-    "rajneeti",
-    "desh"
-   ],
-   "published": "2026-12-18T04:35:16+00:00"
-  },
   {
    "id": "a4cf712f21191c5d",
    "title": "‘সম্পূর্ণ শুল্কছাড়, ৬০০ বিলিয়ান ডলারের মার্কিন পণ্য কিনবে ভারত’, মুক্ত বাণিজ্য চুক্তি নিয়ে চাঞ্চল্যকর দাবি ট্রাম্পের",
    "summary": "নিজের দেশের বৈশ্বিক বাণিজ্য নীতি নিয়ে বলতে গিয়ে অতিরঞ্জিত দাবি করলেন মার্কিন প্রেসিডেন্ট।",
    "category": "desher",
    "image": "",
-   "trend": 81.1,
+   "trend": 79.4,
    "tags": [
     "desh",
     "bidesh",
@@ -29,16 +16,42 @@
    "published": "2026-12-18T03:57:39+00:00"
   },
   {
+   "id": "d369c3e5b6f65ff3",
+   "title": "বিদেশ থেকে ফিরেই চিনাকুড়ির খনি বিপর্যয় নিয়ে বৈঠক প্রধানমন্ত্রী নরেন্দ্র মোদীর",
+   "summary": "",
+   "category": "desher",
+   "image": "https://cf-images.assettype.com/eisamay/2026-12-18/vdxkcmvk/PM-Modi.png",
+   "trend": 78.2,
+   "tags": [
+    "desh",
+    "rajneeti"
+   ],
+   "published": "2026-12-18T04:53:35+00:00"
+  },
+  {
    "id": "d6b19cf1df59f5f1",
    "title": "অমৃতসরে ভয়াবহ বিস্ফোরণ! ধূলিসাৎ গোটা বাড়ি, ১ কিলোমিটার দূর থেকেও শোনা গিয়েছে বিস্ফোরণের শব্দ, আহত বহু",
    "summary": "অমৃতসরে ভয়াবহ বিস্ফোরণে ধূলিসাৎ একটি বাড়ি, আহত বহু। বিস্ফোরণের শব্দ ১ কিলোমিটার দূর থেকেও শোনা গেছে। বিস্তারিত পড়ুন।",
    "category": "desher",
    "image": "https://cdn.bartamanpatrika.com/images/2026/12/18/866aAoke6bN8jWta_og.png",
-   "trend": 76.1,
+   "trend": 74.4,
    "tags": [
     "desh"
    ],
    "published": "2026-12-18T03:57:39+00:00"
+  },
+  {
+   "id": "9e5290dbb9fcf006",
+   "title": "SIR-এর ফর্ম দিয়ে খাবারের থালা! বারাণসীর ঘটনায় তদন্তে প্রশাসন, FIR-এর হুঁশিয়ারি",
+   "summary": "লখনউ: ভোটারদের ব্যক্তিগত তথ্যের সুরক্ষা নিয়ে বড়সড় প্রশ্ন উঠে গেল উত্তরপ্রদেশের বারাণসীতে। ভোটার তালিকার বিশেষ নিবিড় সংশোধন বা SIR প্রক্রিয়ায় ব্যবহৃত এনুমারেশন ফর্ম দিয়ে তৈরি হচ্ছে খাবার পরিবেশনের…।",
+   "category": "desher",
+   "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/SIR-form.jpg",
+   "trend": 73.7,
+   "tags": [
+    "rajneeti",
+    "desh"
+   ],
+   "published": "2026-12-18T05:05:14+00:00"
   },
   {
    "id": "2ef9ff489600d0a8",
@@ -46,7 +59,7 @@
    "summary": "",
    "category": "desher",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-18/61gc06jj/h-9.webp",
-   "trend": 69.6,
+   "trend": 67.9,
    "tags": [
     "kolkata",
     "abhawa",
@@ -55,42 +68,77 @@
    "published": "2026-12-18T04:08:55+00:00"
   },
   {
-   "id": "bbbe3261c236e0d1",
-   "title": "চিনাকুড়ির উদ্ধারকাজ নিয়ে মোদীর সঙ্গে ভার্চুয়াল বৈঠক, সাতসকালে সেবা ভবনে সপার্ষদ মুখ্যমন্ত্রী শুভেন্দু",
-   "summary": "",
-   "category": "desher",
-   "image": "https://cf-images.assettype.com/eisamay/2026-12-18/kfygjx94/LEAD-5.webp",
-   "trend": 69.0,
-   "tags": [
-    "desh",
-    "rajneeti"
-   ],
-   "published": "2026-12-18T02:36:24+00:00"
-  },
-  {
    "id": "bd5a2296e7ee60c1",
    "title": "সাতসকালে ভয়াবহ বিস্ফোরণে কেঁপে উঠল অমৃতসর, ধসে পড়ল বাড়ি-দোকান, আহত একাধিক",
    "summary": "",
    "category": "desher",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-18/eeicbutu/amritsar-blast.webp",
-   "trend": 68.5,
+   "trend": 66.8,
    "tags": [
     "desh"
    ],
    "published": "2026-12-18T03:46:50+00:00"
   },
   {
-   "id": "d394bac41d88e72d",
-   "title": "ঘড়িতে সকাল পৌনে ৭টা, তড়িঘড়ি সেবা ভবনে পৌঁছলেন মুখ্যমন্ত্রী শুভেন্দু, প্রধানমন্ত্রী মোদির সঙ্গে গুরুত্বপূর্ণ বৈঠকে হল আলোচনা",
-   "summary": "",
+   "id": "3a0c3a40a566ae29",
+   "title": "চিনাকুড়ি খনি বিপর্যয়ে মৃত্যুমিছিল, মৃত বেড়ে ৪২",
+   "summary": "দিল্লিতে পৌঁছেই ভারচুয়াল বৈঠকে মোদি।",
    "category": "desher",
    "image": "",
-   "trend": 64.3,
+   "trend": 63.1,
    "tags": [
-    "rajneeti",
     "desh"
    ],
-   "published": "2026-12-18T02:03:00+00:00"
+   "published": "2026-12-18T03:33:01+00:00"
+  },
+  {
+   "id": "edf7da19b9d31721",
+   "title": "অগ্রিম টিকিট বুকিংয়েই বক্স অফিস কাঁপাচ্ছে ‘কিং’! মুক্তির আগেই শাহরুখ-সুহানার ঝুলিতে কত কোটি?",
+   "summary": "বিগ ফ্রাই ডে-তেই 'কিং'-এর অগ্রিম টিকিট বুকিং শুরু।",
+   "category": "desher",
+   "image": "https://www.sangbadpratidin.in/wp-content/uploads/2026/12/SRK-poster-cover-118x66.jpg",
+   "trend": 62.3,
+   "tags": [
+    "desh"
+   ],
+   "published": "2026-12-18T03:55:19+00:00"
+  },
+  {
+   "id": "1dc2452b5b3e8d83",
+   "title": "২৫১ কোটির অগ্রিম টিকিট বিক্রি, বক্স অফিসে ‘অ্যাভেঞ্জার্স’ ঝড়",
+   "summary": "",
+   "category": "desher",
+   "image": "https://cf-images.assettype.com/eisamay/2026-12-18/ymcznyb9/1a.webp",
+   "trend": 59.5,
+   "tags": [
+    "abhawa",
+    "desh"
+   ],
+   "published": "2026-12-18T04:40:14+00:00"
+  },
+  {
+   "id": "05068d2df28a8918",
+   "title": "ধস, বিস্ফোরণই বিপদের শেষ নয়, খনির অন্ধকারে অদৃশ্য গ্যাসের মরণফাঁদ",
+   "summary": "খনিশ্রমিকদের জীবন রক্ষায় মারণ গ্যাসগুলির পরিচয় ও নিরাপত্তা ব্যবস্থা সম্পর্কে সচেতনতা অত্যন্ত জরুরি।",
+   "category": "desher",
+   "image": "",
+   "trend": 58.0,
+   "tags": [
+    "desh"
+   ],
+   "published": "2026-12-18T05:30:09+00:00"
+  },
+  {
+   "id": "6ec3c692adcb7666",
+   "title": "‘খনির সুরক্ষাবিধি মানেন?’ চিনাকুড়ি দুর্ঘটনায় ECL-কে প্রশ্ন মোদীর, নিরপেক্ষ তদন্তের নির্দেশ",
+   "summary": "",
+   "category": "desher",
+   "image": "https://cf-images.assettype.com/eisamay/2026-12-18/99b9eg84/LEAD02-4.webp",
+   "trend": 58.0,
+   "tags": [
+    "desh"
+   ],
+   "published": "2026-12-18T05:29:21+00:00"
   },
   {
    "id": "1a0ae0a5f3fbfd04",
@@ -98,7 +146,7 @@
    "summary": "",
    "category": "desher",
    "image": "",
-   "trend": 59.2,
+   "trend": 57.5,
    "tags": [
     "byabsa",
     "desh"
@@ -106,17 +154,54 @@
    "published": "2026-12-18T04:19:39+00:00"
   },
   {
-   "id": "44c1663129c96c1b",
-   "title": "খনি বিপর্যয়: উদ্ধারকাজ কোন পর্যায়ে। সেবা ভবনে মুখ্যমন্ত্রী শুভেন্দুর কর্মসূচি। ঠান্ডা কি বাড়বে। দিনভর নজরে কী কী",
-   "summary": "",
+   "id": "0b303ddeaf70aee8",
+   "title": "‘রবিবার ছুটি নিই বলেই বাঁচলাম’, চিনাকুড়ি বিপর্যয়ে বরাতজোরে প্রাণরক্ষা শ্রমিকের",
+   "summary": "তিন নম্বর চিনাকুড়ি কোলিয়ারির সামনে দাঁড়িয়ে প্রাণরক্ষার কথা বলতে গিয়ে আতঙ্কে কাঁপছেন ওই শ্রমিক।",
+   "category": "world",
+   "image": "",
+   "trend": 57.3,
+   "tags": [
+    "bidesh"
+   ],
+   "published": "2026-12-18T03:56:38+00:00"
+  },
+  {
+   "id": "79e61cd4d3c630fd",
+   "title": "এসআইআরের নথি ঘুরছে ঠোঙা হয়ে, বিকোচ্ছে কচুরি-জিলিপি! ভোটমুখী উত্তরপ্রদেশের ভিডিও ভাইরাল",
+   "summary": "কোনও থালায় রয়েছে ভোটারের ছবি, কোনওটায় এপিক নম্বর-ফোন নম্বরের মতো অতি গুরুত্বপূর্ণ ব্যক্তিগত তথ্য।",
    "category": "desher",
    "image": "",
-   "trend": 57.1,
+   "trend": 56.2,
    "tags": [
     "rajneeti",
     "desh"
    ],
-   "published": "2026-12-18T02:18:07+00:00"
+   "published": "2026-12-18T04:54:18+00:00"
+  },
+  {
+   "id": "af20673eb12c37b4",
+   "title": "চিনাকুড়ি খনি বিস্ফোরণে মৃত ৩৬, এখনও আটকে ২৬ শ্রমিক",
+   "summary": "আসানসোল: পশ্চিম বর্ধমানের কুলটির চিনাকুড়ি ৩ নম্বর ভূগর্ভস্থ কয়লাখনিতে বিস্ফোরণের (Coal Mine Explosion) ঘটনায় মৃতের সংখ্যা বেড়ে ৩৬। বৃহস্পতিবার সন্ধ্যায় আরও তিন শ্রমিকের দেহের সন্ধান পাওয়া গিয়েছে বলে…।",
+   "category": "desher",
+   "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/chinakuri-coal-mine-explosion-death-toll-rises-36-workers-trapped.jpg",
+   "trend": 54.0,
+   "tags": [
+    "desh"
+   ],
+   "published": "2026-12-17T18:23:25+00:00"
+  },
+  {
+   "id": "5cc984965f9e2c97",
+   "title": "SBSTC Bus: মেদিনীপুর থেকে কলকাতা-বারাসত-মালদা-আসানসোল, রইল সরকারি বাসের সময়সূচি",
+   "summary": "",
+   "category": "desher",
+   "image": "https://cf-images.assettype.com/eisamay/2026-12-17/bs4cxxm7/SBSTC-Bus-Medinipur",
+   "trend": 54.0,
+   "tags": [
+    "kolkata",
+    "desh"
+   ],
+   "published": "2026-12-18T05:30:00+00:00"
   },
   {
    "id": "66952b7e0a29a3a3",
@@ -124,24 +209,11 @@
    "summary": "জাতীয় পতাকা উড়িয়ে মোবাইল টাওয়ারে দাঁড়িয়ে বিক্ষোভকারী মরিগাঁও জেলায় উন্নত নাগরিক পরিষেবার দাবি করেন। ভাইরাল হয়েছে এই ঘটনার ভিডিও।",
    "category": "desher",
    "image": "",
-   "trend": 54.2,
+   "trend": 52.6,
    "tags": [
     "desh"
    ],
    "published": "2026-12-18T05:01:22+00:00"
-  },
-  {
-   "id": "9e5290dbb9fcf006",
-   "title": "SIR-এর ফর্ম দিয়ে খাবারের থালা! বারাণসীর ঘটনায় তদন্তে প্রশাসন, FIR-এর হুঁশিয়ারি",
-   "summary": "লখনউ: ভোটারদের ব্যক্তিগত তথ্যের সুরক্ষা নিয়ে বড়সড় প্রশ্ন উঠে গেল উত্তরপ্রদেশের বারাণসীতে। ভোটার তালিকার বিশেষ নিবিড় সংশোধন বা SIR প্রক্রিয়ায় ব্যবহৃত এনুমারেশন ফর্ম দিয়ে তৈরি হচ্ছে খাবার পরিবেশনের…।",
-   "category": "desher",
-   "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/SIR-form.jpg",
-   "trend": 53.4,
-   "tags": [
-    "rajneeti",
-    "desh"
-   ],
-   "published": "2026-12-18T05:05:14+00:00"
   },
   {
    "id": "a7eb00c4f2163c4b",
@@ -149,31 +221,56 @@
    "summary": "",
    "category": "desher",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-18/m6woauka/PSL",
-   "trend": 53.2,
+   "trend": 51.5,
    "tags": [
     "desh"
    ],
    "published": "2026-12-18T04:41:12+00:00"
   },
   {
-   "id": "41e8b8f4e03adb0d",
-   "title": "অফিস টাইমে ব্লু-লাইনে বিভ্রাট, ভাঙা রুটে চলছে মেট্রো",
-   "summary": "",
+   "id": "da9bcb12b3a61caa",
+   "title": "১৫ কোটি দাম উঠেছে! এখনও বিশ্বাস হচ্ছে না অখ্যাত যশবন্তের, বারবার দেখছেন রিপ্লে",
+   "summary": "সানরাইজার্স হায়দরাবাদ সত্যি তাঁকে ১৫.২৫ কোটি টাকা দিয়ে কিনেছে। অন্ধ্রপ্রদেশ লেগস্পিনারের আসলে বিশ্বাস হচ্ছে না বিষয়টা।",
    "category": "desher",
-   "image": "https://cf-images.assettype.com/eisamay/2025-10-07/cw380vy3/Kolkata-Metro",
-   "trend": 52.3,
+   "image": "",
+   "trend": 50.6,
+   "tags": [
+    "byabsa",
+    "desh"
+   ],
+   "published": "2026-12-18T05:42:00+00:00"
+  },
+  {
+   "id": "8896076805a9acad",
+   "title": "‘তুমিই সর্বকালের সেরা, ১০০ সেঞ্চুরি না করে অবসর নয়’, বিরাটকে অনুরোধ আখতারের",
+   "summary": "আখতার চান, জাদুসংখ্যা ছোঁয়ার আগে যেন বিরাটের অবসর না হয়।",
+   "category": "desher",
+   "image": "",
+   "trend": 50.3,
    "tags": [
     "desh"
    ],
-   "published": "2026-12-18T04:23:19+00:00"
+   "published": "2026-12-18T05:36:56+00:00"
   },
   {
-   "id": "7260d47e71bc1e12",
+   "id": "9876d7bf1e414088",
+   "title": "কুকুরছানা খুনে জামিনে মুক্তকে ধর্ষণে গ্রেফতার",
+   "summary": "",
+   "category": "desher",
+   "image": "",
+   "trend": 50.1,
+   "tags": [
+    "desh"
+   ],
+   "published": "2026-12-18T05:12:24+00:00"
+  },
+  {
+   "id": "e2ada866128727f7",
    "title": "‘বেঁচে ফিরলেন’ চিনাকুড়ির চেনম্যান, কীভাবে প্রাণরক্ষা ব্যান্ডেলের যুবকের?",
    "summary": "দুর্ঘটনার ছবি, স্বজনহারাদের কান্না আর উদ্ধারকাজের খবর দেখে কার্যত হতবাক যুবক।",
    "category": "world",
    "image": "",
-   "trend": 50.4,
+   "trend": 48.7,
    "tags": [
     "bidesh"
    ],
@@ -185,7 +282,7 @@
    "summary": "প্রথমবার নির্বাচনে লড়ে হইহই করে ক্ষমতা দখলের পর এক্কেবারে অনভিজ্ঞদের দিয়ে সরকার চালাতে হিমশিম খেতে হচ্ছে।",
    "category": "desher",
    "image": "",
-   "trend": 50.3,
+   "trend": 48.6,
    "tags": [
     "rajneeti",
     "desh"
@@ -193,17 +290,17 @@
    "published": "2026-12-18T03:41:57+00:00"
   },
   {
-   "id": "25a8560d153a337f",
-   "title": "রাজস্থানে পঞ্চায়েত ভোটে কংগ্রেস ঝড়, তিনে বিজেপি",
-   "summary": "",
+   "id": "136d52abc2374226",
+   "title": "গুরু রানধাওয়ার বাড়িতে গুলিবৃষ্টি, ভারতের জয়গান গেয়ে বিচ্ছিন্নতাবাদীদের সতর্কবার্তার জের?",
+   "summary": "পাঞ্জাবের ধরোয়ালি গ্রামের বাড়িতে রাত প্রায় এগারোটা নাগাদ এই ঘটনাটি ঘটেছে।",
    "category": "desher",
-   "image": "https://cf-images.assettype.com/eisamay/2026-03-05/p7mba0s7/congress",
-   "trend": 50.1,
+   "image": "https://www.sangbadpratidin.in/wp-content/uploads/2026/12/rt45rt-118x66.jpg",
+   "trend": 48.3,
    "tags": [
-    "rajneeti",
-    "desh"
+    "desh",
+    "abhawa"
    ],
-   "published": "2026-12-18T03:38:26+00:00"
+   "published": "2026-12-18T05:16:33+00:00"
   },
   {
    "id": "a11487f389b56f41",
@@ -211,7 +308,7 @@
    "summary": "বিরোধীরা শুরু থেকেই এই দুর্ঘটনায় ইসিএল কর্তৃপক্ষ ও দায়িত্বপ্রাপ্ত সংস্থার মালিকপক্ষকে কাঠগড়ায় তুলেছে।",
    "category": "desher",
    "image": "",
-   "trend": 49.8,
+   "trend": 48.2,
    "tags": [
     "rajya",
     "rajneeti"
@@ -219,25 +316,12 @@
    "published": "2026-12-18T04:53:22+00:00"
   },
   {
-   "id": "1dc2452b5b3e8d83",
-   "title": "২৫১ কোটির অগ্রিম টিকিট বিক্রি, বক্স অফিসে ‘অ্যাভেঞ্জার্স’ ঝড়",
-   "summary": "",
-   "category": "desher",
-   "image": "https://cf-images.assettype.com/eisamay/2026-12-18/ymcznyb9/1a.webp",
-   "trend": 49.2,
-   "tags": [
-    "abhawa",
-    "desh"
-   ],
-   "published": "2026-12-18T04:40:14+00:00"
-  },
-  {
    "id": "d4eb8141bd207d47",
    "title": "ভোট পরবর্তী হিংসা: তালিকায় নাম নেই খুন-ধর্ষণের শিকার ৫৮ জনের, দাবি CBI-এর",
    "summary": "",
    "category": "desher",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-18/5svqauef/wsxqa.webp",
-   "trend": 49.1,
+   "trend": 47.4,
    "tags": [
     "rajneeti",
     "desh"
@@ -245,12 +329,48 @@
    "published": "2026-12-18T03:18:38+00:00"
   },
   {
+   "id": "7b233cd2040d21b3",
+   "title": "দুই জেলায় বধূর মৃত্যুতে খুনের নালিশ",
+   "summary": "",
+   "category": "desher",
+   "image": "",
+   "trend": 47.3,
+   "tags": [
+    "desh"
+   ],
+   "published": "2026-12-18T05:35:51+00:00"
+  },
+  {
+   "id": "41e8b8f4e03adb0d",
+   "title": "অফিস টাইমে ব্লু-লাইনে বিভ্রাট, নোয়াপাড়া থেকে মেট্রো পরিষেবা সাময়িক বন্ধ হওয়ায় ভোগান্তি",
+   "summary": "",
+   "category": "desher",
+   "image": "https://cf-images.assettype.com/eisamay/2025-10-07/cw380vy3/Kolkata-Metro",
+   "trend": 46.7,
+   "tags": [
+    "desh"
+   ],
+   "published": "2026-12-18T04:23:19+00:00"
+  },
+  {
+   "id": "2c1784d9cfb21404",
+   "title": "‘বিকল’ এগজস্ট ফ্যান, অমিল উদ্ধারের আপডেট! ‘অভিশপ্ত’ চিনাকুড়িতে ফুঁসছে শ্রমিক পরিবার",
+   "summary": "পুলিশের সঙ্গে দফায় দফায় বাকবিতণ্ডায় জড়িয়ে পড়েন তাঁরা।",
+   "category": "world",
+   "image": "",
+   "trend": 46.3,
+   "tags": [
+    "bidesh"
+   ],
+   "published": "2026-12-18T05:36:05+00:00"
+  },
+  {
    "id": "50d8e925e05e21d7",
    "title": "কুলটির খনি বিপর্যয় নিয়ে সকালে প্রধানমন্ত্রীর সঙ্গে কথা মুখ্যমন্ত্রীর",
    "summary": "",
    "category": "desher",
    "image": "https://cdn.bartamanpatrika.com/images/2026/12/18/ynrKIiVt21psNfNJ_og.png",
-   "trend": 47.5,
+   "trend": 45.8,
    "tags": [
     "rajneeti",
     "desh"
@@ -258,24 +378,12 @@
    "published": "2026-12-18T02:46:04+00:00"
   },
   {
-   "id": "0b303ddeaf70aee8",
-   "title": "‘রবিবার ছুটি নিই বলেই বাঁচলাম’, চিনাকুড়ি বিপর্যয়ে বরাতজোরে প্রাণরক্ষা শ্রমিকের",
-   "summary": "তিন নম্বর চিনাকুড়ি কোলিয়ারির সামনে দাঁড়িয়ে প্রাণরক্ষার কথা বলতে গিয়ে আতঙ্কে কাঁপছেন ওই শ্রমিক।",
-   "category": "world",
-   "image": "",
-   "trend": 47.0,
-   "tags": [
-    "bidesh"
-   ],
-   "published": "2026-12-18T03:56:38+00:00"
-  },
-  {
    "id": "ad062de82144616e",
    "title": "কে এই রোহন রানা? লখনউ সুপার জায়ান্টসে সুযোগ পেয়ে আইপিএলে বিতর্কে",
    "summary": "নয়াদিল্লি: আইপিএল ২০২৭-এর মিনি নিলামে ৩০ লক্ষ টাকায় লখনউ সুপার জায়ান্টসের (LSG) দলে জায়গা পেয়েছেন দিল্লির তরুণ ক্রিকেটার রোহন রানা (Rohan Rana)। ২৪ বছর বয়সি এই আনক্যাপড ক্রিকেটারকে…।",
    "category": "desher",
    "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/who-is-rohan-rana-delhi-batter-lsg-ipl-2027-auction.jpg",
-   "trend": 46.7,
+   "trend": 45.0,
    "tags": [
     "desh",
     "khela",
@@ -284,117 +392,40 @@
    "published": "2026-12-18T01:30:38+00:00"
   },
   {
-   "id": "d643f7e150227e6e",
-   "title": "‘প্রচারের আলোয় এলেই…’, ফিল্মফেয়ারের মঞ্চে আরিয়ানের বক্তব্যে মাদক কেলেঙ্কারির ভয়বহতা?",
-   "summary": "মা-ছেলের বেশ কিছু আবেগঘন মুহূর্ত ভাইরাল সোশাল মিডিয়ায়।",
-   "category": "desher",
-   "image": "",
-   "trend": 45.9,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-18T04:55:11+00:00"
-  },
-  {
-   "id": "79e61cd4d3c630fd",
-   "title": "এসআইআরের নথি ঘুরছে ঠোঙা হয়ে, বিকোচ্ছে কচুরি-জিলিপি! ভোটমুখী উত্তরপ্রদেশের ভিডিও ভাইরাল",
-   "summary": "কোনও থালায় রয়েছে ভোটারের ছবি, কোনওটায় এপিক নম্বর-ফোন নম্বরের মতো অতি গুরুত্বপূর্ণ ব্যক্তিগত তথ্য।",
-   "category": "desher",
-   "image": "",
-   "trend": 45.9,
-   "tags": [
-    "rajneeti",
-    "desh"
-   ],
-   "published": "2026-12-18T04:54:18+00:00"
-  },
-  {
-   "id": "e5b2ec7f0db1c9e1",
-   "title": "আজ কলকাতার তাপমাত্রা",
-   "summary": "আজ কলকাতায় ভোরের তাপমাত্রা ছিল ১৫.৭ ডিগ্রি সেলসিয়াস। দিনে সর্বোচ্চ তাপমাত্রা ২২.৮ ডিগ্রি হতে পারে। বিস্তারিত পড়ুন।",
-   "category": "desher",
-   "image": "https://cdn.bartamanpatrika.com/images/2026/10/14/V2YHUC31e8a9yTE2_og.png",
-   "trend": 45.8,
-   "tags": [
-    "kolkata",
-    "abhawa",
-    "desh"
-   ],
-   "published": "2026-12-18T03:52:43+00:00"
-  },
-  {
-   "id": "eda920770248a6fe",
-   "title": "সকাল ১০টা ২০ মিনিটে ৮৩.৫২ পয়েন্ট পড়ল সেনসেক্স",
-   "summary": "",
-   "category": "desher",
-   "image": "https://cdn.bartamanpatrika.com/images/2026/10/12/iYPV7vUNfV1FYXdT_og.png",
-   "trend": 45.8,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-18T04:51:53+00:00"
-  },
-  {
-   "id": "2069ca59779b25fd",
-   "title": "জাতীয় সড়কে দুর্ঘটনা, যাত্রিবাহী বাসকে বাঁচাতে গিয়ে ট্র্যাফিক আউট পোস্টে ধাক্কা লরির",
-   "summary": "",
-   "category": "desher",
-   "image": "https://cf-images.assettype.com/eisamay/2026-12-18/12532dvt/acci.webp",
-   "trend": 45.7,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-18T04:51:26+00:00"
-  },
-  {
-   "id": "4628bc9d9e34c64c",
-   "title": "উত্তরপ্রদেশ জয়ের লক্ষ্যে বিজেপির ‘স্পেশাল ৪০’, ময়দানে JDU-ও",
-   "summary": "",
-   "category": "desher",
-   "image": "https://cf-images.assettype.com/eisamay/2026-10-01/i94mdqka/BJP",
-   "trend": 45.7,
-   "tags": [
-    "rajneeti",
-    "desh"
-   ],
-   "published": "2026-12-18T04:51:18+00:00"
-  },
-  {
-   "id": "c7203368c1b78cf6",
-   "title": "পুরুষকেন্দ্রিক গল্পের ভিড়েও ২০২৬–এ পর্দায় নারীশক্তির জয়",
-   "summary": "",
-   "category": "desher",
-   "image": "https://cf-images.assettype.com/eisamay/2026-12-18/93iqff1j/collage.webp",
-   "trend": 44.8,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-18T04:32:18+00:00"
-  },
-  {
-   "id": "178e56009524484b",
-   "title": "নৌকায় চেপে দেখুন পরিযায়ী পাখিদের জলকেলি, শীতের মরশুমে গন্তব্য হোক ওড়িশার এই অফবিট",
-   "summary": "",
-   "category": "desher",
-   "image": "https://cf-images.assettype.com/eisamay/2026-12-17/avd28g44/mangalajodi.png",
-   "trend": 44.7,
-   "tags": [
-    "abhawa",
-    "desh"
-   ],
-   "published": "2026-12-18T04:30:00+00:00"
-  },
-  {
-   "id": "81ad51ca472f9015",
-   "title": "সারা সপ্তাহের রান্নার চিন্তা শেষ, শিখে নিন মিল প্রেপের ৪টি সহজ কৌশল",
+   "id": "01b8ee38773239df",
+   "title": "ব্রিটেনেও এ বার নির্বাচিত সেনেট",
    "summary": "",
    "category": "world",
-   "image": "https://cf-images.assettype.com/eisamay/2026-12-17/l13uszqr/meal-prep.png",
-   "trend": 38.7,
+   "image": "https://cf-images.assettype.com/eisamay/2026-12-18/zms1z7g3/images.jpg",
+   "trend": 42.2,
    "tags": [
     "bidesh"
    ],
-   "published": "2026-12-18T02:30:00+00:00"
+   "published": "2026-12-18T05:35:04+00:00"
+  },
+  {
+   "id": "13633881f1884bff",
+   "title": "QR কোড স্ক্যান করার আগে সাবধান, আসল না নকল, চিনবেন কী ভাবে?",
+   "summary": "",
+   "category": "world",
+   "image": "https://cf-images.assettype.com/eisamay/2026-12-12/llcipk47/LEAD-6-copy.webp",
+   "trend": 42.0,
+   "tags": [
+    "bidesh"
+   ],
+   "published": "2026-12-18T05:30:00+00:00"
+  },
+  {
+   "id": "9fdb952d4c130273",
+   "title": "চিনাকুড়ি খনির ‘ফুসফুস’ ক্ষতিগ্রস্ত, হতে পারে ফের বিস্ফোরণ? পাইক রিভারের অভিজ্ঞতা থেকে তাই ধীরে চলো নীতি",
+   "summary": "",
+   "category": "world",
+   "image": "",
+   "trend": 36.0,
+   "tags": [
+    "bidesh"
+   ],
+   "published": "2026-12-18T03:10:00+00:00"
   },
   {
    "id": "22b2b9ddcc626df4",
@@ -407,18 +438,6 @@
     "bidesh"
    ],
    "published": "2026-12-17T16:03:24+00:00"
-  },
-  {
-   "id": "be0d525cc638ac14",
-   "title": "চিনাকুড়ি খনিতে উদ্ধার অভিযানে বড় অগ্রগতি! ২৫৫০ মিটার ভিতরে পৌঁছল উদ্ধারকারী দল",
-   "summary": "",
-   "category": "world",
-   "image": "",
-   "trend": 20.0,
-   "tags": [
-    "bidesh"
-   ],
-   "published": "2026-12-17T15:17:00+00:00"
   },
   {
    "id": "dd8105e6c953e536",
@@ -444,18 +463,6 @@
     "bidesh"
    ],
    "published": "2026-12-17T10:03:00+00:00"
-  },
-  {
-   "id": "9cca7635e093c20d",
-   "title": "চিনাকুড়ি খনিতে উদ্ধার অভিযানে যুদ্ধকালীন তৎপরতা, যোগ দিল সিঙ্গারেনির দুই বিশেষজ্ঞ দল",
-   "summary": "",
-   "category": "world",
-   "image": "",
-   "trend": 16.0,
-   "tags": [
-    "bidesh"
-   ],
-   "published": "2026-12-17T05:33:00+00:00"
   },
   {
    "id": "e872b27649a60bf2",
