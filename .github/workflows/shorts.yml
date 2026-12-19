@@ -67,6 +67,6 @@ jobs:
         run: |
           git config user.name "uronto-bot"
           git config user.email "bot@urontobangla.local"
-          git add state/breaking.json state/yt_quota.json state/used.json state/retry_queue.json state/alerts.jsonl state/performance.jsonl state/feed_cache.json data/news.json || true
+          git add state/breaking.json state/yt_quota.json state/yt_playlists.json state/used.json state/retry_queue.json state/alerts.jsonl state/performance.jsonl state/feed_cache.json data/news.json || true
           git diff --cached --quiet || git commit -m "state: short $(date -u +%FT%TZ)"
           git push || true

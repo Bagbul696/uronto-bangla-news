@@ -1,17 +1,17 @@
 name: Uronto Bangla Bulletin
 on:
   schedule:
-    # IST = UTC+5:30. World: 08:00 & 20:00 IST. Desher: 13:00 & 22:00 IST.
+    # IST = UTC+5:30. World: 08:00 & 20:00 IST. Desher: 13:00 & 19:30 IST (2026-12-19: 22:00 slot moved into evening prime wave).
     - cron: "30 2 * * *"    # 08:00 IST world
     - cron: "30 7 * * *"    # 13:00 IST desher
     - cron: "30 14 * * *"   # 20:00 IST world
-    - cron: "30 16 * * *"   # 22:00 IST desher
+    - cron: "0 14 * * *"    # 19:30 IST desher
     # Backup triggers (+25 min): primary miss/delay hole slot puron hobe,
     # slot_guard dubar post atkabe (state/slots.json)
     - cron: "55 2 * * *"
     - cron: "55 7 * * *"
     - cron: "55 14 * * *"
-    - cron: "55 16 * * *"
+    - cron: "25 14 * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -98,7 +98,7 @@ jobs:
         run: |
           git config user.name "uronto-bot"
           git config user.email "bot@urontobangla.local"
-          git add state/slots.json state/used.json state/retry_queue.json state/yt_quota.json state/alerts.jsonl state/performance.jsonl state/feed_cache.json data/news.json || true
+          git add state/slots.json state/used.json state/retry_queue.json state/yt_quota.json state/yt_playlists.json state/alerts.jsonl state/performance.jsonl state/feed_cache.json data/news.json || true
           git diff --cached --quiet || git commit -m "state: bulletin $(date -u +%FT%TZ)"
           git push || true
       - name: Alert on failure (backup)
