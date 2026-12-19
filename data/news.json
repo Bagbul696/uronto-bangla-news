@@ -1,54 +1,67 @@
 {
- "updated": "2026-12-19T08:52:02.241161+05:30",
+ "updated": "2026-12-19T09:19:10.499633+05:30",
  "items": [
-  {
-   "id": "19c6d125200d863f",
-   "title": "পিছিয়ে থাকা ৪৩টি মহকুমায় শিল্পায়নে বিশেষ জোর রাজ্যের",
-   "summary": "",
-   "category": "desher",
-   "image": "https://cf-images.assettype.com/eisamay/2026-12-19/ahezjhuk/edcws.webp",
-   "trend": 66.7,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-19T02:36:08+00:00"
-  },
   {
    "id": "e5ae734b24ba9e70",
    "title": "ভারত–ইইউ চুক্তি নতুন দিগন্ত: পীযূষ গোয়েল",
    "summary": "",
    "category": "desher",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-09/vyyb8b1g/PIYUSH.webp",
-   "trend": 58.0,
+   "trend": 56.6,
    "tags": [
     "desh"
    ],
    "published": "2026-12-19T01:01:18+00:00"
   },
   {
-   "id": "f483b398f1a91a4b",
-   "title": "চিনাকুড়ির কয়লাখনি থেকে উদ্ধার আরও ১১টি দেহ, হাহাকার আত্মীয়দের",
-   "summary": "",
-   "category": "world",
-   "image": "https://cf-images.assettype.com/eisamay/2026-12-19/bvhv44fl/j-1.webp",
-   "trend": 56.9,
-   "tags": [
-    "bidesh"
-   ],
-   "published": "2026-12-19T02:39:11+00:00"
-  },
-  {
-   "id": "6c580944d3b3ac49",
-   "title": "সবচেয়ে সস্তা দরে বঙ্গে বিদ্যুৎ বেচবে আদানি, মুখ্যমন্ত্রীর উপস্থিতিতে মউ স্বাক্ষর",
+   "id": "19c6d125200d863f",
+   "title": "পিছিয়ে থাকা ৪৩টি মহকুমায় শিল্পায়নে বিশেষ জোর রাজ্যের",
    "summary": "",
    "category": "desher",
-   "image": "https://cf-images.assettype.com/eisamay/2026-12-18/9g77m8ua/ADANI-SUVENDU.-webp",
-   "trend": 54.0,
+   "image": "https://cf-images.assettype.com/eisamay/2026-12-19/ahezjhuk/edcws.webp",
+   "trend": 55.3,
    "tags": [
-    "rajneeti",
     "desh"
    ],
-   "published": "2026-12-18T23:42:12+00:00"
+   "published": "2026-12-19T02:36:08+00:00"
+  },
+  {
+   "id": "2c5a0649ab6571f6",
+   "title": "Diljit Dosanjh: যুবভারতীতে দিলজিতের কনসার্ট ঘিরে যান নিয়ন্ত্রণ, বিকেল ৩টে থেকে রাত ১১টা পর্যন্ত কোন পথে চলবেন?",
+   "summary": "",
+   "category": "desher",
+   "image": "",
+   "trend": 55.3,
+   "tags": [
+    "desh"
+   ],
+   "published": "2026-12-19T03:36:00+00:00"
+  },
+  {
+   "id": "a2572c5712c30138",
+   "title": "আগামী চার বছরে রাজ্যে জৈন গ্রুপের লগ্নি ১,২৫০ কোটি টাকা",
+   "summary": "",
+   "category": "desher",
+   "image": "https://cf-images.assettype.com/eisamay/2026-12-19/wgdomy6b/dcqa.webp",
+   "trend": 54.9,
+   "tags": [
+    "byabsa",
+    "desh"
+   ],
+   "published": "2026-12-19T03:46:11+00:00"
+  },
+  {
+   "id": "0e7b6f74d4fa3edb",
+   "title": "৫০০ কোটি টাকা! পাক লিগে খেলার জন্য এবার কোহলিকে বিরাট প্রস্তাব পিএসএল দলের মালিকের",
+   "summary": "এতদিন অস্ট্রেলিয়া বা ইংল্যান্ডের প্লেয়ারদের জন্য ছুটছিল পাকিস্তানের লিগ। এবার প্রস্তাব বিরাট কোহলির জন্যই!।",
+   "category": "world",
+   "image": "",
+   "trend": 50.3,
+   "tags": [
+    "byabsa",
+    "bidesh"
+   ],
+   "published": "2026-12-19T03:34:44+00:00"
   },
   {
    "id": "94ec7369bc97f482",
@@ -56,7 +69,7 @@
    "summary": "",
    "category": "desher",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-19/cve97sgu/SUVENDU.webp",
-   "trend": 50.9,
+   "trend": 49.6,
    "tags": [
     "rajneeti",
     "desh"
@@ -64,16 +77,40 @@
    "published": "2026-12-19T02:00:41+00:00"
   },
   {
+   "id": "fcd02844307a5508",
+   "title": "Ayushman Bharat Card: আয়ুষ্মান ভারত যোজনায় আর ছানির অপারেশন হবে না রাজ্যে, সরকারি পরিকাঠামো উন্নত করতেই পদক্ষেপ",
+   "summary": "",
+   "category": "desher",
+   "image": "",
+   "trend": 48.0,
+   "tags": [
+    "desh"
+   ],
+   "published": "2026-12-19T02:29:00+00:00"
+  },
+  {
    "id": "38feb4a1887f8e15",
    "title": "ছত্তিসগড়ের বিধানসভা অ্যাটাক: খুনের চেষ্টা ও একাধিক মামলায় আটক ১৮",
    "summary": "",
    "category": "desher",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-19/3qshtrr8/POLICE.webp",
-   "trend": 49.3,
+   "trend": 48.0,
    "tags": [
     "rajya"
    ],
    "published": "2026-12-19T02:48:49+00:00"
+  },
+  {
+   "id": "f483b398f1a91a4b",
+   "title": "চিনাকুড়ির কয়লাখনি থেকে উদ্ধার আরও ১১ জন শ্রমিকের দেহ, হাহাকার আত্মীয়দের",
+   "summary": "",
+   "category": "world",
+   "image": "https://cf-images.assettype.com/eisamay/2026-12-19/bvhv44fl/j-1.webp",
+   "trend": 47.5,
+   "tags": [
+    "bidesh"
+   ],
+   "published": "2026-12-19T02:39:11+00:00"
   },
   {
    "id": "386afdf990b873db",
@@ -81,7 +118,7 @@
    "summary": "",
    "category": "desher",
    "image": "https://cf-images.assettype.com/eisamay/2026-08-18/ji9fqa95/Sharadwat-Mukherjee",
-   "trend": 48.3,
+   "trend": 46.9,
    "tags": [
     "rajneeti",
     "desh"
@@ -89,17 +126,29 @@
    "published": "2026-12-19T01:07:57+00:00"
   },
   {
-   "id": "3ab06056f3fb3ab6",
-   "title": "Crime News: ভারত মহাসাগর থেকে ১০৫০ কোটি টাকার মাদক বাজেয়াপ্ত, বড় ভূমিকায় ভারত, ধৃত ৪ পাকিস্তানি",
+   "id": "91a7c0f94b81cf52",
+   "title": "বাছুরের চামড়ার জুতো মোদীর, দাম লক্ষাধিক: রাহুল",
    "summary": "",
    "category": "desher",
    "image": "",
-   "trend": 47.3,
+   "trend": 46.3,
    "tags": [
-    "desh",
-    "byabsa"
+    "desh"
    ],
-   "published": "2026-12-19T03:09:00+00:00"
+   "published": "2026-12-19T03:15:31+00:00"
+  },
+  {
+   "id": "9f7a37d3f1ca4677",
+   "title": "শূদ্রদের ইতিহাস থেকে গোয়েন্দা গোলক — পড়ুন ৬ বই",
+   "summary": "",
+   "category": "desher",
+   "image": "https://cf-images.assettype.com/eisamay/2026-12-18/9mxac9km/New-Project-2026-12-18T233650.770.webp",
+   "trend": 46.0,
+   "tags": [
+    "khela",
+    "desh"
+   ],
+   "published": "2026-12-19T03:30:00+00:00"
   },
   {
    "id": "28bede9225870cad",
@@ -115,12 +164,75 @@
    "published": "2026-12-18T12:53:30+00:00"
   },
   {
+   "id": "3ab06056f3fb3ab6",
+   "title": "Crime News: ভারত মহাসাগর থেকে ১০৫০ কোটি টাকার মাদক বাজেয়াপ্ত, বড় ভূমিকায় ভারত, ধৃত ৪ পাকিস্তানি",
+   "summary": "",
+   "category": "desher",
+   "image": "",
+   "trend": 46.0,
+   "tags": [
+    "desh",
+    "byabsa"
+   ],
+   "published": "2026-12-19T03:09:00+00:00"
+  },
+  {
+   "id": "f1f6b8556043f69d",
+   "title": "শনি ভোরে উদ্ধার আরও ১১টি দেহ, হদিশ পাওয়া ৮ দেহ আটকে, হাড় কাঁপানো শীতে অপেক্ষায় পরিবার",
+   "summary": "মোট ৩৪ জনের দেহ উপরে তোলা গেল।",
+   "category": "desher",
+   "image": "",
+   "trend": 45.4,
+   "tags": [
+    "abhawa",
+    "desh"
+   ],
+   "published": "2026-12-19T02:57:41+00:00"
+  },
+  {
+   "id": "0c0af47313d74e88",
+   "title": "‘ইজরায়েলের বিদেশনীতিতে ভারতের গুরুত্বপূর্ণ ভূমিকা’, মোদির সঙ্গে ফোনালাপের পর দ্বিপাক্ষিক সম্পর্ক আরও মজবুত করার বার্তা আইজেনকোটের",
+   "summary": "",
+   "category": "desher",
+   "image": "",
+   "trend": 45.4,
+   "tags": [
+    "desh",
+    "bidesh"
+   ],
+   "published": "2026-12-19T01:37:00+00:00"
+  },
+  {
+   "id": "622b88a2281396f7",
+   "title": "উত্তর-পূর্ব নিয়ে বিশেষ ভাবনা রেলের, ১২ বছরে ৮০-র বেশি নতুন ট্রেন",
+   "summary": "",
+   "category": "desher",
+   "image": "https://cf-images.assettype.com/eisamay/2025-12-20/mncvbo7x/New-Project-2025-04-11T094247.380.jpg",
+   "trend": 45.4,
+   "tags": [
+    "desh"
+   ],
+   "published": "2026-12-19T03:16:41+00:00"
+  },
+  {
+   "id": "d6f71a40237126c1",
+   "title": "মাইনাস ২০ ডিগ্রিতেও ছুটবে ট্রেন, কাশ্মীরেও অপ্রতিরোধ্য বন্দে ভারত",
+   "summary": "",
+   "category": "desher",
+   "image": "https://cf-images.assettype.com/eisamay/2026-12-19/5p2tia4i/wdxwe.webp",
+   "trend": 45.0,
+   "tags": [
+    "desh"
+   ],
+   "published": "2026-12-19T03:08:16+00:00"
+  },
+  {
    "id": "5f8f142588edcee8",
    "title": "সুদীপরা চান অন্তত ৩ মন্ত্রী, এনসিপিআইয়ে বিব্রত পদ্ম, সংসদে সেশনের আগে সর্বদলে ডাক কাকলিদের",
    "summary": "",
    "category": "desher",
    "image": "https://cf-images.assettype.com/eisamay/2026-10-08/r22vetjl/tmc-crisis-deepens-as-mp-sudip-bandyopadhyay-may-join-rebels-2026-06-14.webp",
-   "trend": 46.0,
+   "trend": 44.6,
    "tags": [
     "rajneeti",
     "desh"
@@ -133,11 +245,23 @@
    "summary": "",
    "category": "desher",
    "image": "https://cf-images.assettype.com/eisamay/2026-09-22/sky9kh4v/113749816.jpg",
-   "trend": 45.7,
+   "trend": 44.3,
    "tags": [
     "desh"
    ],
    "published": "2026-12-19T01:35:48+00:00"
+  },
+  {
+   "id": "e8560a943d75342f",
+   "title": "বেসরকারি স্কুলেও এবার বিনামূল্যে সরকারি পাঠ্যবই, বড় ঘোষণা শিক্ষা দপ্তরের",
+   "summary": "শুক্রবার এই মর্মে নতুন বিজ্ঞপ্তি জারি করেছে বিকাশ ভবন।",
+   "category": "desher",
+   "image": "https://www.sangbadpratidin.in/wp-content/uploads/2026/12/Edu-Dept-new-notification-118x66.jpg",
+   "trend": 44.0,
+   "tags": [
+    "desh"
+   ],
+   "published": "2026-12-18T17:07:19+00:00"
   },
   {
    "id": "2359f04e72f1ccb5",
@@ -145,11 +269,49 @@
    "summary": "",
    "category": "desher",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-19/9oblpglx/police.webp",
-   "trend": 44.7,
+   "trend": 43.3,
    "tags": [
     "desh"
    ],
    "published": "2026-12-19T02:35:29+00:00"
+  },
+  {
+   "id": "eb46e7b4482d8dc1",
+   "title": "কলকাতা, Saturday, 19 Dec, 2026 | রাজ্য - page 5",
+   "summary": "",
+   "category": "desher",
+   "image": "",
+   "trend": 43.1,
+   "tags": [
+    "kolkata",
+    "desh"
+   ],
+   "published": "2026-12-19T03:30:22+00:00"
+  },
+  {
+   "id": "96a083772ff9af0e",
+   "title": "শনিবার কলকাতার ট্র্যাফিক আপডেট",
+   "summary": "",
+   "category": "desher",
+   "image": "https://cf-images.assettype.com/eisamay/2026-11-28/v90i4ml4/traffic7687.webp",
+   "trend": 42.4,
+   "tags": [
+    "kolkata",
+    "desh"
+   ],
+   "published": "2026-12-19T03:36:47+00:00"
+  },
+  {
+   "id": "7aeceb767ae3041e",
+   "title": "ভাড়া বাড়িতেই এবার বেসরকারি বিশ্ববিদ্যালয়, নিয়ম লাগু রাজ্যে",
+   "summary": "",
+   "category": "desher",
+   "image": "https://cf-images.assettype.com/eisamay/2026-12-19/iqkxpjup/UNI.webp",
+   "trend": 42.2,
+   "tags": [
+    "desh"
+   ],
+   "published": "2026-12-19T03:32:35+00:00"
   },
   {
    "id": "1991a2c9bbe5f748",
@@ -157,7 +319,7 @@
    "summary": "সুপ্রিম কোর্ট জানাল, ভোটার তালিকা থেকে নাম বাদ গেলেও রেশন ও সরকারি প্রকল্পের সুবিধা পাওয়া যাবে। বিস্তারিত পড়ুন।",
    "category": "desher",
    "image": "https://cdn.bartamanpatrika.com/images/2026/10/16/twQHTBeNTAy73FSj_og.png",
-   "trend": 43.5,
+   "trend": 42.1,
    "tags": [
     "rajneeti",
     "desh"
@@ -165,53 +327,54 @@
    "published": "2026-12-18T18:31:08+00:00"
   },
   {
-   "id": "8b019811ba106cd6",
-   "title": "আবেদন করেও মিলছে না ‘অন্নপূর্ণা’র টাকা, আধার বিভ্রাটের জেরে সমস্যায় বীরভূমের উপভোক্তা",
+   "id": "fe7fd49cf4b0ac76",
+   "title": "ভারতের ‘স্নো ক্যাপিটাল’ বলে কোন শহরকে?",
    "summary": "",
    "category": "desher",
-   "image": "https://cf-images.assettype.com/eisamay/2026-12-18/v5xy1k09/dxw.webp",
-   "trend": 43.5,
+   "image": "https://cf-images.assettype.com/eisamay/2026-12-18/l8q50jwd/kanishka-jeewantha-d8s61vqhvuk-unsplash.jpg",
+   "trend": 42.0,
+   "tags": [
+    "desh"
+   ],
+   "published": "2026-12-19T03:30:00+00:00"
+  },
+  {
+   "id": "2685dacdd45f446f",
+   "title": "অনাথ শিশুদের মুখে অন্ন তুলে দিত যে অরফ্যানগঞ্জ বাজার, এ বার তা ঘুরে দাঁড়াচ্ছে ফিনিক্স পাখির মতো",
+   "summary": "",
+   "category": "desher",
+   "image": "https://cf-images.assettype.com/eisamay/2026-12-18/d8gj9y65/LEADIMAGE-W-1200-X-H-62801-22.webp",
+   "trend": 42.0,
    "tags": [
     "byabsa",
     "desh"
    ],
-   "published": "2026-12-18T23:31:08+00:00"
+   "published": "2026-12-19T03:30:00+00:00"
   },
   {
-   "id": "0b1522cfde98e5eb",
-   "title": "বড়মার মন্দিরে এক মাস বন্ধ বসিয়ে ভোগ খাওয়ানো, পৌষের ভিড় নাকি তছরুপের ছায়া? উঠছে প্রশ্ন",
+   "id": "f9ffe1144ed1e5c6",
+   "title": "সোলো ট্রিপের গন্তব্য যখন সামসিং... কী ভাবে সাজাবেন সফরনামা?",
    "summary": "",
    "category": "desher",
-   "image": "https://cf-images.assettype.com/eisamay/2026-12-19/ic3tq980/dwsx.webp",
-   "trend": 43.3,
+   "image": "https://cf-images.assettype.com/eisamay/2026-12-18/jonzhyyv/samsing.png",
+   "trend": 42.0,
    "tags": [
     "desh"
    ],
-   "published": "2026-12-19T02:07:35+00:00"
+   "published": "2026-12-19T03:30:00+00:00"
   },
   {
-   "id": "f3110613421b7e8f",
-   "title": "স্পেশাল এডুকেশন শিক্ষক নিয়োগে সংশোধিত মেধাতালিকা প্রকাশ পর্ষদের, বাংলা মাধ্যমে তালিকায় ৫৪৬ জন",
+   "id": "881c4b156e8a66d8",
+   "title": "শীতে বেড়েছে ওজন, স্বাভাবিক তো নাকি শরীরে জমছে জল, বুঝবেন কী ভাবে?",
    "summary": "",
    "category": "desher",
-   "image": "",
-   "trend": 43.2,
+   "image": "https://cf-images.assettype.com/eisamay/2026-12-19/oqgz9i7j/Winter-Eye-Puffiness.webp",
+   "trend": 42.0,
    "tags": [
+    "abhawa",
     "desh"
    ],
-   "published": "2026-12-19T03:06:00+00:00"
-  },
-  {
-   "id": "c0e3152c201d15e1",
-   "title": "এনভিডিয়ার চিপ চুরির অভিযোগে ধৃত ২ ভারতীয়",
-   "summary": "",
-   "category": "desher",
-   "image": "https://cf-images.assettype.com/eisamay/2026-12-04/m7cuuz4o/arrest.webp",
-   "trend": 42.9,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-19T01:59:34+00:00"
+   "published": "2026-12-19T03:30:00+00:00"
   },
   {
    "id": "017fad4afd61291b",
@@ -219,83 +382,11 @@
    "summary": "লন্ডনে ১০০ জন পাকিস্তানি দ্বারা যৌন নিগ্রহের শিকার হয়েছেন ১৪ বছরের কিশোরী। তদন্তে বেরিয়ে এসেছে ভয়াবহ তথ্য। বিস্তারিত পড়ুন।",
    "category": "world",
    "image": "https://cdn.bartamanpatrika.com/images/2026/11/01/6tXVfXryuAoIsZH9_og.png",
-   "trend": 42.5,
+   "trend": 41.2,
    "tags": [
     "bidesh"
    ],
    "published": "2026-12-18T19:32:19+00:00"
-  },
-  {
-   "id": "1194eede9262c326",
-   "title": "যুদ্ধ-ইতিহাসের ভিন্ন এক দিক",
-   "summary": "",
-   "category": "desher",
-   "image": "",
-   "trend": 42.5,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-19T02:51:33+00:00"
-  },
-  {
-   "id": "3e4410f10255dc4f",
-   "title": "নির্দেশ অমান্যে হাইকোর্টের নোটিস",
-   "summary": "",
-   "category": "desher",
-   "image": "https://cf-images.assettype.com/eisamay/2026-04-03/u4pr9gd6/bobays.webp",
-   "trend": 41.8,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-19T02:58:00+00:00"
-  },
-  {
-   "id": "1ffbc6e6fc609cba",
-   "title": "সিঙ্গাপুরের ট্যাঙ্কারে ফের হানা, ১৫ ভারতীয় নাবিক সুস্থই",
-   "summary": "",
-   "category": "desher",
-   "image": "https://cf-images.assettype.com/eisamay/2026-10-30/z0yb854p/attack-in-Hormuz.webp",
-   "trend": 41.7,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-19T01:35:59+00:00"
-  },
-  {
-   "id": "b86624560d0a2b09",
-   "title": "‘গ্রাহকের ভরসার পোশাকি নামই ব্র্যান্ড’",
-   "summary": "",
-   "category": "desher",
-   "image": "https://cf-images.assettype.com/eisamay/2026-12-19/tx0fjher/1.webp",
-   "trend": 41.5,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-19T02:51:30+00:00"
-  },
-  {
-   "id": "77d5ecedfb055dae",
-   "title": "বিরাট-রোহিতদের ‘ফাইনাল’। খনি বিপর্যয়: উদ্ধারকাজ কোন পর্যায়ে। ঠান্ডা কেমন। দিনভর নজরে কী কী",
-   "summary": "",
-   "category": "desher",
-   "image": "",
-   "trend": 41.5,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-19T02:31:11+00:00"
-  },
-  {
-   "id": "c4d54aec3b931c47",
-   "title": "কালো হয়ে গিয়েছে মার্বেলের ফ্লোর? কী ভাবে তা ঝকঝকে করে তুলবেন?",
-   "summary": "",
-   "category": "desher",
-   "image": "https://cf-images.assettype.com/eisamay/2026-12-19/4hdbc415/Marvel-Cleaning-Tips.webp",
-   "trend": 41.5,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-19T02:51:05+00:00"
   },
   {
    "id": "0d1fd5842043acc6",
@@ -303,83 +394,11 @@
    "summary": "",
    "category": "world",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-19/5xn1r4a3/dwewew.webp",
-   "trend": 41.2,
+   "trend": 39.8,
    "tags": [
     "bidesh"
    ],
    "published": "2026-12-19T01:26:01+00:00"
-  },
-  {
-   "id": "f353e57e658c8f06",
-   "title": "প্র্যাকটিসে বিঘ্ন, রাগে অন্যের ফোন ছুঁড়ে ভেঙেছিলেন দীপা, অজানা গল্প শোনালেন কোচ",
-   "summary": "",
-   "category": "desher",
-   "image": "https://cf-images.assettype.com/eisamay/2026-12-18/epqa6dip/deepa-karmakar.webp",
-   "trend": 41.1,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-19T02:45:00+00:00"
-  },
-  {
-   "id": "c13b7677e50e68bb",
-   "title": "রোবের জন্য ফি, উত্তরীয় বিনামূল্যে, যাদবপুরে প্রশ্ন পড়ুয়া–গবেষকদের",
-   "summary": "",
-   "category": "desher",
-   "image": "https://cf-images.assettype.com/eisamay/2026-12-03/706ecfe0/JU-Convo",
-   "trend": 40.2,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-19T02:26:02+00:00"
-  },
-  {
-   "id": "139ade99c683be08",
-   "title": "গ্রামীণ স্বাস্থ্য সহায়কদের স্বীকৃতি ও প্রশিক্ষণের দাবি",
-   "summary": "",
-   "category": "desher",
-   "image": "https://cf-images.assettype.com/eisamay/2026-10-24/d1y7epfh/docws.webp",
-   "trend": 40.0,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-19T02:21:14+00:00"
-  },
-  {
-   "id": "59abf6376942e982",
-   "title": "রাহুল গান্ধীর মন্তব্যে ক্ষুব্ধ শরদ শিবির, বন্ধুতা-পাঠ অখিলেশের",
-   "summary": "",
-   "category": "desher",
-   "image": "https://cf-images.assettype.com/eisamay/2026-11-25/6k84nkyn/Akhilesh-yadav.webp",
-   "trend": 39.8,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-19T02:19:01+00:00"
-  },
-  {
-   "id": "1e4a2db751775963",
-   "title": "১২ মিনিটে তৈরি হবে হাসপাতাল, চিনাকুড়িতে চিকিৎসায় ‘ভীষ্ম কিউব’ হাজির আসানসোলে",
-   "summary": "",
-   "category": "desher",
-   "image": "https://cf-images.assettype.com/eisamay/2026-12-19/edcxft8n/dcw.webp",
-   "trend": 39.6,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-19T00:54:35+00:00"
-  },
-  {
-   "id": "0f4cecc6fccd5961",
-   "title": "মন্দিরে তালা, ১৯৬২-তে তৈরি দেবস্থান বন্ধ হলো কার নির্দেশে? কুলটিতে বিপর্যয় নিয়ে নানা মত",
-   "summary": "",
-   "category": "desher",
-   "image": "https://cf-images.assettype.com/eisamay/2026-12-19/y4e7vq0o/dcw.webp",
-   "trend": 39.1,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-19T00:44:31+00:00"
   },
   {
    "id": "6db4c031dd609799",
@@ -387,23 +406,11 @@
    "summary": "",
    "category": "world",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-19/uw9f0byy/dc32.webp",
-   "trend": 38.6,
+   "trend": 37.3,
    "tags": [
     "bidesh"
    ],
    "published": "2026-12-19T01:54:22+00:00"
-  },
-  {
-   "id": "3d54c8e4a6622cd5",
-   "title": "বেসরকারি সংস্থার হাত থেকে ‘কিছু’ খনি ফিরছে ইসিএল–এ, টনক নড়ল চিনাকুড়ির বিস্ফোরণে?",
-   "summary": "",
-   "category": "world",
-   "image": "https://cf-images.assettype.com/eisamay/2026-12-18/wxjzr3f3/coal-mine-1.webp",
-   "trend": 34.0,
-   "tags": [
-    "bidesh"
-   ],
-   "published": "2026-12-18T23:02:32+00:00"
   },
   {
    "id": "e189941d3d31c3f8",
@@ -423,7 +430,7 @@
    "summary": "চিনাকুড়ির খনিপথে আরও ৬ শ্রমিকের দেহ উদ্ধার, মৃতের সংখ্যা ৪২। ১১ ঘণ্টা বন্ধ থাকার পর উদ্ধারকাজ শুরু। বিস্তারিত পড়ুন।",
    "category": "world",
    "image": "https://cdn.bartamanpatrika.com/images/2026/12/19/LTbC9s2T2r3xvWeR_og.png",
-   "trend": 31.6,
+   "trend": 30.2,
    "tags": [
     "bidesh"
    ],
@@ -447,7 +454,7 @@
    "summary": "মায়ামিতে G20 সম্মেলনে কানাডার ফার্স্ট লেডি ডায়ানা ফক্স কার্নির জুতো নিয়ে আলোচনা। পরিবেশ রক্ষার বার্তা দিচ্ছে তার পুনর্ব্যবহৃত জুতো। বিস্তারিত পড়ুন।",
    "category": "world",
    "image": "https://cdn.bartamanpatrika.com/images/2026/12/19/XTaIxLp2leyCXsag_og.png",
-   "trend": 26.6,
+   "trend": 25.2,
    "tags": [
     "bidesh"
    ],
