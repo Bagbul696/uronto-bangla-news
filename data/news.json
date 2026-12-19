@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T20:02:01.413687+05:30",
+ "updated": "2026-12-19T20:12:05.332089+05:30",
  "items": [
   {
    "id": "47540604381a0cf0",
@@ -7,7 +7,7 @@
    "summary": "দিল্লি আদালত সোনিয়া গান্ধীর বিরুদ্ধে ভোটার তালিকায় নাম বিতর্কে এফআইআর দায়েরের নির্দেশ দিয়েছে। রাজনৈতিক উদ্দেশ্যপ্রণোদিত কি? বিস্তারিত পড়ুন।",
    "category": "desher",
    "image": "https://cdn.bartamanpatrika.com/images/2026/12/19/2FaGhC4WknUrqXwC_og.png",
-   "trend": 75.2,
+   "trend": 66.7,
    "tags": [
     "desh",
     "rajneeti"
@@ -15,41 +15,17 @@
    "published": "2026-12-19T10:15:51+00:00"
   },
   {
-   "id": "fe44847a3e3f0d42",
-   "title": "Kulti Mine Blast: এ বার খনিতে নামছে ডুবুরি, আনা হলো RD20 ড্রিলিং রিগও",
-   "summary": "",
-   "category": "desher",
-   "image": "https://cf-images.assettype.com/eisamay/2026-12-19/zw1sxrce/asansol",
-   "trend": 71.4,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-19T12:40:38+00:00"
-  },
-  {
-   "id": "08bb32b13032f0bf",
-   "title": "নিউটাউনে দুর্ঘটনা, ডিভাইডারে ধাক্কা বাইকের, মৃত্যু ২ জনের",
-   "summary": "নিউটাউনে আজ সকালে বাইক দুর্ঘটনায় মৃত্যু হল ২ জনের। আহত ১ জন হাসপাতালে ভর্তি। বিস্তারিত জানুন।",
-   "category": "desher",
-   "image": "https://cdn.bartamanpatrika.com/images/2026/10/16/KCrQCxgw6b1GMp8Z_og.png",
-   "trend": 68.9,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-19T10:50:08+00:00"
-  },
-  {
-   "id": "fab1586626a77c3c",
-   "title": "Sonia Gandhi: প্রতারণা, মিথ্যে তথ্য দিয়ে ভোটার তালিকায় নাম, সোনিয়ার বিরুদ্ধে FIR-এ আর কী কী অভিযোগ আনল দিল্লি পুলিশ?",
-   "summary": "",
-   "category": "desher",
+   "id": "0b99b6fc56823cea",
+   "title": "চিনাকুড়ি নিয়ে শোকপ্রকাশ করেছিলেন মোদি, এবার বিজেপির জাতীয় কর্মসমিতির বৈঠকে বড় সিদ্ধান্ত",
+   "summary": "সূত্রের খবর, শনিবার থেকে শুরু হওয়া জাতীয় কর্মসমিতির বৈঠকে খনি বিপর্যয় নিয়ে আলোচনা হয়েছে।",
+   "category": "world",
    "image": "",
-   "trend": 67.8,
+   "trend": 64.7,
    "tags": [
-    "desh",
-    "rajneeti"
+    "rajneeti",
+    "bidesh"
    ],
-   "published": "2026-12-19T13:48:00+00:00"
+   "published": "2026-12-19T13:15:15+00:00"
   },
   {
    "id": "e944fd5f8090fe84",
@@ -57,7 +33,7 @@
    "summary": "",
    "category": "desher",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-19/h0dkiooo/abhishek-sharma-ipl.webp",
-   "trend": 65.1,
+   "trend": 64.6,
    "tags": [
     "khela",
     "desh"
@@ -65,28 +41,28 @@
    "published": "2026-12-19T13:13:51+00:00"
   },
   {
-   "id": "66c0bff7c5c6dd9f",
-   "title": "অভিষেকের বাড়িতে পুলিশের নোটিস",
-   "summary": "অভিষেকের বাড়িতে ডায়মন্ড হারবার পুলিশের নোটিস পৌঁছেছে। নথি জমা দিতে বলা হয়েছে সাত দিনের মধ্যে। বিস্তারিত পড়ুন।",
-   "category": "desher",
-   "image": "https://cdn.bartamanpatrika.com/images/2026/10/10/5xuIMeBEKBU6z36F_og.png",
-   "trend": 64.5,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-19T12:01:27+00:00"
-  },
-  {
    "id": "c4e763912d0389d8",
    "title": "আদালতের নির্দেশের পর সোনিয়া গান্ধীর বিরুদ্ধে এফআইআর দায়ের করল দিল্লি পুলিশ",
    "summary": "",
    "category": "desher",
    "image": "https://cdn.bartamanpatrika.com/images/2026/10/10/5xuIMeBEKBU6z36F_og.png",
-   "trend": 63.6,
+   "trend": 63.1,
    "tags": [
     "desh"
    ],
    "published": "2026-12-19T14:03:09+00:00"
+  },
+  {
+   "id": "fe44847a3e3f0d42",
+   "title": "Kulti Mine Blast: এ বার খনিতে নামছে ডুবুরি, আনা হলো RD20 ড্রিলিং রিগও",
+   "summary": "",
+   "category": "desher",
+   "image": "https://cf-images.assettype.com/eisamay/2026-12-19/zw1sxrce/asansol",
+   "trend": 62.9,
+   "tags": [
+    "desh"
+   ],
+   "published": "2026-12-19T12:40:38+00:00"
   },
   {
    "id": "ebc18d6a2238b09d",
@@ -94,7 +70,7 @@
    "summary": "",
    "category": "desher",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-19/zpdbz246/Rituparna-Sengupta.jpeg",
-   "trend": 62.3,
+   "trend": 61.8,
    "tags": [
     "byabsa",
     "desh"
@@ -107,7 +83,7 @@
    "summary": "",
    "category": "desher",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-19/42p7yfuu/Diljit-Dosanjh-Kolkata-Concert.jpeg",
-   "trend": 60.7,
+   "trend": 60.2,
    "tags": [
     "desh"
    ],
@@ -119,7 +95,7 @@
    "summary": "গান্ধিনগর: সোশ্যাল মিডিয়াকে হাতিয়ার করে তরুণদের মধ্যে উগ্রপন্থী মতাদর্শ ছড়ানো এবং দেশজুড়ে (Khilafat-e-Hind )নাশকতার পরিকল্পনা করার অভিযোগে বড়সড় সাফল্য পেল গুজরাটের অ্যান্টি টেররিস্ট স্কোয়াড (ATS)। ‘খিলাফত-ই-হিন্দ’ নামে একটি…।",
    "category": "desher",
    "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/khilafot-e-hind.jpg",
-   "trend": 60.6,
+   "trend": 60.1,
    "tags": [
     "desh"
    ],
@@ -131,11 +107,23 @@
    "summary": "",
    "category": "desher",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-19/yflkjolg/Scuffle-Between-Police-Anxious-Relatives-of-Workers-Trapped-in-Coal-Mine",
-   "trend": 59.3,
+   "trend": 58.8,
    "tags": [
     "desh"
    ],
    "published": "2026-12-19T11:18:49+00:00"
+  },
+  {
+   "id": "08bb32b13032f0bf",
+   "title": "নিউটাউনে দুর্ঘটনা, ডিভাইডারে ধাক্কা বাইকের, মৃত্যু ২ জনের",
+   "summary": "নিউটাউনে আজ সকালে বাইক দুর্ঘটনায় মৃত্যু হল ২ জনের। আহত ১ জন হাসপাতালে ভর্তি। বিস্তারিত জানুন।",
+   "category": "desher",
+   "image": "https://cdn.bartamanpatrika.com/images/2026/10/16/KCrQCxgw6b1GMp8Z_og.png",
+   "trend": 58.4,
+   "tags": [
+    "desh"
+   ],
+   "published": "2026-12-19T10:50:08+00:00"
   },
   {
    "id": "fabbc6efb81f5118",
@@ -143,7 +131,7 @@
    "summary": "কলকাতা: পশ্চিম বর্ধমানের আসানসোলে চিনাকুড়ি ৩ নম্বর ভূগর্ভস্থ কয়লা খনির বাইরে তখনও প্রিয়জনের ( Chinakuri)অপেক্ষায় বুক বেঁধে দাঁড়িয়ে অসংখ্য পরিবার। গত রবিবার, ১৩ ডিসেম্বরের সেই ভয়াবহ বিস্ফোরণের ক্ষত…।",
    "category": "desher",
    "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/chinakuri-1.jpg",
-   "trend": 57.9,
+   "trend": 57.4,
    "tags": [
     "kolkata",
     "desh"
@@ -156,23 +144,11 @@
    "summary": "",
    "category": "desher",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-19/g1lgbts1/Bardhaman-Womens-College.webp",
-   "trend": 57.6,
+   "trend": 57.1,
    "tags": [
     "desh"
    ],
    "published": "2026-12-19T12:04:57+00:00"
-  },
-  {
-   "id": "8e5f08019e19c4e1",
-   "title": "Burdwan Women's College: বদলির নির্দেশে হাইকোর্টের স্থগিতাদেশ, বর্ধমান উইমেনস কলেজে ফিরলেন অধ্যক্ষা",
-   "summary": "",
-   "category": "desher",
-   "image": "",
-   "trend": 57.2,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-19T12:57:00+00:00"
   },
   {
    "id": "fe46c90aa5fbe175",
@@ -180,7 +156,7 @@
    "summary": "নিউজিল্যান্ড সফরে বিতর্কিত মন্তব্যের পর থেকেই সমালোচনার মুখে গৌতম গম্ভীর।",
    "category": "desher",
    "image": "https://www.sangbadpratidin.in/wp-content/uploads/2026/12/azharuddin-118x66.jpg",
-   "trend": 56.5,
+   "trend": 56.0,
    "tags": [
     "rajneeti",
     "desh"
@@ -193,7 +169,7 @@
    "summary": "বিরাট কোহলিকে পিএসএলে ৪৬২ কোটি টাকার প্রস্তাব দিয়েছে ফাওয়াদ। ললিত মোদি পালটা কটাক্ষ করেছেন। কেন এই খবর গুরুত্বপূর্ণ? বিস্তারিত পড়ুন।",
    "category": "desher",
    "image": "https://cdn.bartamanpatrika.com/images/2026/09/27/JUUWLmJdm7UU3XF2_og.png",
-   "trend": 56.3,
+   "trend": 55.8,
    "tags": [
     "byabsa",
     "desh"
@@ -206,24 +182,23 @@
    "summary": "",
    "category": "desher",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-19/bz0ivdgq/dcqsx.webp",
-   "trend": 55.7,
+   "trend": 55.2,
    "tags": [
     "desh"
    ],
    "published": "2026-12-19T11:26:35+00:00"
   },
   {
-   "id": "0b99b6fc56823cea",
-   "title": "চিনাকুড়ি নিয়ে শোকপ্রকাশ করেছিলেন মোদি, এবার বিজেপির জাতীয় কর্মসমিতির বৈঠকে বড় সিদ্ধান্ত",
-   "summary": "সূত্রের খবর, শনিবার থেকে শুরু হওয়া জাতীয় কর্মসমিতির বৈঠকে খনি বিপর্যয় নিয়ে আলোচনা হয়েছে।",
-   "category": "world",
-   "image": "",
-   "trend": 55.2,
+   "id": "764ec95a9454be9c",
+   "title": "৩১ ডিসেম্বর পর্যন্ত ফ্রি! আধার অ্যাপের মাধ্যমে আপনার ইমেল আইডি আপডেটে কোনও চার্জ লাগবে না",
+   "summary": "আধার (Aadhaar) কার্ডধারীরা সরাসরি আধার অ্যাপের মাধ্যমে তাঁদের নিবন্ধিত ইমেল আইডি যুক্ত বা আপডেট করতে পারেন। ৩১ ডিসেম্বর পর্যন্ত এই পরিষেবাটি বিনামূল্যে পাওয়া যাচ্ছে, তাই এই সুবিধাটি নেওয়ার…।",
+   "category": "desher",
+   "image": "https://kolkata24x7.in/wp-content/uploads/2026/06/Aadhaar-3.jpg",
+   "trend": 53.7,
    "tags": [
-    "rajneeti",
-    "bidesh"
+    "desh"
    ],
-   "published": "2026-12-19T13:15:15+00:00"
+   "published": "2026-12-19T14:35:19+00:00"
   },
   {
    "id": "d3cbb1a6db42aecb",
@@ -231,7 +206,7 @@
    "summary": "",
    "category": "desher",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-19/4yni6dvp/Bangladesh-Awami-League",
-   "trend": 53.9,
+   "trend": 53.4,
    "tags": [
     "desh"
    ],
@@ -243,7 +218,7 @@
    "summary": "কালচিনি ব্লক পাবলিক হেলথ ইউনিটের এপিডেমিক অফিসার দেবাশিস রায় বলেন, ''আমরা সবটাই খতিয়ে দেখছি। সব বিষয় খতিয়ে দেখে আমরা একটি রিপোর্ট প্রকাশ করব।''।",
    "category": "world",
    "image": "",
-   "trend": 53.5,
+   "trend": 53.0,
    "tags": [
     "rajneeti",
     "bidesh"
@@ -251,41 +226,16 @@
    "published": "2026-12-19T14:02:14+00:00"
   },
   {
-   "id": "26e2ca7847d105bd",
-   "title": "বাংলার ৪১ জন বিপ্লবীকে নিয়ে প্রকাশিত বিশেষ ক্যালেন্ডার, উদ্যোগ সিএবি-র প্রাক্তন কর্তা বিশ্বরূপের",
+   "id": "3ecd565678fb195b",
+   "title": "শেখ হাসিনা ইস্যুতে বাতিল ভারত-বাংলাদেশ সিরিজ়? প্রশ্নের মুখে এশিয়া কাপও",
    "summary": "",
    "category": "desher",
-   "image": "",
-   "trend": 53.4,
+   "image": "https://cf-images.assettype.com/eisamay/2026-12-19/b1fn5jp1/india-vs-bangladesh-series-asia-cup.webp",
+   "trend": 51.8,
    "tags": [
     "desh"
    ],
-   "published": "2026-12-19T13:40:34+00:00"
-  },
-  {
-   "id": "d12387f70d274d64",
-   "title": "Umar Khalid: মা অসুস্থ, ৪ দিনের অর্ন্তবর্তী জামিন পেলেন উমর খালিদ! জেলে তাঁকে ইলেকট্রিক কেটলি, চেয়ার দিতে কেন নির্দেশ আদালতের?",
-   "summary": "",
-   "category": "desher",
-   "image": "",
-   "trend": 53.3,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-19T10:58:00+00:00"
-  },
-  {
-   "id": "8a15ea3f86f50900",
-   "title": "কল্যাণের কর্মিসভার আগে বিক্ষোভ, তৃণমূল নেতাদের দিকে ডিম ছোড়ার অভিযোগ",
-   "summary": "বাঁকুড়া: বাঁকুড়ার ছাতনায় তৃণমূলের সাংসদ কল্যাণ বন্দ্যোপাধ্যায়ের কর্মিসভাকে ঘিরে উত্তেজনা। সভার আগে তৃণমূলের একাধিক নেতাকে লক্ষ্য করে ডিম ছোড়ার অভিযোগ উঠেছে বিক্ষোভকারীদের বিরুদ্ধে। ঘটনাকে কেন্দ্র করে এলাকায় রাজনৈতিক…।",
-   "category": "desher",
-   "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/hqdefault.jpg",
-   "trend": 53.2,
-   "tags": [
-    "rajneeti",
-    "desh"
-   ],
-   "published": "2026-12-19T08:56:24+00:00"
+   "published": "2026-12-19T13:38:07+00:00"
   },
   {
    "id": "9c837ddf5b1f3dbc",
@@ -293,23 +243,11 @@
    "summary": "নয়াদিল্লি: ভারতীয় বায়ুসেনার শক্তি আরও বাড়াতে বড় পদক্ষেপ। (Su-30MKI)প্রায় পাঁচ বছর বিরতির পর মহারাষ্ট্রের নাসিকে হিন্দুস্তান অ্যারোনটিক্স লিমিটেডের (HAL) কারখানায় ফের শুরু হয়েছে সুখোই-৩০ এমকেআই (Su-30MKI) যুদ্ধবিমান তৈরির…।",
    "category": "desher",
    "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/sukhoi.jpg",
-   "trend": 51.8,
+   "trend": 51.3,
    "tags": [
     "desh"
    ],
    "published": "2026-12-19T11:07:35+00:00"
-  },
-  {
-   "id": "b2917ceff2a9b99e",
-   "title": "Burdwan News: বর্ধমান স্টেশনে দুন এক্সপ্রেস থামতেই নামলেন মহিলা, পিঠের ব্যাগে কী? চেন খুলতেই তাজ্জব জিআরপি",
-   "summary": "",
-   "category": "desher",
-   "image": "",
-   "trend": 51.2,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-19T14:16:00+00:00"
   },
   {
    "id": "ec9525ea509df96c",
@@ -317,7 +255,7 @@
    "summary": "ইউনিক আইডেন্টিফিকেশন অথরিটি অফ ইন্ডিয়া (UIDAI) মৃত ব্যক্তিদের তিন কোটিরও বেশি আধার নম্বর নিষ্ক্রিয় করেছে। কল্যাণমূলক প্রকল্পের সুবিধা গ্রহণ বা অন্যান্য পরিষেবার ক্ষেত্রে আধার তথ্যের অননুমোদিত ব্যবহার রোধ…।",
    "category": "desher",
    "image": "https://kolkata24x7.in/wp-content/uploads/2026/07/Aadhaar-3.jpg",
-   "trend": 50.8,
+   "trend": 50.3,
    "tags": [
     "desh"
    ],
@@ -329,7 +267,7 @@
    "summary": "",
    "category": "desher",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-19/ewn2sdwt/ipl-match-viewing-experience.webp",
-   "trend": 50.6,
+   "trend": 50.1,
    "tags": [
     "khela",
     "desh"
@@ -342,7 +280,7 @@
    "summary": "ধীরুভাই আম্বানি ইন্টারন্যাশনাল স্কুলের বার্ষিক অনুষ্ঠানে শাহরুখপুত্রের পারফরম্যান্সে মুগ্ধ আবালবৃদ্ধবনিতা।",
    "category": "desher",
    "image": "",
-   "trend": 49.6,
+   "trend": 49.1,
    "tags": [
     "desh"
    ],
@@ -354,7 +292,7 @@
    "summary": "রাজবংশী সম্প্রদায়ের মেয়ের এহেন সাফল্যে গর্বিত জেলাবাসী তাকিয়ে তাঁর সাফল্যের দিকে।",
    "category": "world",
    "image": "https://www.sangbadpratidin.in/wp-content/uploads/2026/12/APD-researher-Japan_1-118x66.jpg",
-   "trend": 49.5,
+   "trend": 49.0,
    "tags": [
     "bidesh"
    ],
@@ -366,7 +304,7 @@
    "summary": "তবে স্বাধীনতা আন্দোলনে বাংলার অবদান শুধু ফুটবল মাঠেই সীমাবদ্ধ থাকেনি। দেশের স্বাধীনতার জন্য হাসিমুখে ফাঁসির মঞ্চে জীবন উৎসর্গ করেছিলেন ৪১ জন অখ্যাত বাঙালি বিপ্লবী।",
    "category": "desher",
    "image": "",
-   "trend": 49.5,
+   "trend": 49.0,
    "tags": [
     "kolkata",
     "khela",
@@ -375,16 +313,79 @@
    "published": "2026-12-19T14:01:48+00:00"
   },
   {
-   "id": "eb247f3becea5b22",
-   "title": "Diljit Dosanjh Kolkata Concert: কুমারটুলির চায়ের দোকানে হঠাৎই হাজির দিলজিৎ দোসাঞ্জ! চিনতে পারলেন না মানু, তারপরই যা ঘটল...",
-   "summary": "",
+   "id": "07d497f6f2f6933e",
+   "title": "গগনযান মিশনে বড় অগ্রগতি! ২.৫ কিমি উচ্চতা থেকে ৫.২৫ টন ওজনের প্ল্যাটফর্ম নিচে ফেলে সফল পরীক্ষা",
+   "summary": "ISRO: ভারতের প্রথম মানববাহী মহাকাশ মিশন ‘গগনযান’-এর প্রস্তুতি দ্রুতগতিতে এগিয়ে চলেছে। ইসরো (ISRO)-র বিজ্ঞানীরা ভারতীয় বিমানবাহিনী এবং ডিআরডিও (DRDO)-র সহযোগিতায় গগনযান ক্রু মডিউল রিকভারি প্যারাসুট সিস্টেমের একটি অত্যন্ত…।",
    "category": "desher",
-   "image": "",
-   "trend": 49.3,
+   "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/Gaganyaan-1.jpg",
+   "trend": 48.7,
    "tags": [
     "desh"
    ],
-   "published": "2026-12-19T10:18:00+00:00"
+   "published": "2026-12-19T12:55:48+00:00"
+  },
+  {
+   "id": "f356d2910a30996d",
+   "title": "আসানসোলের বেসরকারি হাসপাতালে এলেন মুখ্যমন্ত্রী শুভেন্দু অধিকারী",
+   "summary": "",
+   "category": "desher",
+   "image": "https://cdn.bartamanpatrika.com/images/2026/12/19/lbfUw68VeSGNh3fI_og.png",
+   "trend": 48.3,
+   "tags": [
+    "rajneeti",
+    "desh"
+   ],
+   "published": "2026-12-19T12:28:32+00:00"
+  },
+  {
+   "id": "1f260c882694f8b6",
+   "title": "তৃতীয় ওডিআই: হাফ সেঞ্চুরি গিলের, ভারত ৯৮/১ রান (১৪ওভার), টার্গেট ৩১২",
+   "summary": "",
+   "category": "desher",
+   "image": "https://cdn.bartamanpatrika.com/images/2026/08/14/DoaowchM4NqrIlKb_og.png",
+   "trend": 47.9,
+   "tags": [
+    "desh"
+   ],
+   "published": "2026-12-19T13:40:41+00:00"
+  },
+  {
+   "id": "3540ef0ba8fdecfe",
+   "title": "চিনাকুড়ির কয়লাখনিতে উদ্ধার আরও ১১টি দেহ, মৃতের সংখ্যা বেড়ে ৪২",
+   "summary": "কলকাতা: চিনাকুড়ির কয়লাখনি বিপর্যয়ে মৃতের সংখ্যা ক্রমশ বাড়ছে। রাতভর অভিযান চালিয়ে বুধবার ভোরে খনির ভিতর থেকে আরও ১১টি দেহ উদ্ধার করলেন উদ্ধারকারীরা। সেগুলি পাঠানো হয়েছে আসানসোল জেলা হাসপাতালে।…।",
+   "category": "desher",
+   "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/chinakuri-1.jpg",
+   "trend": 46.7,
+   "tags": [
+    "kolkata",
+    "desh"
+   ],
+   "published": "2026-12-19T10:56:13+00:00"
+  },
+  {
+   "id": "730b28f4705a08cc",
+   "title": "বাংলার আবাসন প্রকল্পে ৯০০ কোটি! কলকাতার মানচিত্র বদলে দিতে আসছে জৈন গ্ৰুপ",
+   "summary": "কলকাতা: বাংলার আবাসন ও পর্যটন শিল্পে বিনিয়োগের নতুন পরিকল্পনা সামনে আনল জৈন গ্রুপ। (Jain Group )আগামী ২০৩০ সালের মধ্যে পশ্চিমবঙ্গের রিয়েল এস্টেট এবং হসপিটালিটি বা আতিথেয়তা ক্ষেত্রে প্রায়…।",
+   "category": "desher",
+   "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/kolkata-realestate-1.jpg",
+   "trend": 46.5,
+   "tags": [
+    "kolkata",
+    "rajya"
+   ],
+   "published": "2026-12-19T12:11:33+00:00"
+  },
+  {
+   "id": "cc31b95882828959",
+   "title": "বিয়ের ১০ দিনের মধ্যেই স্বামীকে খুন! প্রেমিক ও বন্ধুকে আত্মীয় পরিচয় দিয়ে খুনের পরিকল্পনা, গ্রেপ্তার ২১ বছরের বিহারের নববধূ",
+   "summary": "",
+   "category": "desher",
+   "image": "https://cdn.bartamanpatrika.com/images/2026/12/19/fDP1lW1riIcqncxv_og.png",
+   "trend": 46.4,
+   "tags": [
+    "desh"
+   ],
+   "published": "2026-12-19T13:09:54+00:00"
   },
   {
    "id": "5a620b8c444ecee3",
@@ -392,7 +393,7 @@
    "summary": "Turkey-Indonesia S-400 Defence system: সমস্ত জল্পনা-কল্পনার অবসান ঘটিয়ে, তুরস্ক এখন তাদের কাছে থাকা রাশিয়ার এস-৪০০ (S-400) আকাশ প্রতিরক্ষা ব্যবস্থা ইন্দোনেশিয়ার কাছে বিক্রি করার প্রস্তুতি নিচ্ছে। ২০১৭ সালে তুরস্ক…।",
    "category": "world",
    "image": "https://kolkata24x7.in/wp-content/uploads/2026/11/S-400.jpg",
-   "trend": 46.6,
+   "trend": 46.1,
    "tags": [
     "bidesh"
    ],
@@ -404,7 +405,7 @@
    "summary": "এন্ট্রি পয়েন্টের সিসিটিভি ফুটেজও ট্রেস করা গিয়েছে, হাতে পেলেই রেজিস্ট্রার খাতার সঙ্গে যাচাই করে দেখা হবে ওই ফুটেজ।",
    "category": "world",
    "image": "",
-   "trend": 46.3,
+   "trend": 45.8,
    "tags": [
     "khela",
     "bidesh"
@@ -417,7 +418,7 @@
    "summary": "সরকার বদলালেও গাজা প্রসঙ্গে ইজরায়েলের নীতি অপরিবর্তিত।",
    "category": "world",
    "image": "",
-   "trend": 42.0,
+   "trend": 41.5,
    "tags": [
     "bidesh"
    ],
@@ -429,7 +430,7 @@
    "summary": "",
    "category": "world",
    "image": "",
-   "trend": 37.5,
+   "trend": 37.0,
    "tags": [
     "khela",
     "bidesh"
@@ -442,7 +443,7 @@
    "summary": "বেজিং: একটি চিনা কোম্পানি মহাকাশে বিশ্বের বৃহত্তম, বহু-স্তরবিশিষ্ট ছাতা-আকৃতির অ্যান্টেনা স্থাপন করেছে (World Biggest Umbrella Antenna)। ছাতার মতো বিভিন্ন অংশে খুলে যাওয়া এই অ্যান্টেনাটি একটি ছোট উপগ্রহকে পৃথিবীর…।",
    "category": "world",
    "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/antenna-china.jpg",
-   "trend": 34.3,
+   "trend": 33.8,
    "tags": [
     "bidesh"
    ],
@@ -454,47 +455,24 @@
    "summary": "",
    "category": "world",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-19/3epp58n3/roberto-martinez.webp",
-   "trend": 34.2,
+   "trend": 33.7,
    "tags": [
     "bidesh"
    ],
    "published": "2026-12-19T11:35:56+00:00"
   },
   {
-   "id": "e2e1d310da07e29a",
-   "title": "ক্ষতচিহ্নে বিশেষ চিহ্নে চিনুন বিষাক্ত সাপের ছোবল! নির্বিষ সাপের কামড় বুঝবেন কী করে? জানুন",
+   "id": "a715a8be8791be94",
+   "title": "চিনাকুড়ি বিপর্যয়ের পর ফেরার মালিক!",
    "summary": "",
    "category": "world",
    "image": "",
-   "trend": 30.0,
+   "trend": 8.0,
    "tags": [
+    "byabsa",
     "bidesh"
    ],
-   "published": "2026-12-19T11:11:37+00:00"
-  },
-  {
-   "id": "067c29e413c46689",
-   "title": "Deshi Phulkopi: ঢাউস হাইব্রিড ফুলকপির পানসে স্বাদে পচে গেল জিভ? ৫ চিহ্নে চিনুন দেশি ফুলকপি...অমৃতসম স্বাদ লেগে থাকবে মুখে",
-   "summary": "",
-   "category": "world",
-   "image": "",
-   "trend": 26.7,
-   "tags": [
-    "bidesh"
-   ],
-   "published": "2026-12-19T08:47:00+00:00"
-  },
-  {
-   "id": "8d0e7ad8547a3b8d",
-   "title": "ওয়ার্কফেসে পৌঁছতে Z-আকৃতির প্যাসেজ, চিনাকুড়ি খনিতে উদ্ধারকাজে জোর, বিদ্যুৎ সংযোগ চালুর উদ্যোগ",
-   "summary": "",
-   "category": "world",
-   "image": "",
-   "trend": 17.5,
-   "tags": [
-    "bidesh"
-   ],
-   "published": "2026-12-19T05:43:00+00:00"
+   "published": "2026-12-18T14:53:00+00:00"
   }
  ]
 }
