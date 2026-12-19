@@ -1,13 +1,25 @@
 {
- "updated": "2026-12-19T08:01:48.046013+05:30",
+ "updated": "2026-12-19T08:21:12.294657+05:30",
  "items": [
+  {
+   "id": "e5ae734b24ba9e70",
+   "title": "ভারত–ইইউ চুক্তি নতুন দিগন্ত: পীযূষ গোয়েল",
+   "summary": "",
+   "category": "desher",
+   "image": "https://cf-images.assettype.com/eisamay/2026-12-09/vyyb8b1g/PIYUSH.webp",
+   "trend": 59.5,
+   "tags": [
+    "desh"
+   ],
+   "published": "2026-12-19T01:01:18+00:00"
+  },
   {
    "id": "6c580944d3b3ac49",
    "title": "সবচেয়ে সস্তা দরে বঙ্গে বিদ্যুৎ বেচবে আদানি, মুখ্যমন্ত্রীর উপস্থিতিতে মউ স্বাক্ষর",
    "summary": "",
    "category": "desher",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-18/9g77m8ua/ADANI-SUVENDU.-webp",
-   "trend": 56.5,
+   "trend": 55.5,
    "tags": [
     "rajneeti",
     "desh"
@@ -20,7 +32,7 @@
    "summary": "",
    "category": "desher",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-19/cve97sgu/SUVENDU.webp",
-   "trend": 53.4,
+   "trend": 52.5,
    "tags": [
     "rajneeti",
     "desh"
@@ -33,7 +45,7 @@
    "summary": "",
    "category": "desher",
    "image": "https://cf-images.assettype.com/eisamay/2026-08-18/ji9fqa95/Sharadwat-Mukherjee",
-   "trend": 50.8,
+   "trend": 49.8,
    "tags": [
     "rajneeti",
     "desh"
@@ -41,12 +53,25 @@
    "published": "2026-12-19T01:07:57+00:00"
   },
   {
+   "id": "0c0af47313d74e88",
+   "title": "‘ইজরায়েলের বিদেশনীতিতে ভারতের গুরুত্বপূর্ণ ভূমিকা’, মোদির সঙ্গে ফোনালাপের পর দ্বিপাক্ষিক সম্পর্ক আরও মজবুত করার বার্তা আইজেনকোটের",
+   "summary": "",
+   "category": "desher",
+   "image": "",
+   "trend": 48.3,
+   "tags": [
+    "desh",
+    "bidesh"
+   ],
+   "published": "2026-12-19T01:37:00+00:00"
+  },
+  {
    "id": "48ea9a8660e7e2ba",
    "title": "সিইও দপ্তরে আগুন: ৩ ধারায় মামলা রুজু, হাইকোর্টে যাওয়ার পরামর্শ শীর্ষ আদালতের",
    "summary": "",
    "category": "desher",
    "image": "https://cf-images.assettype.com/eisamay/2026-09-22/sky9kh4v/113749816.jpg",
-   "trend": 48.2,
+   "trend": 47.2,
    "tags": [
     "desh"
    ],
@@ -58,24 +83,11 @@
    "summary": "চিনাকুড়ির খনিপথে আরও ৬ শ্রমিকের দেহ উদ্ধার, মৃতের সংখ্যা ৪২। ১১ ঘণ্টা বন্ধ থাকার পর উদ্ধারকাজ শুরু। বিস্তারিত পড়ুন।",
    "category": "world",
    "image": "https://cdn.bartamanpatrika.com/images/2026/12/19/LTbC9s2T2r3xvWeR_og.png",
-   "trend": 46.1,
+   "trend": 45.1,
    "tags": [
     "bidesh"
    ],
    "published": "2026-12-18T18:33:24+00:00"
-  },
-  {
-   "id": "28bede9225870cad",
-   "title": "সরকারি কর্মীদের বড় সুখবর! অষ্টম বেতন কমিশনে বেতন বাড়বে ১৫,৪০০ টাকা",
-   "summary": "নয়াদিল্লি: দ্রব্যমূল্যের ঊর্ধ্বগতির এই বাজারে কেন্দ্রীয় সরকারি কর্মচারী এবং পেনশনভোগীদের জন্য (8th Pay Commission)এক আশার আলো দেখাল আন্তর্জাতিক আর্থিক ও বিনিয়োগ সংস্থা জেপি মরগান (JPMorgan)। অষ্টম বেতন কমিশনের…।",
-   "category": "desher",
-   "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/pay-commission.jpg",
-   "trend": 46.0,
-   "tags": [
-    "desh",
-    "byabsa"
-   ],
-   "published": "2026-12-18T12:53:30+00:00"
   },
   {
    "id": "1991a2c9bbe5f748",
@@ -83,7 +95,7 @@
    "summary": "সুপ্রিম কোর্ট জানাল, ভোটার তালিকা থেকে নাম বাদ গেলেও রেশন ও সরকারি প্রকল্পের সুবিধা পাওয়া যাবে। বিস্তারিত পড়ুন।",
    "category": "desher",
    "image": "https://cdn.bartamanpatrika.com/images/2026/10/16/twQHTBeNTAy73FSj_og.png",
-   "trend": 46.0,
+   "trend": 45.0,
    "tags": [
     "rajneeti",
     "desh"
@@ -96,7 +108,7 @@
    "summary": "",
    "category": "desher",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-18/v5xy1k09/dxw.webp",
-   "trend": 46.0,
+   "trend": 45.0,
    "tags": [
     "byabsa",
     "desh"
@@ -109,7 +121,7 @@
    "summary": "",
    "category": "desher",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-04/m7cuuz4o/arrest.webp",
-   "trend": 45.4,
+   "trend": 44.4,
    "tags": [
     "desh"
    ],
@@ -121,7 +133,7 @@
    "summary": "লন্ডনে ১০০ জন পাকিস্তানি দ্বারা যৌন নিগ্রহের শিকার হয়েছেন ১৪ বছরের কিশোরী। তদন্তে বেরিয়ে এসেছে ভয়াবহ তথ্য। বিস্তারিত পড়ুন।",
    "category": "world",
    "image": "https://cdn.bartamanpatrika.com/images/2026/11/01/6tXVfXryuAoIsZH9_og.png",
-   "trend": 45.0,
+   "trend": 44.1,
    "tags": [
     "bidesh"
    ],
@@ -133,11 +145,23 @@
    "summary": "",
    "category": "desher",
    "image": "https://cf-images.assettype.com/eisamay/2026-10-30/z0yb854p/attack-in-Hormuz.webp",
-   "trend": 44.2,
+   "trend": 43.2,
    "tags": [
     "desh"
    ],
    "published": "2026-12-19T01:35:59+00:00"
+  },
+  {
+   "id": "77d5ecedfb055dae",
+   "title": "বিরাট-রোহিতদের ‘ফাইনাল’। খনি বিপর্যয়: উদ্ধারকাজ কোন পর্যায়ে। ঠান্ডা কেমন। দিনভর নজরে কী কী",
+   "summary": "",
+   "category": "desher",
+   "image": "",
+   "trend": 43.0,
+   "tags": [
+    "desh"
+   ],
+   "published": "2026-12-19T02:31:11+00:00"
   },
   {
    "id": "0d1fd5842043acc6",
@@ -145,7 +169,7 @@
    "summary": "",
    "category": "world",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-19/5xn1r4a3/dwewew.webp",
-   "trend": 43.7,
+   "trend": 42.7,
    "tags": [
     "bidesh"
    ],
@@ -157,7 +181,7 @@
    "summary": "",
    "category": "desher",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-19/edcxft8n/dcw.webp",
-   "trend": 42.1,
+   "trend": 41.2,
    "tags": [
     "desh"
    ],
@@ -169,7 +193,7 @@
    "summary": "",
    "category": "desher",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-19/y4e7vq0o/dcw.webp",
-   "trend": 41.6,
+   "trend": 40.7,
    "tags": [
     "desh"
    ],
@@ -181,7 +205,7 @@
    "summary": "",
    "category": "desher",
    "image": "https://cf-images.assettype.com/eisamay/2026-11-02/zalr475y/indranil-sen",
-   "trend": 41.3,
+   "trend": 40.3,
    "tags": [
     "desh"
    ],
@@ -193,7 +217,7 @@
    "summary": "",
    "category": "world",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-19/uw9f0byy/dc32.webp",
-   "trend": 41.1,
+   "trend": 40.2,
    "tags": [
     "bidesh"
    ],
@@ -205,7 +229,7 @@
    "summary": "সুপ্রিম কোর্টের বিচারপতি হচ্ছেন কে এম নটরাজ। কলেজিয়ামের সুপারিশে প্রধান বিচারপতি হতে পারেন তিনি। বিস্তারিত পড়ুন।",
    "category": "desher",
    "image": "https://cdn.bartamanpatrika.com/images/2026/10/14/07F4H7Av3Qg3UcNK_og.png",
-   "trend": 41.0,
+   "trend": 40.0,
    "tags": [
     "desh"
    ],
@@ -217,7 +241,7 @@
    "summary": "",
    "category": "desher",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-18/kj4tq9se/WhatsApp-Image-2026-12-18-at-8.11.34-PM.jpeg",
-   "trend": 40.9,
+   "trend": 39.9,
    "tags": [
     "desh"
    ],
@@ -229,7 +253,7 @@
    "summary": "",
    "category": "desher",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-03/ytoasjy4/parliament.webp",
-   "trend": 40.9,
+   "trend": 39.9,
    "tags": [
     "khela",
     "abhawa",
@@ -243,7 +267,7 @@
    "summary": "তামিলনাড়ু সরকারের বিরুদ্ধে আদালতের নির্দেশ অমান্য করার অভিযোগে রাষ্ট্রপতি শাসন জারির হুঁশিয়ারি দিল মাদ্রাজ হাইকোর্ট। বিস্তারিত পড়ুন।",
    "category": "desher",
    "image": "https://cdn.bartamanpatrika.com/images/2026/10/15/u7EtkurMpQUHybxU_og.png",
-   "trend": 40.8,
+   "trend": 39.9,
    "tags": [
     "desh"
    ],
@@ -255,11 +279,23 @@
    "summary": "",
    "category": "desher",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-19/tkw63is5/Omar-Abdullah.webp",
-   "trend": 40.8,
+   "trend": 39.8,
    "tags": [
     "desh"
    ],
    "published": "2026-12-19T01:47:48+00:00"
+  },
+  {
+   "id": "5caa781c29ac3082",
+   "title": "বিদ্যুতে আদানি গোষ্ঠী, সাশ্রয়ের দাবি রাজ্যের",
+   "summary": "",
+   "category": "desher",
+   "image": "",
+   "trend": 39.7,
+   "tags": [
+    "desh"
+   ],
+   "published": "2026-12-19T02:45:05+00:00"
   },
   {
    "id": "dae79d02ee08aaf9",
@@ -267,7 +303,7 @@
    "summary": "",
    "category": "desher",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-18/ib3ogj0p/Today-Panchang.webp",
-   "trend": 40.7,
+   "trend": 39.7,
    "tags": [
     "desh"
    ],
@@ -279,11 +315,23 @@
    "summary": "",
    "category": "desher",
    "image": "https://cf-images.assettype.com/eisamay/2026-11-04/ydvevcnd/Gangasagar-Mela-2026.webp",
-   "trend": 40.5,
+   "trend": 39.5,
    "tags": [
     "desh"
    ],
    "published": "2026-12-19T01:40:50+00:00"
+  },
+  {
+   "id": "fcd02844307a5508",
+   "title": "Ayushman Bharat Card: আয়ুষ্মান ভারত যোজনায় আর ছানির অপারেশন হবে না রাজ্যে, সরকারি পরিকাঠামো উন্নত করতেই পদক্ষেপ",
+   "summary": "",
+   "category": "desher",
+   "image": "",
+   "trend": 38.9,
+   "tags": [
+    "desh"
+   ],
+   "published": "2026-12-19T02:29:00+00:00"
   },
   {
    "id": "142766dcaea3f6cd",
@@ -291,7 +339,7 @@
    "summary": "পকসো আইন অনুযায়ী ১৮ বছরের কম বয়সি কোনও মেয়ের সঙ্গে যৌন সম্পর্ক আইনত অপরাধ।",
    "category": "desher",
    "image": "",
-   "trend": 39.6,
+   "trend": 38.6,
    "tags": [
     "desh"
    ],
@@ -303,7 +351,7 @@
    "summary": "এলাকায় নামল বিশাল পুলিশ বাহিনী। রাস্তায় জেলা পুলিশের পদস্থ কর্তারা। চলছে টহল।",
    "category": "desher",
    "image": "",
-   "trend": 39.4,
+   "trend": 38.4,
    "tags": [
     "desh"
    ],
@@ -315,7 +363,7 @@
    "summary": "কলকাতার সুজাতা সদনে বাংলাদেশ নিয়ে আলোচনাসভায় কংগ্রেসের আপত্তি। বিজেপি নেতাদের সঙ্গে নাম প্রকাশের কারণে উপস্থিতি বাতিল। বিস্তারিত পড়ুন।",
    "category": "desher",
    "image": "https://cdn.bartamanpatrika.com/images/2026/10/14/knbaXzPtMQcvO49f_og.png",
-   "trend": 39.3,
+   "trend": 38.4,
    "tags": [
     "kolkata",
     "rajneeti",
@@ -329,7 +377,7 @@
    "summary": "",
    "category": "desher",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-13/zanuismu/Kolkata4.webp",
-   "trend": 39.3,
+   "trend": 38.3,
    "tags": [
     "desh"
    ],
@@ -341,59 +389,11 @@
    "summary": "",
    "category": "desher",
    "image": "",
-   "trend": 39.1,
+   "trend": 38.1,
    "tags": [
     "desh"
    ],
    "published": "2026-12-19T02:12:59+00:00"
-  },
-  {
-   "id": "4d7db8f703a88488",
-   "title": "সুমিতের জামিনের রায়দান স্থগিত",
-   "summary": "",
-   "category": "desher",
-   "image": "https://cf-images.assettype.com/eisamay/2026-11-15/aqonc5ao/Sumit-Roy.webp",
-   "trend": 39.0,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-19T01:12:09+00:00"
-  },
-  {
-   "id": "40f0b9f20358cdb9",
-   "title": "চার্জিং স্টেশনে Maruti Y43, তাহলে কি আসছে Punch-এর ইলেকট্রিক প্রতিদ্বন্দ্বী?",
-   "summary": "নয়াদিল্লি: গুরুগ্রামের একটি পাবলিক EV চার্জিং স্টেশনের পাশে দেখা গেল Maruti Suzuki-র আসন্ন Y43 SUV-র পরীক্ষামূলক মডেল। গাড়িটি সম্পূর্ণ ছদ্মবেশে ঢাকা থাকায় এবং চার্জারের পাশে দাঁড় করানো অবস্থায়…।",
-   "category": "desher",
-   "image": "https://kolkata24x7.in/wp-content/uploads/2026/12/maruti-y43-spied-ev-charging-station-tata-punch-rival.jpg",
-   "trend": 39.0,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-18T21:30:49+00:00"
-  },
-  {
-   "id": "660714bbe84545dd",
-   "title": "সরকারের থেকে নো অবজেকশন সার্টিফিকেট পাওয়া বেসরকারি স্কুলেও এবার বিনামূল্যে পাঠ্যবই দেবে রাজ্য সরকার, জারি বিজ্ঞপ্তি",
-   "summary": "",
-   "category": "desher",
-   "image": "https://cdn.bartamanpatrika.com/images/2026/09/08/48wFOYoIoQY7E3KX_og.png",
-   "trend": 38.9,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-18T18:29:42+00:00"
-  },
-  {
-   "id": "3b8cf5d7b854b5d0",
-   "title": "‘কী আর লুকোব?’ এপস্টিনের সঙ্গে বন্ধুত্বও অস্বীকার",
-   "summary": "",
-   "category": "desher",
-   "image": "https://cf-images.assettype.com/eisamay/2026-11-21/iwfv00k9/donald-5.webp",
-   "trend": 38.6,
-   "tags": [
-    "desh"
-   ],
-   "published": "2026-12-19T01:04:11+00:00"
   },
   {
    "id": "3d54c8e4a6622cd5",
@@ -401,7 +401,7 @@
    "summary": "",
    "category": "world",
    "image": "https://cf-images.assettype.com/eisamay/2026-12-18/wxjzr3f3/coal-mine-1.webp",
-   "trend": 36.5,
+   "trend": 35.6,
    "tags": [
     "bidesh"
    ],
@@ -425,7 +425,7 @@
    "summary": "মায়ামিতে G20 সম্মেলনে কানাডার ফার্স্ট লেডি ডায়ানা ফক্স কার্নির জুতো নিয়ে আলোচনা। পরিবেশ রক্ষার বার্তা দিচ্ছে তার পুনর্ব্যবহৃত জুতো। বিস্তারিত পড়ুন।",
    "category": "world",
    "image": "https://cdn.bartamanpatrika.com/images/2026/12/19/XTaIxLp2leyCXsag_og.png",
-   "trend": 29.1,
+   "trend": 28.1,
    "tags": [
     "bidesh"
    ],
