@@ -352,17 +352,152 @@ def ticker_strip(headlines):
     out=Image.new("RGBA",(tw*2,96),(8,10,18,255)); out.paste(strip,(0,0)); out.paste(strip,(tw,0))
     return out,tw
 
-def thumbnail(item,datebar,mode):
+def thumbnail(item,datebar,mode,text=None):
+    """Growth thumbnail (2026-12-19): one photo, 3-4 HUGE Bangla
+    words (>=90px at 1280x720, readable at 160x90), high contrast.
+    Old version drew the full headline at 58px — unreadable small."""
     W,H=1280,720; img=photo_base(W,H,item,darken=0.45)
-    paste_corner_logo(img); d=ImageDraw.Draw(img,"RGBA")
-    d.rectangle([0,600,W,720],fill=RED+(255,))
-    d.text((60,632),"URONTO BANGLA NEWS",font=F(EN_BOLD,56),fill=WHITE)
+    d=ImageDraw.Draw(img,"RGBA")
+    # dark gradient left/bottom for contrast
+    for y in range(H):
+        a=int(190*max(0,(y-H*0.35)/(H*0.65)))
+        d.line([(0,y),(W,y)],fill=(3,10,30,a))
     label="WORLD NEWS" if mode=="world" else ("DESHER NEWS" if mode=="desher" else "BREAKING NEWS")
-    d.rounded_rectangle([60,400,60+int(d.textlength(label,font=F(EN_BOLD,44)))+60,478],radius=16,fill=ORANGE+(255,))
-    d.text((90,416),label,font=F(EN_BOLD,44),fill=WHITE)
-    f=F(BN_BLACK,58); lines=wrap(d,item["title"].split(),f,820)[:4]
-    draw_lines(d,1280,[l for l in lines],f,90,80)
-    # shift headline right block: redraw simpler is fine (centered)
+    d.rounded_rectangle([48,44,48+int(d.textlength(label,font=F(EN_BOLD,40)))+56,44+66],radius=14,fill=RED+(255,))
+    d.text((76,58),label,font=F(EN_BOLD,40),fill=WHITE)
+    words=(text or item["title"]).split()[:4]
+    size=132
+    while size>90:
+        f=F(BN_BLACK,size)
+        lines=wrap(d,words,f,W-120)
+        if len(lines)<=2 and all(textlength_mixed(d," ".join(l),f)<=W-120 for l in lines):
+            break
+        size-=8
+    f=F(BN_BLACK,size); lines=wrap(d,words,f,W-120)[:2]
+    lh=int(size*1.22); y=H-70-len(lines)*lh
+    for line in lines:
+        txt=" ".join(line)
+        for dx,dy in ((-4,0),(4,0),(0,-4),(0,4),(-4,4),(4,4)):
+            draw_mixed(d,(60+dx,y+dy),txt,f,(0,0,0))
+        draw_mixed(d,(60,y),txt,f,(255,214,64))
+        y+=lh
+    paste_corner_logo(img)
+    return img
+
+def caption_png(text,W,H):
+    """Burned-in caption band for Shorts (<=8 words/screen): big
+    Bangla text on a dark pill above the ticker. Transparent PNG
+    overlaid with ffmpeg enable=between(t,...)."""
+    img=Image.new("RGBA",(W,H),(0,0,0,0)); d=ImageDraw.Draw(img,"RGBA")
+    u=min(W,H)/1080; f=F(BN_BLACK,int(58*u))
+    lines=wrap(d,text.split(),f,W-int(120*u))[:2]
+    lh=int(76*u); bh=len(lines)*lh+int(36*u)
+    y=H-96-bh-int(24*u)
+    d.rounded_rectangle([int(36*u),y,W-int(36*u),y+bh],radius=int(24*u),fill=(3,10,30,225))
+    yy=y+int(18*u)
+    for line in lines:
+        txt=" ".join(line); tw=textlength_mixed(d,txt,f)
+        draw_mixed(d,((W-tw)/2,yy),txt,f,WHITE); yy+=lh
+    return img
+
+_anchor_cache={}
+def anchor_image(which=1):
+    """Chosen presenter (Bagbul 2026-12-17: Anchor 1 male navy /
+    Anchor 4 female maroon, India background). Voice A is male, so
+    live presentation uses Anchor 1 — voice gender must match."""
+    if which not in _anchor_cache:
+        p=os.path.join(os.path.dirname(__file__),"..","assets",f"anchor-{which}.b64")
+        try:
+            _anchor_cache[which]=Image.open(io.BytesIO(
+                base64.b64decode(open(p).read()))).convert("RGB")
+        except Exception as e:
+            print(f"[render] anchor {which} load failed:",e)
+            _anchor_cache[which]=None
+    return _anchor_cache[which]
+
+def live_story_scene(W,H,item,datebar,idx,total):
+    """Real-TV live frame (Bagbul 2026-12-19 'Live Ta Real A Jano
+    Ase'): studio set, Anchor 1 presenter box right, story photo
+    screen left, LIVE badge + fresh clock header, lower-third
+    headline above ticker, corner logo. Presenter is a still frame
+    (zero-cost GitHub render cannot lip-sync continuously) — voice
+    presentation + graphics carry the live feel."""
+    img=studio_base(W,H); u=min(W,H)/1080
+    if H>W:
+        return _live_story_scene_vertical(W,H,item,datebar,idx,total)
+    # story photo screen (left ~62%)
+    ph=fetch_photo((item or {}).get("image",""))
+    sx0,sy0=int(W*0.035),int(H*0.16); sx1,sy1=int(W*0.63),int(H*0.66)
+    if ph is not None:
+        sw,sh=sx1-sx0,sy1-sy0
+        scale=max(sw/ph.width,sh/ph.height)
+        p2=ph.resize((int(ph.width*scale)+1,int(ph.height*scale)+1))
+        x=(p2.width-sw)//2; y=(p2.height-sh)//2
+        img.paste(p2.crop((x,y,x+sw,y+sh)),(sx0,sy0))
+    d=ImageDraw.Draw(img,"RGBA")
+    d.rounded_rectangle([sx0-int(10*u),sy0-int(10*u),sx1+int(10*u),sy1+int(10*u)],
+                        radius=int(22*u),outline=(90,150,255,255),width=max(3,int(5*u)))
+    # presenter box (right)
+    anc=anchor_image(1)
+    ax0,ay0=int(W*0.655),int(H*0.16); ax1,ay1=int(W*0.965),int(H*0.66)
+    if anc is not None:
+        aw,ah=ax1-ax0,ay1-ay0
+        scale=max(aw/anc.width,ah/anc.height)
+        a2=anc.resize((int(anc.width*scale)+1,int(anc.height*scale)+1))
+        x=(a2.width-aw)//2; y=max(0,int((a2.height-ah)*0.18))
+        img.paste(a2.crop((x,y,x+aw,y+ah)),(ax0,ay0))
+        d=ImageDraw.Draw(img,"RGBA")
+        d.rounded_rectangle([ax0-int(10*u),ay0-int(10*u),ax1+int(10*u),ay1+int(10*u)],
+                            radius=int(22*u),outline=ORANGE+(255,),width=max(3,int(5*u)))
+    header(img,datebar)
+    # LIVE badge top-left under header
+    d=ImageDraw.Draw(img,"RGBA")
+    by=int(118*u)
+    d.rounded_rectangle([int(36*u),by,int(36*u)+int(190*u),by+int(58*u)],radius=int(12*u),fill=RED+(255,))
+    d.ellipse([int(56*u),by+int(18*u),int(56*u)+int(22*u),by+int(40*u)],fill=WHITE+(255,))
+    d.text((int(92*u),by+int(8*u)),"LIVE",font=F(EN_BOLD,int(36*u)),fill=WHITE)
+    kicker=f"NEWS {idx}/{total}" if total>1 else "BREAKING NEWS"
+    lower_third(img,kicker,item["title"],(item.get("summary","") or "")[:260])
+    return img
+
+def _live_story_scene_vertical(W,H,item,datebar,idx,total):
+    """Reel-format live frame (Bagbul 2026-12-19: live Reel-e hobe,
+    boro na — view Reel-e asbe). 9:16: header+clock, LIVE badge,
+    Anchor 1 presenter top, story photo middle, lower-third
+    headline above ticker, corner logo."""
+    img=studio_base(W,H); u=W/1080
+    header(img,datebar)
+    d=ImageDraw.Draw(img,"RGBA")
+    by=int(122*u)
+    d.rounded_rectangle([int(36*u),by,int(36*u)+int(200*u),by+int(62*u)],radius=int(12*u),fill=RED+(255,))
+    d.ellipse([int(58*u),by+int(20*u),int(58*u)+int(24*u),by+int(44*u)],fill=WHITE+(255,))
+    d.text((int(98*u),by+int(9*u)),"LIVE",font=F(EN_BOLD,int(38*u)),fill=WHITE)
+    # presenter top box
+    anc=anchor_image(1)
+    ax0,ay0=int(W*0.04),int(H*0.115); ax1,ay1=int(W*0.96),int(H*0.40)
+    if anc is not None:
+        aw,ah=ax1-ax0,ay1-ay0
+        scale=max(aw/anc.width,ah/anc.height)
+        a2=anc.resize((int(anc.width*scale)+1,int(anc.height*scale)+1))
+        x=(a2.width-aw)//2; y=max(0,int((a2.height-ah)*0.15))
+        img.paste(a2.crop((x,y,x+aw,y+ah)),(ax0,ay0))
+        d=ImageDraw.Draw(img,"RGBA")
+        d.rounded_rectangle([ax0-int(8*u),ay0-int(8*u),ax1+int(8*u),ay1+int(8*u)],
+                            radius=int(20*u),outline=ORANGE+(255,),width=max(3,int(5*u)))
+    # story photo middle
+    ph=fetch_photo((item or {}).get("image",""))
+    sx0,sy0=int(W*0.04),int(H*0.425); sx1,sy1=int(W*0.96),int(H*0.665)
+    if ph is not None:
+        sw,sh=sx1-sx0,sy1-sy0
+        scale=max(sw/ph.width,sh/ph.height)
+        p2=ph.resize((int(ph.width*scale)+1,int(ph.height*scale)+1))
+        x=(p2.width-sw)//2; y=(p2.height-sh)//2
+        img.paste(p2.crop((x,y,x+sw,y+sh)),(sx0,sy0))
+        d=ImageDraw.Draw(img,"RGBA")
+        d.rounded_rectangle([sx0-int(8*u),sy0-int(8*u),sx1+int(8*u),sy1+int(8*u)],
+                            radius=int(20*u),outline=(90,150,255,255),width=max(3,int(5*u)))
+    kicker=f"NEWS {idx}/{total}" if total>1 else "BREAKING NEWS"
+    lower_third(img,kicker,item["title"],(item.get("summary","") or "")[:200])
     return img
 
 def story_overlay(W,H,item,datebar,idx,total):

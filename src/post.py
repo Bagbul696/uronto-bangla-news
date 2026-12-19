@@ -57,7 +57,8 @@ def telegram(meta, video_path):
         print("[post] Telegram skipped: secret not set"); return "skipped"
     credits = clip_credits(meta)
     tail = ("\n🎥 " + "\n".join(credits) if credits else "") + \
-        "\n🌐 https://urontobangla.pages.dev\nhttps://t.me/urontobangla"
+        "\n🌐 https://urontobangla.pages.dev\nhttps://t.me/urontobangla" + \
+        "\n▶️ YouTube Subscribe: https://www.youtube.com/@UrontoBanglaNews?sub_confirmation=1"
     # Telegram caption cap 1024: title choto hobe, credit bad jabe na
     caption = meta["title"][:max(0, 1024 - len(tail))] + tail
     out = _curl(["-F", "chat_id=@urontobangla", "-F", f"video=@{video_path}",
@@ -68,6 +69,14 @@ def telegram(meta, video_path):
     if not d.get("ok"):
         raise RuntimeError(f"telegram: {out[:200]}")
     return "ok"
+
+
+def _fb_description(meta):
+    desc = description_with_credits(meta)
+    if "youtube.com/@UrontoBanglaNews" not in desc:
+        desc += ("\n▶️ YouTube Subscribe: "
+                 "https://www.youtube.com/@UrontoBanglaNews?sub_confirmation=1")
+    return desc
 
 
 def facebook(meta, video_path):
@@ -104,7 +113,7 @@ def facebook(meta, video_path):
     out = _curl(["-F", "upload_phase=finish",
                  "-F", f"upload_session_id={sid}",
                  "-F", f"title={meta['title'][:255]}",
-                 "-F", f"description={description_with_credits(meta)}",
+                 "-F", f"description={_fb_description(meta)}",
                  "-F", "published=true",
                  "-F", f"access_token={tok}", base])
     print("[post] Facebook finish:", out[:200], "video_id:", vid)
@@ -125,11 +134,14 @@ def facebook(meta, video_path):
 
 YT_QUOTA_PATH = os.path.join(os.path.dirname(__file__), "..", "state",
                              "yt_quota.json")
-# YouTube Data API free quota: 10,000 units/day (Pacific), upload = 1,600
-# => max 6 uploads/day. 4 bulletin priority; Shorts max 2/day on YouTube
-# (Facebook/Telegram e sob Short jabe, quota nai).
-YT_MAX_UPLOADS_DAY = 6
-YT_MAX_SHORTS_DAY = 2
+# Growth fix 2026-12-19: the old guard (6 uploads/day, 2 Shorts/day)
+# was based on the pre-2026 API cost (upload = 1,600 of 10,000 units).
+# Since June 2026 uploads have their own bucket: 100 uploads/day per
+# project. The old guard quota-skipped the Shorts that actually bring
+# views (250-1,581) to protect quota for bulletins (0-23 views).
+# New caps stay well inside the real limit; env-overridable.
+YT_MAX_UPLOADS_DAY = int(os.environ.get("YT_MAX_UPLOADS_DAY", "40"))
+YT_MAX_SHORTS_DAY = int(os.environ.get("YT_MAX_SHORTS_DAY", "30"))
 
 def _yt_quota_state():
     try:
@@ -164,10 +176,17 @@ def youtube(meta, video_path):
         print("[post] YouTube skipped: OAuth secrets not set"); return "skipped"
     mode = meta.get("mode", "")
     st = _yt_quota_state()
-    if st.get("uploads", 0) >= YT_MAX_UPLOADS_DAY or (
-            mode == "shorts" and st.get("shorts", 0) >= YT_MAX_SHORTS_DAY):
+    # Shorts priority: a Short is NEVER skipped to protect bulletin
+    # quota — Shorts are the discovery surface. Only the Shorts cap
+    # itself (30/day, far above hourly cadence) can hold a Short.
+    if mode == "shorts":
+        blocked = st.get("shorts", 0) >= YT_MAX_SHORTS_DAY
+    else:
+        blocked = st.get("uploads", 0) >= YT_MAX_UPLOADS_DAY
+    if blocked:
         print(f"[post] YouTube skipped: daily quota guard "
-              f"({st.get('uploads',0)} uploads, {st.get('shorts',0)} shorts "
+              f"({st.get('uploads',0)}/{YT_MAX_UPLOADS_DAY} uploads, "
+              f"{st.get('shorts',0)}/{YT_MAX_SHORTS_DAY} shorts "
               f"aj {st['date_pt']} PT) — Facebook/Telegram cholbe")
         return "skipped:quota"
     import urllib.request, urllib.parse
@@ -226,8 +245,81 @@ def youtube(meta, video_path):
             urllib.request.urlopen(reqc, timeout=60)
             print("[post] YouTube first comment posted")
     except Exception as e:
-        print("[post] YouTube first comment failed (video live):", e)
+        # 403 here = advanced-features gating (pinned comments /
+        # external links need verification); log the real API error
+        body = ""
+        try:
+            body = e.read().decode()[:300]
+        except Exception:
+            pass
+        print("[post] YouTube first comment failed (video live):", e, body)
+    if vid:
+        try:
+            _yt_playlist_add(access, meta.get("mode", ""), vid)
+        except Exception as e:
+            body = ""
+            try:
+                body = e.read().decode()[:300]
+            except Exception:
+                pass
+            print("[post] YouTube playlist add failed (video live):", e, body)
     return f"ok:{vid}"
+
+
+# Playlists (growth fix 2026-12-19): auto-add every upload so the
+# channel page has browsable shelves. IDs cached in state; created
+# via API if missing. NOTE: YouTube Data API has NO pin-comment and
+# NO end-screen endpoint — those remain Studio-only (reported).
+YT_PLAYLISTS = {"world": "আন্তর্জাতিক খবর", "desher": "দেশের খবর",
+                "shorts": "আজকের খবর", "sunday": "আজকের খবর",
+                "live": "লাইভ"}
+YT_PLAYLIST_STATE = os.path.join(os.path.dirname(__file__), "..",
+                                 "state", "yt_playlists.json")
+
+def _yt_api(access, method, url, body=None):
+    import urllib.request
+    req = urllib.request.Request(
+        url, data=json.dumps(body).encode() if body else None,
+        method=method,
+        headers={"Authorization": f"Bearer {access}",
+                 "Content-Type": "application/json"})
+    return json.loads(urllib.request.urlopen(req, timeout=60).read() or "{}")
+
+def _yt_playlist_add(access, mode, vid):
+    title = YT_PLAYLISTS.get(mode)
+    if not title:
+        return
+    try:
+        cache = json.load(open(YT_PLAYLIST_STATE))
+    except Exception:
+        cache = {}
+    pid = cache.get(title)
+    if not pid:
+        mine = _yt_api(access, "GET",
+            "https://www.googleapis.com/youtube/v3/playlists"
+            "?part=snippet&mine=true&maxResults=50")
+        for pl in mine.get("items", []):
+            cache[pl["snippet"]["title"]] = pl["id"]
+        pid = cache.get(title)
+    if not pid:
+        created = _yt_api(access, "POST",
+            "https://www.googleapis.com/youtube/v3/playlists?part=snippet,status",
+            {"snippet": {"title": title,
+                         "description": "Uronto Bangla — আজকের খবর, বাংলা নিউজ, ajker khobor"},
+             "status": {"privacyStatus": "public"}})
+        pid = created.get("id")
+        if pid:
+            cache[title] = pid
+            print(f"[post] YouTube playlist created: {title}")
+    if not pid:
+        print("[post] YouTube playlist: no id for", title); return
+    os.makedirs(os.path.dirname(YT_PLAYLIST_STATE), exist_ok=True)
+    json.dump(cache, open(YT_PLAYLIST_STATE, "w"), ensure_ascii=False, indent=1)
+    _yt_api(access, "POST",
+        "https://www.googleapis.com/youtube/v3/playlistItems?part=snippet",
+        {"snippet": {"playlistId": pid,
+                     "resourceId": {"kind": "youtube#video", "videoId": vid}}})
+    print(f"[post] YouTube playlist add OK: {title}")
 
 
 def telegram_card(meta, photo_path):

@@ -37,6 +37,11 @@ except Exception:
     control=None
 
 IST = timezone(timedelta(hours=5, minutes=30))
+# Dual live (Bagbul 2026-12-19 "Ai Rokom Hobe"): landscape
+# 1920x1080 on YOUTUBE_STREAM_KEY + native vertical 1080x1920 on
+# YOUTUBE_STREAM_KEY_VERTICAL (second broadcast, Encoder option).
+# Vertical secret absent -> landscape only, logged, never fatal.
+LW, LH = 1080, 1920
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 STATE = os.path.join(ROOT, "state", "live_used.json")
 
@@ -45,8 +50,11 @@ def log(*a):
     print("[live]", datetime.now(IST).strftime("%H:%M:%S"), *a, flush=True)
 
 
-def standby_segment(workdir, seconds=45):
-    """Latest-headlines slate for build gaps. Fresh titles each time."""
+def standby_segment(workdir, seconds=45, vertical=True):
+    """Headlines-recap segment for build gaps / exhausted fresh pool:
+    vertical real-TV frame, FRESH clock, top headlines spoken in
+    Voice A (never a silent frozen slate — Bagbul 2026-12-19).
+    Rebuilt in background every cycle; see standby_refresher."""
     os.makedirs(workdir, exist_ok=True)
     now = datetime.now(IST)
     datebar = now.strftime("%d %B %Y  |  %I:%M %p IST")
@@ -54,25 +62,48 @@ def standby_segment(workdir, seconds=45):
     try:
         data = json.load(open(os.path.join(ROOT, "data", "news.json")))
         items = data.get("items", data) if isinstance(data, dict) else data
-        titles = [i["title"] for i in items[:8] if i.get("title")]
+        titles = [i["title"] for i in items[:5] if i.get("title")]
     except Exception:
         pass
-    img = render.intro_scene(1920, 1080, datebar)
+    item = {"title": titles[0] if titles else "সর্বশেষ খবর আসছে",
+            "summary": "  |  ".join(titles[1:3]), "image": ""}
+    W, H = (LW, LH) if vertical else (1920, 1080)
+    img = render.live_story_scene(W, H, item, datebar, 1, 1)
     if titles:
         tick, tick_w = render.ticker_strip(titles)
-        img.paste(tick.crop((0, 0, 1920, 96)), (0, 1080 - 96))
-    png = os.path.join(workdir, "standby.png")
+        img.paste(tick.crop((0, 0, W, 96)), (0, H - 96))
+    png = os.path.join(workdir, "standby_v.png" if vertical else "standby_l.png")
     img.save(png)
-    out = os.path.join(workdir, "standby.mp4")
-    # soft news bed under the slate (generated, no copyright)
+    out = os.path.join(workdir, "standby_v.mp4" if vertical else "standby_l.mp4")
     import audio
-    audio.make_assets(workdir, seconds=seconds + 5)
-    subprocess.run(
-        ["ffmpeg", "-y", "-v", "error", "-loop", "1", "-i", png,
-         "-i", os.path.join(workdir, "bed.wav"), "-t", str(seconds),
-         "-vf", "fps=24,format=yuv420p", "-c:v", "libx264",
-         "-preset", "ultrafast", "-crf", "23", "-c:a", "aac",
-         "-b:a", "160k", "-ar", "48000", "-ac", "2", "-shortest", out], check=True)
+    audio.make_assets(workdir, seconds=seconds + 30)
+    # Voice A headline recap over the bed
+    voice = None
+    if titles:
+        try:
+            import tts
+            script = ("সরাসরি সম্প্রচারে উড়ন্ত বাংলা নিউজ। সর্বশেষ খবরের "
+                      "শিরোনাম। " + "। ".join(t.rstrip("।") for t in titles) +
+                      "। সঙ্গেই থাকুন, পরের খবর আসছে।")
+            vp = os.path.join(workdir, "standby_voice.wav")
+            tts.synth(script, vp, workdir)
+            voice = vp
+            seconds = max(20, min(90, int(tts.duration(vp)) + 2))
+        except Exception as e:
+            log("standby voice failed, bed only:", e)
+    cmd = ["ffmpeg", "-y", "-v", "error", "-loop", "1", "-i", png,
+           "-i", os.path.join(workdir, "bed.wav")]
+    if voice:
+        cmd += ["-i", voice]
+        fc = ("[1:a]volume=0.10[bed];[2:a]aresample=48000[vo];"
+              "[bed][vo]amix=inputs=2:duration=longest:normalize=0,"
+              "loudnorm=I=-14:TP=-1.5,aresample=48000[a]")
+        cmd += ["-filter_complex", fc, "-map", "0:v", "-map", "[a]"]
+    cmd += ["-t", str(seconds), "-vf", "fps=24,format=yuv420p",
+            "-c:v", "libx264", "-preset", "ultrafast", "-crf", "23",
+            "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-ac", "2",
+            "-shortest", out]
+    subprocess.run(cmd, check=True)
     return out
 
 
@@ -91,27 +122,29 @@ PROMO_EVERY = int(os.environ.get("URONTO_PROMO_EVERY", "3"))  # 0 = off
 PROMO_SECONDS = 18
 
 
-def promo_segment(workdir, variant, seconds=PROMO_SECONDS):
+def promo_segment(workdir, variant, seconds=PROMO_SECONDS, vertical=True):
     """Own-channel promo slate with soft news bed (no copyright)."""
     os.makedirs(workdir, exist_ok=True)
     now = datetime.now(IST)
     datebar = now.strftime("%d %B %Y  |  %I:%M %p IST")
     head, sub = PROMOS[variant % len(PROMOS)]
-    img = render.studio_base(1920, 1080)
+    W, H = (LW, LH) if vertical else (1920, 1080)
+    img = render.studio_base(W, H)
     render.header(img, datebar)
-    x0, y0, x1, y1 = render.screen_box(1920, 1080)
+    x0, y0, x1, y1 = render.screen_box(W, H)
     d = render.ImageDraw.Draw(img, "RGBA")
-    u = 1920 / 1920
+    u = min(W, H) / 1080
     cy = (y0 + y1) // 2 - int(120 * u)
-    render.draw_lines(d, 1920, [["URONTO", "BANGLA", "NEWS"]],
+    render.draw_lines(d, W, [["URONTO", "BANGLA", "NEWS"]],
                       render.F(render.EN_BOLD, int(66 * u)), cy, int(88 * u))
-    render.draw_lines(d, 1920, [head.split()],
+    render.draw_lines(d, W, [head.split()],
                       render.F(render.BN_BLACK, int(64 * u)), cy + int(110 * u),
                       int(84 * u), render.ORANGE)
     render.lower_third(img, "URONTO BANGLA", head, sub)
-    png = os.path.join(workdir, f"promo{variant % len(PROMOS)}.png")
+    tag = "v" if vertical else "l"
+    png = os.path.join(workdir, f"promo{variant % len(PROMOS)}_{tag}.png")
     img.save(png)
-    out = os.path.join(workdir, f"promo{variant % len(PROMOS)}.mp4")
+    out = os.path.join(workdir, f"promo{variant % len(PROMOS)}_{tag}.mp4")
     import audio
     audio.make_assets(workdir, seconds=seconds + 5)
     subprocess.run(
@@ -142,8 +175,12 @@ def ensure_piper_model(workroot):
         log("piper model cached for session")
 
 
+DUAL = {"vertical": False}  # set in run() when second key present
+
 def build_segment(idx, workroot, max_items):
-    """One fresh bulletin segment. Returns mp4 path or None."""
+    """One fresh bulletin segment as {land, vert} pair. Vertical is
+    rendered natively 9:16 from the SAME stories (never a crop).
+    Returns dict or None."""
     import main as bulletin
     # Bagbul 2026-12-17: "Antorjatik Khobor Suru Koro" — live opens
     # with world (antorjatik) news, then alternates desher/world.
@@ -153,9 +190,22 @@ def build_segment(idx, workroot, max_items):
     meta = bulletin.build(mode, max_items, outdir, STATE, light=True, live_idx=idx)
     if not meta or not meta.get("built"):
         return None
+    pair = {"land": os.path.join(outdir, meta["video"]), "vert": None}
+    if DUAL["vertical"]:
+        vdir = os.path.join(workroot, f"seg{idx}v")
+        shutil.rmtree(vdir, ignore_errors=True)
+        try:
+            vmeta = bulletin.build(mode, max_items, vdir,
+                                   STATE + ".vert", light=True,
+                                   live_idx=idx, live_vertical=True,
+                                   dry_items=meta.get("_items_full"))
+            if vmeta and vmeta.get("built"):
+                pair["vert"] = os.path.join(vdir, vmeta["video"])
+        except Exception as e:
+            log(f"vertical segment {idx} build failed (landscape cholbe):", e)
     log(f"segment {idx} ready: {mode}, {meta['duration_sec']:.0f}s, "
-        f"{len(meta['items'])} fresh stories")
-    return os.path.join(outdir, meta["video"])
+        f"{len(meta['items'])} fresh stories, vertical={'yes' if pair['vert'] else 'no'}")
+    return pair
 
 
 def builder_thread(q, stop_at, workroot, max_items, first_idx=0):
@@ -239,7 +289,7 @@ def segment_duration(path):
         return 0.0
 
 
-def feed_segment(enc, path, ts_offset=0.0):
+def feed_segment(enc, path, ts_offset=0.0, vertical=False):
     """Play one segment in realtime into the encoder, normalized.
 
     Every segment (news/promo/standby, whatever its source format)
@@ -252,12 +302,15 @@ def feed_segment(enc, path, ts_offset=0.0):
     Returns the segment duration so the caller can advance
     ts_offset after a successful feed."""
     dur = segment_duration(path)
+    W, H, br = (1080, 1920, "6000k") if vertical else (1920, 1080, "6000k")
     p = subprocess.Popen(
         ["ffmpeg", "-v", "error", "-re", "-i", path,
-         "-vf", "scale=1280:720,fps=24,format=yuv420p,setpts=N/(24*TB)",
+         "-vf", f"scale={W}:{H}:force_original_aspect_ratio=decrease,"
+                f"pad={W}:{H}:(ow-iw)/2:(oh-ih)/2,fps=24,format=yuv420p,"
+                "setpts=N/(24*TB)",
          "-af", "aresample=48000:async=1:first_pts=0,asetpts=N/SR/TB",
-         "-c:v", "libx264", "-preset", "ultrafast", "-b:v", "2500k",
-         "-maxrate", "2500k", "-bufsize", "5000k", "-g", "48",
+         "-c:v", "libx264", "-preset", "ultrafast", "-b:v", br,
+         "-maxrate", br, "-bufsize", "12000k", "-g", "48",
          "-keyint_min", "48", "-sc_threshold", "0",
          "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2",
          "-f", "mpegts", "-output_ts_offset", f"{ts_offset:.3f}",
@@ -284,39 +337,155 @@ def feed_segment(enc, path, ts_offset=0.0):
 
 
 def prebuild_slates(workroot):
-    """Prebuild standby + every promo variant BEFORE the encoder
-    starts (2026-12-17 crash fix). Building them inline during
-    streaming blocked the feed loop for minutes and starved the
-    encoder; a build error there also crashed the session.
-    Returns (standby_path_or_None, [promo_path, ...])."""
-    standby = None
-    try:
-        standby = standby_segment(os.path.join(workroot, "standby"))
-        log("prebuilt standby slate")
-    except Exception as e:
-        log("standby prebuild failed (will retry in loop):", e)
-    promos = []
-    for v in range(len(PROMOS)):
+    """Prebuild standby + promo pairs BEFORE encoders start
+    (2026-12-17 starvation fix). Returns (standby_pair, [promo_pair])."""
+    def pair(fn, *a):
+        out = {"land": None, "vert": None}
         try:
-            promos.append(promo_segment(os.path.join(workroot, "promo"), v))
+            out["land"] = fn(*a, vertical=False)
         except Exception as e:
-            log(f"promo{v} prebuild failed:", e)
-            promos.append(None)
-    if any(promos):
-        log("prebuilt promo slates:", sum(1 for p in promos if p), "/", len(PROMOS))
+            log("slate landscape prebuild failed:", e)
+        if DUAL["vertical"]:
+            try:
+                out["vert"] = fn(*a, vertical=True)
+            except Exception as e:
+                log("slate vertical prebuild failed:", e)
+        return out
+    standby = pair(standby_segment, os.path.join(workroot, "standby"))
+    log("prebuilt standby slate pair")
+    promos = [pair(promo_segment, os.path.join(workroot, "promo"), v)
+              for v in range(len(PROMOS))]
+    log("prebuilt promo slate pairs:", len(promos))
     return standby, promos
 
 
-def run(dest, max_minutes, max_items, workroot):
+STANDBY_REFRESH = {"path": None, "ts": 0}
+
+def standby_refresher(stop_at, workroot):
+    """Rebuild the standby/recap segment every ~4 min in background
+    so its clock/headlines/voice are always fresh, without ever
+    blocking the feed loop (2026-12-17 starvation lesson)."""
+    d = os.path.join(workroot, "standby_bg")
+    while time.time() < stop_at:
+        time.sleep(240)
+        try:
+            pair = {"land": standby_segment(d, vertical=False),
+                    "vert": standby_segment(d, vertical=True)
+                    if DUAL["vertical"] else None}
+            STANDBY_REFRESH.update(path=pair, ts=time.time())
+            log("standby recap rebuilt (fresh clock/headlines/voice)")
+        except Exception as e:
+            log("standby refresh failed:", e)
+
+def update_live_title():
+    """Per-session searchable live title via YouTube API when OAuth
+    secrets are present (live.yml passes them): top headline + date.
+    Stream-key-only setups skip cleanly; title then stays whatever
+    Studio has (owner step, reported)."""
+    cid, sec, ref = (os.environ.get(k) for k in
+                     ("YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET",
+                      "YOUTUBE_REFRESH_TOKEN"))
+    if not (cid and sec and ref):
+        log("live title: OAuth secrets nai, Studio title-i thakbe")
+        return
+    try:
+        import urllib.request, urllib.parse
+        headline = ""
+        try:
+            data = json.load(open(os.path.join(ROOT, "data", "news.json")))
+            items = data.get("items", data) if isinstance(data, dict) else data
+            headline = items[0]["title"][:60] if items else ""
+        except Exception:
+            pass
+        title = (f"🔴 LIVE: {headline} | আজকের খবর লাইভ" if headline
+                 else "🔴 LIVE: আজকের খবর লাইভ | Uronto Bangla")
+        data = urllib.parse.urlencode({
+            "client_id": cid, "client_secret": sec, "refresh_token": ref,
+            "grant_type": "refresh_token"}).encode()
+        tok = json.loads(urllib.request.urlopen(
+            "https://oauth2.googleapis.com/token", data=data, timeout=60).read())
+        access = tok["access_token"]
+        def api(method, url, body=None):
+            req = urllib.request.Request(
+                url, data=json.dumps(body).encode() if body else None,
+                method=method,
+                headers={"Authorization": f"Bearer {access}",
+                         "Content-Type": "application/json"})
+            return json.loads(urllib.request.urlopen(req, timeout=60).read() or "{}")
+        for status in ("active", "upcoming"):
+            res = api("GET", "https://www.googleapis.com/youtube/v3/liveBroadcasts"
+                             f"?part=snippet,status&broadcastStatus={status}&maxResults=5")
+            for b in res.get("items", []):
+                sn = b["snippet"]
+                sn["title"] = title[:100]
+                sn["description"] = (
+                    "উড়ন্ত বাংলা নিউজ সরাসরি সম্প্রচার — আজকের খবর, বাংলা নিউজ, "
+                    "ajker khobor, bangla news today.\n"
+                    "🌐 https://urontobangla.pages.dev\n"
+                    "📲 Telegram: https://t.me/urontobangla\n"
+                    "▶️ Subscribe: https://www.youtube.com/@UrontoBanglaNews?sub_confirmation=1")
+                api("PUT", "https://www.googleapis.com/youtube/v3/liveBroadcasts?part=snippet",
+                    {"id": b["id"], "snippet": sn})
+                log(f"live title updated ({status}): {title}")
+        log("live title: no active/upcoming broadcast found via API")
+        _update_channel_branding(api)
+    except Exception as e:
+        body = ""
+        try:
+            body = e.read().decode()[:300]
+        except Exception:
+            pass
+        log("live title update failed (stream cholbe):", e, body)
+
+def _update_channel_branding(api):
+    """One-time/idempotent channel page fix (2026-12-19 audit):
+    Bangla description + keywords via API. Banner crop stays a
+    Studio owner step (no safe API reposition)."""
+    try:
+        res = api("GET", "https://www.googleapis.com/youtube/v3/channels"
+                         "?part=brandingSettings&mine=true")
+        items = res.get("items", [])
+        if not items:
+            return
+        ch = items[0]
+        bs = ch.get("brandingSettings", {})
+        chan = bs.setdefault("channel", {})
+        desc = ("উড়ন্ত বাংলা নিউজ — আজকের খবর, দেশের খবর ও আন্তর্জাতিক খবর "
+                "বাংলায়, প্রতিদিন। ajker khobor, bangla news today, "
+                "desher khobor, antorjatik khobor, breaking news bangla.\n"
+                "🌐 https://urontobangla.pages.dev\n"
+                "📲 Telegram: https://t.me/urontobangla\n"
+                "👍 Facebook: https://www.facebook.com/1482340651635075")
+        if chan.get("description") == desc:
+            return
+        chan["description"] = desc
+        chan["keywords"] = ('"ajker khobor" "bangla news" "আজকের খবর" '
+                            '"বাংলা নিউজ" "desher khobor" "antorjatik khobor" '
+                            '"bangla news today" "breaking news" "uronto bangla"')
+        chan["country"] = "IN"
+        api("PUT", "https://www.googleapis.com/youtube/v3/channels?part=brandingSettings",
+            {"id": ch["id"], "brandingSettings": bs})
+        log("channel description/keywords updated (Bangla)")
+    except Exception as e:
+        log("channel branding update failed:", e)
+
+
+def run(dest, max_minutes, max_items, workroot, dest_vertical=None):
+    """Dual live: landscape encoder on dest, vertical encoder on
+    dest_vertical when the second key exists. Each output feeds in
+    its own thread with its own ts_offset/restart; one output
+    failing never kills the other or the session."""
     global ENCODER_LOG
+    DUAL["vertical"] = bool(dest_vertical)
+    if not dest_vertical:
+        log("VERTICAL LIVE WAITING: YOUTUBE_STREAM_KEY_VERTICAL secret "
+            "nai — landscape only cholche. Studio te second broadcast "
+            "(Encoder, vertical) baniye key ta GitHub secret e dile "
+            "porer session thekei dual live hobe.")
     stop_at = time.time() + max_minutes * 60
     ensure_piper_model(workroot)
-    # encoder stderr -> workroot/encoder.log (kept in job artifacts/log)
     ENCODER_LOG = open(os.path.join(workroot, "encoder.log"), "ab", buffering=0)
     q = queue.Queue()
-    # Seg0 + seg1 built BEFORE the encoder starts (2026-12-17 fix):
-    # live opens with real khobor and the second segment is already
-    # ready, so no build delay can starve the encoder at the start.
     log("building first two fresh segments...")
     next_idx = 0
     for idx in (0, 1):
@@ -332,33 +501,60 @@ def run(dest, max_minutes, max_items, workroot):
         if seg:
             q.put(seg)
             next_idx = idx + 1
-    # Standby + promos prebuilt before encoder too.
-    standby_path, promo_paths = prebuild_slates(workroot)
-    t = threading.Thread(target=builder_thread,
-                         args=(q, stop_at, workroot, max_items, next_idx),
-                         daemon=True)
-    t.start()
-    enc = start_encoder_retry(dest)
-    log(f"streaming (session max {max_minutes} min)")
+    standby_pair, promo_pairs = prebuild_slates(workroot)
+    threading.Thread(target=builder_thread,
+                     args=(q, stop_at, workroot, max_items, next_idx),
+                     daemon=True).start()
+    threading.Thread(target=standby_refresher, args=(stop_at, workroot),
+                     daemon=True).start()
+    threading.Thread(target=update_live_title, daemon=True).start()
+    outputs = [{"name": "landscape", "dest": dest, "vertical": False,
+                "enc": start_encoder_retry(dest), "ts": 0.0}]
+    if dest_vertical:
+        outputs.append({"name": "vertical", "dest": dest_vertical,
+                        "vertical": True,
+                        "enc": start_encoder_retry(dest_vertical), "ts": 0.0})
+    log(f"streaming dual={bool(dest_vertical)} (session max {max_minutes} min)")
+
+    def feed_output(out, path):
+        for attempt in range(1, 6):
+            try:
+                if out["enc"].poll() is not None:
+                    log(f"{out['name']} encoder rc={out['enc'].returncode} — restarting")
+                    out["enc"] = start_encoder_retry(out["dest"])
+                    out["ts"] = 0.0
+                dur = feed_segment(out["enc"], path, out["ts"],
+                                   vertical=out["vertical"])
+                out["ts"] += dur + 0.04
+                return True
+            except BrokenPipeError as e:
+                log(f"{out['name']} pipe broke (attempt {attempt}/5): {e}")
+                try:
+                    out["enc"].kill()
+                except Exception:
+                    pass
+                if attempt == 5:
+                    log(f"{out['name']} output failed this segment, session cholbe")
+                    return False
+                time.sleep(min(30, 5 * attempt))
+                out["enc"] = start_encoder_retry(out["dest"])
+                out["ts"] = 0.0
+        return False
+
     played = 0
     news_played = 0
     promo_idx = 0
-    ts_offset = 0.0  # cumulative seconds fed on this RTMP connection
     try:
         while time.time() < stop_at:
-            if enc.poll() is not None:
-                log(f"encoder exited rc={enc.returncode} — restarting")
-                enc = start_encoder_retry(dest)
-                ts_offset = 0.0  # new RTMP connection: timestamps restart
             if PROMO_EVERY and news_played >= PROMO_EVERY:
-                # own-channel promo break (prebuilt file; builder
-                # keeps filling the queue meanwhile)
                 v = promo_idx % len(PROMOS)
-                seg = promo_paths[v] if v < len(promo_paths) else None
-                if not seg:
+                seg = promo_pairs[v]
+                if not seg.get("land"):
                     try:
-                        seg = promo_segment(os.path.join(workroot, "promo"), v)
-                        promo_paths[v] = seg
+                        seg = {"land": promo_segment(os.path.join(workroot, "promo"), v, vertical=False),
+                               "vert": promo_segment(os.path.join(workroot, "promo"), v, vertical=True)
+                               if DUAL["vertical"] else None}
+                        promo_pairs[v] = seg
                     except Exception as e:
                         log("promo build failed, skipping promo:", e)
                         promo_idx += 1
@@ -371,61 +567,43 @@ def run(dest, max_minutes, max_items, workroot):
                     seg = q.get(timeout=5)
                     news_played += 1
                 except queue.Empty:
-                    seg = standby_path
-                    if not seg:
+                    seg = STANDBY_REFRESH.get("path") or standby_pair
+                    if not seg.get("land"):
                         try:
-                            seg = standby_segment(os.path.join(workroot, "standby"))
-                            standby_path = seg
+                            seg = {"land": standby_segment(os.path.join(workroot, "standby"), vertical=False),
+                                   "vert": standby_segment(os.path.join(workroot, "standby"), vertical=True)
+                                   if DUAL["vertical"] else None}
+                            standby_pair = seg
                         except Exception as e:
                             log("standby build failed, waiting for builder:", e)
                             time.sleep(20)
                             continue
-                    log("gap: standby slate with latest headlines")
-            # Feed with encoder-restart retries: a BrokenPipe (dead
-            # RTMP/encoder) restarts the encoder and re-feeds the
-            # SAME segment instead of killing the session.
-            fed = False
-            for attempt in range(1, 6):
-                try:
-                    if enc.poll() is not None:
-                        log(f"encoder rc={enc.returncode} before feed — restarting")
-                        enc = start_encoder_retry(dest)
-                        ts_offset = 0.0
-                    dur = feed_segment(enc, seg, ts_offset)
-                    # +0.04 guard: container duration can end a hair
-                    # before the last audio frame; a 40ms gap is
-                    # inaudible, an overlap clamps DTS
-                    ts_offset += dur + 0.04
-                    fed = True
-                    break
-                except BrokenPipeError as e:
-                    log(f"pipe broke feeding {os.path.basename(seg)} "
-                        f"(attempt {attempt}/5): {e} — restarting encoder")
-                    try:
-                        enc.kill()
-                    except Exception:
-                        pass
-                    if attempt == 5:
-                        raise
-                    time.sleep(min(30, 5 * attempt))
-                    enc = start_encoder_retry(dest)
-                    ts_offset = 0.0  # new RTMP connection
-            if not fed:
-                continue
+                    log("gap: headlines recap slate (fresh clock + voice)")
+            threads = []
+            for out in outputs:
+                path = seg.get("vert") if out["vertical"] else seg.get("land")
+                if not path:
+                    path = seg.get("land")  # feeder pads to shape
+                th = threading.Thread(target=feed_output, args=(out, path))
+                th.start(); threads.append(th)
+            for th in threads:
+                th.join()
             played += 1
-            # free disk: drop played segment dirs except standby/promo
-            parent = os.path.dirname(seg)
-            if os.path.basename(parent).startswith("seg"):
-                shutil.rmtree(parent, ignore_errors=True)
+            for key in ("land", "vert"):
+                if seg.get(key):
+                    parent = os.path.dirname(seg[key])
+                    if os.path.basename(parent).startswith("seg"):
+                        shutil.rmtree(parent, ignore_errors=True)
     finally:
-        try:
-            enc.stdin.close()
-        except Exception:
-            pass
-        try:
-            enc.wait(timeout=30)
-        except Exception:
-            enc.kill()
+        for out in outputs:
+            try:
+                out["enc"].stdin.close()
+            except Exception:
+                pass
+            try:
+                out["enc"].wait(timeout=30)
+            except Exception:
+                out["enc"].kill()
         try:
             ENCODER_LOG.close()
         except Exception:
@@ -449,6 +627,7 @@ if __name__ == "__main__":
     if backup.kill_switch_on():
         log("KILL SWITCH on — live bondho (BACKUP.md)")
         sys.exit(0)
+    dest_vertical = None
     if a.output:
         dest = a.output
     else:
@@ -460,9 +639,12 @@ if __name__ == "__main__":
         base = os.environ.get("YOUTUBE_RTMP_URL",
                               "rtmp://a.rtmp.youtube.com/live2").rstrip("/")
         dest = f"{base}/{key}"
+        vkey = os.environ.get("YOUTUBE_STREAM_KEY_VERTICAL", "").strip()
+        if vkey:
+            dest_vertical = f"{base}/{vkey}"
     os.makedirs(a.work, exist_ok=True)
     try:
-        run(dest, a.max_minutes, a.max_items, a.work)
+        run(dest, a.max_minutes, a.max_items, a.work, dest_vertical)
     except Exception as e:
         backup.alert("live-failed", f"YouTube live session fail: {e}")
         raise

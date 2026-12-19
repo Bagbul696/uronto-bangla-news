@@ -3,8 +3,8 @@
 kintu ek slot e dubar post hobe na.
 
 Primary crons (UTC): 30 2=08:00 IST world, 30 7=13:00 desher,
-30 14=20:00 world, 30 16=22:00 desher.
-Backup crons +25 min: 55 2 / 55 7 / 55 14 / 55 16 — primary schedule
+30 14=20:00 world, 0 14=19:30 desher (moved from 22:00, 2026-12-19).
+Backup crons +25 min: 55 2 / 55 7 / 55 14 / 25 14 — primary schedule
 GitHub miss/delay korle backup slot ta puron kore. Primary success hole
 state/slots.json e slot done mark hoy, backup tokhon skip kore.
 Mode schedule string theke ashe (clock hour theke na), tai run delay
@@ -23,8 +23,8 @@ SCHEDULES = {
     "55 7 * * *": ("1300-desher", "desher", True),
     "30 14 * * *": ("2000-world", "world", False),
     "55 14 * * *": ("2000-world", "world", True),
-    "30 16 * * *": ("2200-desher", "desher", False),
-    "55 16 * * *": ("2200-desher", "desher", True),
+    "0 14 * * *": ("1930-desher", "desher", False),
+    "25 14 * * *": ("1930-desher", "desher", True),
 }
 
 def load():

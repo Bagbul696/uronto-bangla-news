@@ -273,9 +273,23 @@ def trend_score(item, now=None):
     sl = len(item.get("summary", ""))
     score += 12 if sl >= 250 else (7 if sl >= 100 else (3 if sl >= 40 else 0))
     score += item.get("trend_boost", 0)
+    # Growth fix 2026-12-19: West Bengal/India emotional-local stories
+    # are what actually got views (Mamata tea stall, Mohun Bagan, mine
+    # rescue); dry international filler got ~0. Weight local first.
+    if category(item) == "desher":
+        score += 6
+        if any(k in t for k in LOCAL_EMOTIONAL_KEYS):
+            score += 8
+    elif not any(k in t for k in HEAT_KEYS):
+        score -= 4  # dry world item, no heat: deprioritize
     if is_low_value(item):
         score -= 60
     return score
+
+LOCAL_EMOTIONAL_KEYS = ["মমতা", "মোহনবাগান", "ইস্টবেঙ্গল", "কলকাতা", "উদ্ধার",
+                        "মৃত্যু", "নিহত", "আহত", "দুর্ঘটনা", "আগুন", "বন্যা",
+                        "ঝড়", "বৃষ্টি", "জয়", "চ্যাম্পিয়ন", "রেকর্ড",
+                        "ভাইরাল", "চাঞ্চল্য", "বিস্ফোরণ", "গ্রেফতার", "খুন"]
 
 def match_score(a, b):
     """Shared significant tokens; numbers/proper nouns weigh more."""
@@ -303,16 +317,28 @@ def verify(items):
         it["trend_boost"] = trend_boost(it, titles)
     return items
 
+def headline_hash(title):
+    """Stable hash of the normalized headline (growth fix 2026-12-19:
+    same headline was re-uploaded 3x in 4 days because dedupe was by
+    article URL id only — a different outlet URL for the same story
+    slipped through, and the used-fallback pool re-picked it)."""
+    norm = re.sub(r"[^\u0980-\u09ffa-z0-9]", "", (title or "").lower())
+    return hashlib.sha1(norm.encode()).hexdigest()[:16]
+
 def load_state(path):
     try:
-        return json.load(open(path))
+        st = json.load(open(path))
     except Exception:
-        return {"used_ids": []}
+        st = {}
+    st.setdefault("used_ids", [])
+    st.setdefault("used_headlines", [])
+    return st
 
 def save_state(path, state):
     d=os.path.dirname(path)
     if d: os.makedirs(d, exist_ok=True)
     state["used_ids"] = state["used_ids"][-2000:]
+    state["used_headlines"] = state.get("used_headlines", [])[-2000:]
     json.dump(state, open(path, "w"), ensure_ascii=False, indent=1)
 
 def _enrich(item):
@@ -336,6 +362,9 @@ def _enrich(item):
 def select(mode, max_items, state, allow_used_fallback=True):
     items = verify(fetch_all())
     used = set(state["used_ids"])
+    used_h = set(state.get("used_headlines", []))
+    def _headline_fresh(i):
+        return headline_hash(i["title"]) not in used_h
     bn = [i for i in items if i["lang"] == "bn" and i["verified"]
           and category(i) != "drop"]
     now_ts = datetime.now(timezone.utc).timestamp()
@@ -343,7 +372,7 @@ def select(mode, max_items, state, allow_used_fallback=True):
         ts = i.get("published_ts")
         return not ts or now_ts - ts < 24 * 3600
     fresh=[i for i in bn if i["id"] not in used and recent(i)
-           and not is_low_value(i)]
+           and _headline_fresh(i) and not is_low_value(i)]
     # Live (allow_used_fallback=False): NEVER fall back to already-used
     # stories. Bagbul heard the same khobor bar bar in live on
     # 2026-12-17 — the old 3rd pool ignored used_ids, so once fresh
@@ -355,15 +384,16 @@ def select(mode, max_items, state, allow_used_fallback=True):
                [i for i in fresh if category(i)=="world"]]
         if allow_used_fallback:
             pools.append([i for i in bn if category(i)=="desher" and recent(i)
-                and not is_low_value(i)])
+                and _headline_fresh(i) and not is_low_value(i)])
     elif mode == "world":
         pools=[[i for i in fresh if category(i)=="world"],
                [i for i in fresh if category(i)=="desher"]]
         if allow_used_fallback:
             pools.append([i for i in bn if category(i)=="world" and recent(i)
-                and not is_low_value(i)])
+                and _headline_fresh(i) and not is_low_value(i)])
     else:  # shorts/breaking: single most-trending fresh story first
-        pools=[fresh, [i for i in bn if recent(i) and not is_low_value(i)]]
+        pools=[fresh, [i for i in bn if recent(i) and _headline_fresh(i)
+                       and not is_low_value(i)]]
     picked=[]
     for pool in pools:
         pool.sort(key=lambda i:-trend_score(i))

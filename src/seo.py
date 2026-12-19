@@ -82,40 +82,47 @@ def topics_of(items):
     text = " ".join(it["title"] + " " + it.get("summary", "") for it in items).lower()
     return [t for t, (_, keys, _) in TOPIC_TAGS.items() if any(k in text for k in keys)]
 
+def _trim_words(text, room):
+    """Word-boundary trim, NEVER an ellipsis (audit: truncated "…"
+    titles killed CTR; a clean clause beats a cut headline)."""
+    if len(text) <= room:
+        return text
+    clause = re.split(r"[,।—:]", text)[0].strip()
+    if 15 <= len(clause) <= room:
+        return clause
+    out = ""
+    for w in text.split():
+        if len(out) + (1 if out else 0) + len(w) > room:
+            break
+        out = (out + " " + w).strip()
+    return out or text[:room]
+
 def viral_title(items, mode, now, variant=0):
-    """Jamuna-style pattern, safe version:
-    '<lead headline>, <Bangla date> | আন্তর্জাতিক খবর | International News | ajker khobor'
-    variant>0 rotates in a curiosity hook prefix (self-improve A/B)."""
+    """Growth pattern (2026-12-19 audit): bulletin title <=60 visible
+    chars = full strongest headline clause + "| আজকের খবর". Date and
+    "International News | ajker khobor" tail dropped from the title
+    (kept in tags/description). Shorts = full headline + hashtags.
+    No fake clickbait claims (India egregious-clickbait rule)."""
     lead = re.sub(r"\s+", " ", items[0]["title"]).strip().rstrip("।")
-    bdate = bangla_date(now)
-    if mode == "world":
-        tail = f", {bdate} | আন্তর্জাতিক খবর | International News | ajker khobor"
-    elif mode == "desher":
-        tail = f", {bdate} | দেশের খবর | ajker khobor | bangla news"
-    else:  # shorts: keep it tight
-        tail = f" | {bdate} | ajker khobor #shorts"
-    # Views growth (2026-12-16): rotate hook by slot automatically so
-    # every bulletin differs; hook only when headline clause still fits.
-    if not variant:
-        variant = now.day * 4 + now.hour // 6
-    hook = ""
-    if variant % 2 == 1 and mode != "shorts":
-        hook = HOOKS[mode][variant % len(HOOKS[mode])] + " "
-        if len(lead.split(",")[0].strip()) > 100 - len(hook) - len(tail):
-            hook = ""  # keep headline clause + keyword tail intact
-    room = 100 - len(hook) - len(tail)
-    if len(lead) > room:
-        clause = lead.split(",")[0].strip()
-        if 15 <= len(clause) <= room:
-            lead = clause
-        else:
-            lead = lead[:max(room, 10)].rsplit(" ", 1)[0] + "…"
-    return f"{hook}{lead}{tail}"[:100]
+    if mode == "shorts":
+        tail = " #shorts #banglanews #ajkerkhobor"
+        return _trim_words(lead, 100 - len(tail)) + tail
+    tail = " | আজকের খবর"
+    return _trim_words(lead, 60 - len(tail)) + tail
 
 def thumbnail_text(items, mode):
-    """2-4 word punch text for thumbnail overlay (formula: hook + keyword)."""
-    words = [w for w in re.split(r"\s+", items[0]["title"]) if len(w) > 2][:4]
-    return " ".join(words)[:40]
+    """3-4 huge words for thumbnail overlay, chosen from the middle
+    of the headline so they ADD to the title instead of repeating
+    its first words. Rendered >=90px at 1280x720 (render.thumbnail)."""
+    words = [w.strip(",।:") for w in re.split(r"\s+", items[0]["title"])
+             if len(w.strip(",।:")) > 2]
+    if len(words) >= 6:
+        pick = words[2:5]
+    elif len(words) >= 4:
+        pick = words[1:4]
+    else:
+        pick = words[:3]
+    return " ".join(pick)[:40]
 
 def keyword_paragraph(items, mode, now):
     kws = list(BASE_KEYWORDS)
@@ -170,8 +177,9 @@ def affiliate_block(items):
             url = f"{url}{sep}tag=extrape2003-21"
         if url:
             lines.append(f"{i}. {p.get('name','Product')} - {url}")
-    block = ["🛍️ Shopping Deals (আজকের সেরা অফার):"]
-    block += lines if lines else ["(আজকের অফার শীঘ্রই আসছে)"]
+    if not lines:
+        return ""  # placeholder pool: no empty Shopping Deals block
+    block = ["🛍️ Shopping Deals (আজকের সেরা অফার):"] + lines
     block.append("Disclosure: এই লিংক থেকে কিনলে আমরা সামান্য কমিশন পেতে পারি, আপনার দাম বাড়বে না।")
     return "\n".join(block)
 
@@ -190,12 +198,14 @@ def description(items, mode, now, chapters=None):
     if chapters:
         parts += ["", "⏱️ Chapters:"] + chapters
     parts += ["", "🌐 সব খবর পড়ুন: https://urontobangla.pages.dev",
-              "▶️ YouTube: https://www.youtube.com/@UrontoBanglaNews",
+              "▶️ YouTube Subscribe: https://www.youtube.com/@UrontoBanglaNews?sub_confirmation=1",
               f"👍 Facebook: {FACEBOOK_URL}",
               "📲 Telegram: https://t.me/urontobangla",
-              "📲 BS Deals India: https://t.me/bsdealsindia", "",
-              affiliate_block(items), "",
-              "Keywords:", keyword_paragraph(items, mode, now), "",
+              "📲 BS Deals India: https://t.me/bsdealsindia", ""]
+    aff = affiliate_block(items)
+    if aff:
+        parts += [aff, ""]
+    parts += ["Keywords:", keyword_paragraph(items, mode, now), "",
               hashtag_set(items, mode)]
     return "\n".join(parts)
 
@@ -223,7 +233,7 @@ def engagement_comment(items, mode):
     return (f"👉 {lead}\nএই খবর নিয়ে আপনার মতামত কী? Comment এ লিখুন।\n"
             "🌐 সব খবর: https://urontobangla.pages.dev\n"
             "📲 Telegram: https://t.me/urontobangla\n"
-            "▶️ YouTube: https://www.youtube.com/@UrontoBanglaNews\n"
+            "▶️ YouTube Subscribe: https://www.youtube.com/@UrontoBanglaNews?sub_confirmation=1\n"
             f"👍 Facebook পেজ Follow করুন: {FACEBOOK_URL}")
 
 def card_caption(items, mode, now):
@@ -231,5 +241,6 @@ def card_caption(items, mode, now):
     lead = re.sub(r"\s+", " ", items[0]["title"]).strip() if items else ""
     return (f"🔴 {lead}\n👉 আপনার মতামত Comment এ লিখুন, Share করুন।\n"
             "🌐 https://urontobangla.pages.dev | 📲 https://t.me/urontobangla\n"
+            "▶️ YouTube Subscribe: https://www.youtube.com/@UrontoBanglaNews?sub_confirmation=1\n"
             f"👍 Facebook Follow: {FACEBOOK_URL}\n"
             + hashtag_set(items, mode))

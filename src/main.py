@@ -85,6 +85,24 @@ def script_and_items(items, mode, live=False, live_idx=0):
     No filler, no repeated sentence anywhere in the bulletin.
     Bagbul 2026-12-16: 'aki kotha bar bar bolche' — the old identical
     padding paragraph after every story is removed for good."""
+    if mode == "shorts" and items:
+        # Growth format (2026-12-19): hook-first — headline spoken in
+        # the first 1.5s, NO intro/logo sting, one scene, 15-34s.
+        # Script = headline + at most ~2 short summary sentences,
+        # hard char cap so Voice A stays inside 34s.
+        it = items[0]
+        sents = [it["title"].strip().rstrip("।") + "।"]
+        if it.get("summary"):
+            body = rewrite.strip_source_mentions(rewrite.rewrite(it["summary"][:600]))
+            for sent in re.split(r"(?<=[।.!?])\s+", body or ""):
+                sent = sent.strip()
+                if len(sent) < 25:
+                    continue
+                if sum(len(x) for x in sents) + len(sent) > 215:
+                    break
+                sents.append(sent if sent.endswith(("।", "!", "?")) else sent + "।")
+        sents.append("পুরো খবর বুলেটিনে।")
+        return [" ".join(sents)], [it]
     if live:
         _intros = LIVE_INTROS[mode]
         intro = _intros[live_idx % len(_intros)]
@@ -154,7 +172,7 @@ def _shorts_scene(W,H,it,datebar,i,total):
     img.alpha_composite(render.headline_top_overlay(W,H,it,datebar,i,total))
     return img.convert("RGB")
 
-def build(mode, max_items, outdir, state_path, dry_items=None, light=False, live_idx=0):
+def build(mode, max_items, outdir, state_path, dry_items=None, light=False, live_idx=0, live_vertical=False):
     os.makedirs(outdir, exist_ok=True)
     work = os.path.join(outdir, "work"); os.makedirs(work, exist_ok=True)
     try:
@@ -184,17 +202,27 @@ def build(mode, max_items, outdir, state_path, dry_items=None, light=False, live
     now = datetime.now(IST)
     datebar = now.strftime("%d %B %Y  |  %I:%M %p IST")
     vertical = mode == "shorts"
-    W, H = (1080, 1920) if vertical else ((1280, 720) if light else (1920, 1080))  # live segment 720p: build fast, stream 720p
+    # Dual live (Bagbul 2026-12-19 "Ai Rokom Hobe"): landscape
+    # 1920x1080 + native vertical 1080x1920 rendered separately
+    # (never a crop), second stream key for vertical.
+    W, H = (1080, 1920) if (vertical or live_vertical) else (1920, 1080)
     parts, items = script_and_items(items, mode, live=light, live_idx=live_idx)
     if not items:
         print("No story with usable script; nothing to build.")
         json.dump({"built": False, "reason": "no_script_items"}, open(os.path.join(outdir, "result.json"), "w"))
         return None
     # scenes: intro + one per kept item — aligned 1:1 with voice parts
-    scenes = [render.intro_scene(W, H, datebar)]
-    for i, it in enumerate(items, 1):
-        scenes.append(_shorts_scene(W,H,it,datebar,i,len(items)) if vertical else render.story_scene(W, H, it, datebar, i, len(items)))
-    scenes.append(render.intro_scene(W, H, datebar))  # outro
+    if vertical:
+        # first frame = big headline + photo (hook), no intro scene
+        scenes = [_shorts_scene(W, H, items[0], datebar, 1, 1)]
+    else:
+        scenes = [render.intro_scene(W, H, datebar)]
+        for i, it in enumerate(items, 1):
+            if light:  # live: real-TV frame with Anchor 1 presenter
+                scenes.append(render.live_story_scene(W, H, it, datebar, i, len(items)))
+            else:
+                scenes.append(render.story_scene(W, H, it, datebar, i, len(items)))
+        scenes.append(render.intro_scene(W, H, datebar))  # outro
     assert len(scenes) == len(parts), f"scene/script mismatch {len(scenes)} vs {len(parts)}"
     scene_files = []
     for i, img in enumerate(scenes):
@@ -210,6 +238,15 @@ def build(mode, max_items, outdir, state_path, dry_items=None, light=False, live
             still = os.path.join(work, f"still{i}.png")
             render.photo_base(W, H, it).save(still)
             brolls[i] = (clip, ov, still)
+    # burned-in captions (Shorts): <=8 words/screen, timed by char share
+    caption_files = []
+    if vertical:
+        words = parts[0].split()
+        chunks = [" ".join(words[i:i+8]) for i in range(0, len(words), 8)]
+        for ci, ch in enumerate(chunks):
+            cp = os.path.join(work, f"caption{ci}.png")
+            render.caption_png(ch, W, H).save(cp)
+            caption_files.append((cp, len(ch)))
     tick, tick_w = render.ticker_strip([it["title"] for it in items])
     tick_path = os.path.join(work, "ticker.png"); tick.save(tick_path)
     # voice per part — EVERY format incl. vertical Shorts gets Bangla
@@ -226,6 +263,8 @@ def build(mode, max_items, outdir, state_path, dry_items=None, light=False, live
     print("Voice used:", voice_names[0])
     if vertical and sum(durs) > 59:
         raise RuntimeError(f"Shorts with voice too long: {sum(durs):.1f}s > 59s")
+    if vertical:
+        print(f"[shorts] duration {sum(durs):.1f}s (target 15-34s)")
     bed = audio.make_assets(work, seconds=int(sum(durs)) + 10)
     total = sum(durs)
     # ffmpeg filtergraph
@@ -240,8 +279,12 @@ def build(mode, max_items, outdir, state_path, dry_items=None, light=False, live
             inputs += ["-loop", "1", "-i", p]
     tick_idx = len([x for x in inputs if x == "-i"])
     inputs += ["-loop", "1", "-i", tick_path]
+    caption_idx = []
+    for cp, _ in caption_files:
+        caption_idx.append(len([x for x in inputs if x == "-i"]))
+        inputs += ["-loop", "1", "-i", cp]
     for v in voices: inputs += ["-i", v]
-    base_idx = tick_idx + 1
+    base_idx = tick_idx + 1 + len(caption_files)
     inputs += ["-i", os.path.join(work, "sting.wav"), "-i", os.path.join(work, "whoosh.wav"),
                "-i", os.path.join(work, "bed.wav"), "-i", os.path.join(work, "alert.wav")]
     fc = []
@@ -281,9 +324,20 @@ def build(mode, max_items, outdir, state_path, dry_items=None, light=False, live
         cur = f"vx{i}"; offset += durs[i] - _xf
     fc.append(f"[{tick_idx}:v]crop=w={W}:h=96:x='mod(t*170\\,{tick_w})':y=0[tick]")
     fc.append(f"[{cur}][tick]overlay=0:H-96[vtk]")
+    if caption_files:
+        _total_chars = max(1, sum(c for _, c in caption_files))
+        _t = 0.0
+        for ci, ((_, _chars), cidx) in enumerate(zip(caption_files, caption_idx)):
+            _dur = _vtotal * _chars / _total_chars
+            fc.append(f"[vtk][{cidx}:v]overlay=0:0:enable='between(t,{_t:.2f},{_t+_dur:.2f})'[vcap{ci}]")
+            _t += _dur
+            # rename chain: next overlay reads previous output
+            fc[-1] = fc[-1].replace("[vtk]", "[vtk]" if ci == 0 else f"[vcap{ci-1}]")
+        fc.append(f"[vcap{len(caption_files)-1}]null[vtk2]")
     fc.append(f"color=c=0xD61826:s=300x96:d={total:.2f}[lab]")
     en = render.font_path(render.EN_BOLD)
-    fc.append(f"[vtk][lab]overlay=0:H-96,drawtext=fontfile={en}:text='LIVE UPDATES':"
+    _vtk = "vtk2" if caption_files else "vtk"
+    fc.append(f"[{_vtk}][lab]overlay=0:H-96,drawtext=fontfile={en}:text='LIVE UPDATES':"
               f"fontsize=34:fontcolor=white:x=18:y=H-66,format=yuv420p[vout]")
     # audio: voice bus + SFX + bed ducked under voice (news sound audible)
     labels, vlabels = [], []
@@ -325,7 +379,7 @@ def build(mode, max_items, outdir, state_path, dry_items=None, light=False, live
     subprocess.run(cmd, check=True)
     thumb = os.path.join(outdir, f"uronto-{mode}-{stamp}-thumb.jpg")
     if not light:
-        render.thumbnail(items[0], datebar, mode).save(thumb, quality=90)
+        render.thumbnail(items[0], datebar, mode, seo.thumbnail_text(items, mode)).save(thumb, quality=90)
     # viral news cards (1080x1080 + 1080x1350) for top stories
     try:
         cards = [] if light else card.make_cards(items, mode, now, datebar, outdir, stamp)
@@ -334,7 +388,7 @@ def build(mode, max_items, outdir, state_path, dry_items=None, light=False, live
     # chapters from scene durations (intro = scene 0)
     chapters = []
     for i, it in enumerate(items):
-        mm, ss = divmod(int(_vstarts[i + 1]), 60)
+        mm, ss = divmod(int(_vstarts[i if vertical else i + 1]), 60)
         chapters.append(f"{mm:02d}:{ss:02d} {it['title'][:60]}")
     # Clip credits (Bagbul: jar video use hobe, take credit dite hobe):
     # description/caption footer only, never burned on the video.
@@ -369,8 +423,11 @@ def build(mode, max_items, outdir, state_path, dry_items=None, light=False, live
         if not light: selfimprove.log_build(meta, items)
     except Exception as e: print("[selfimprove] log failed", e)
     state["used_ids"] += [it["id"] for it in items]
+    state["used_headlines"] = state.get("used_headlines", []) + \
+        [feeds.headline_hash(it["title"]) for it in items]
     feeds.save_state(state_path, state)
     print("Built:", video, f"{total:.0f}s")
+    meta["_items_full"] = items  # live dual-render reuse; not in json
     return meta
 
 if __name__ == "__main__":
