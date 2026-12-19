@@ -868,3 +868,4 @@
 {"ts": "2026-12-19T14:59:57.098052+00:00", "kind": "retry-no-video", "message": "facebook_card retry: card-desher-20261215-1611-1-1080x1350.png file nai. GitHub Actions artifact theke download kore manual post koro."}
 {"ts": "2026-12-19T14:59:57.098090+00:00", "kind": "retry-no-video", "message": "facebook_card retry: card-desher-20261215-1611-2-1080x1350.png file nai. GitHub Actions artifact theke download kore manual post koro."}
 {"ts": "2026-12-19T14:59:57.098110+00:00", "kind": "retry-no-video", "message": "facebook_card retry: card-desher-20261215-1611-3-1080x1350.png file nai. GitHub Actions artifact theke download kore manual post koro."}
+{"ts": "2026-12-19T20:46:33.486835+05:30", "kind": "slot-backup-used", "slot": "2026-12-19-2000-world"}
