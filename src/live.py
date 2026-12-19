@@ -229,6 +229,39 @@ def builder_thread(q, stop_at, workroot, max_items, first_idx=0):
 
 
 ENCODER_LOG = None  # opened in run(); encoder stderr goes here
+ENCODER_LOG_PATH = None
+
+
+def dump_encoder_log(context, lines=30):
+    """Surface the encoder log tail in the job log (2026-12-19 fix).
+
+    Encoder stderr went only to encoder.log inside the runner, which
+    is discarded with the job — so when runs #33/#35 streamed for
+    hours without ever reaching YouTube, no RTMP/encoder error was
+    visible anywhere and the root cause could not be diagnosed.
+    Called on every encoder death/restart and at session end.
+    Stream keys are scrubbed before printing: ffmpeg warnings can
+    echo the full RTMP destination URL."""
+    if not ENCODER_LOG_PATH:
+        return
+    try:
+        import re
+        with open(ENCODER_LOG_PATH, "rb") as f:
+            tail = f.read()[-16384:].decode("utf-8", "replace")
+        tail = re.sub(r"rtmps?://\S+", "rtmp://<redacted>", tail)
+        for secret in (os.environ.get("YOUTUBE_STREAM_KEY", ""),
+                       os.environ.get("YOUTUBE_STREAM_KEY_VERTICAL", "")):
+            if secret:
+                tail = tail.replace(secret, "<redacted>")
+        rows = [r for r in tail.splitlines() if r.strip()][-lines:]
+        if rows:
+            log(f"encoder.log tail ({context}):")
+            for r in rows:
+                log("  enc|", r[:300])
+        else:
+            log(f"encoder.log empty ({context}) — encoder wrote no warning")
+    except Exception as e:
+        log("encoder.log dump failed:", e)
 
 
 def start_encoder(dest):
@@ -267,6 +300,7 @@ def start_encoder_retry(dest, attempts=5):
             return enc
         last = enc.returncode
         log(f"encoder died at start rc={last} (attempt {i}/{attempts})")
+        dump_encoder_log("died at start")
         try:
             enc.kill()
         except Exception:
@@ -475,7 +509,7 @@ def run(dest, max_minutes, max_items, workroot, dest_vertical=None):
     dest_vertical when the second key exists. Each output feeds in
     its own thread with its own ts_offset/restart; one output
     failing never kills the other or the session."""
-    global ENCODER_LOG
+    global ENCODER_LOG, ENCODER_LOG_PATH
     DUAL["vertical"] = bool(dest_vertical)
     if not dest_vertical:
         log("VERTICAL LIVE WAITING: YOUTUBE_STREAM_KEY_VERTICAL secret "
@@ -484,7 +518,8 @@ def run(dest, max_minutes, max_items, workroot, dest_vertical=None):
             "porer session thekei dual live hobe.")
     stop_at = time.time() + max_minutes * 60
     ensure_piper_model(workroot)
-    ENCODER_LOG = open(os.path.join(workroot, "encoder.log"), "ab", buffering=0)
+    ENCODER_LOG_PATH = os.path.join(workroot, "encoder.log")
+    ENCODER_LOG = open(ENCODER_LOG_PATH, "ab", buffering=0)
     q = queue.Queue()
     log("building first two fresh segments...")
     next_idx = 0
@@ -521,6 +556,7 @@ def run(dest, max_minutes, max_items, workroot, dest_vertical=None):
             try:
                 if out["enc"].poll() is not None:
                     log(f"{out['name']} encoder rc={out['enc'].returncode} — restarting")
+                    dump_encoder_log(f"{out['name']} encoder died")
                     out["enc"] = start_encoder_retry(out["dest"])
                     out["ts"] = 0.0
                 dur = feed_segment(out["enc"], path, out["ts"],
@@ -529,6 +565,7 @@ def run(dest, max_minutes, max_items, workroot, dest_vertical=None):
                 return True
             except BrokenPipeError as e:
                 log(f"{out['name']} pipe broke (attempt {attempt}/5): {e}")
+                dump_encoder_log(f"{out['name']} pipe broke")
                 try:
                     out["enc"].kill()
                 except Exception:
@@ -604,6 +641,7 @@ def run(dest, max_minutes, max_items, workroot, dest_vertical=None):
                 out["enc"].wait(timeout=30)
             except Exception:
                 out["enc"].kill()
+        dump_encoder_log("session end")
         try:
             ENCODER_LOG.close()
         except Exception:
